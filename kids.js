@@ -184,5 +184,7 @@
   saveReg(reg());
   window.LWNKids = { open: open, list: function () { return reg().kids; }, active: function () { return reg().active; }, isMain: function () { return reg().active === "k1"; } };
   function boot() { homeButton(); topPill(); }
+  // after the account sync brings in the kid's nickname, redraw the "who's playing" pill
+  document.addEventListener("lwn-synced", function () { saveReg(reg()); var w = document.getElementById("lwnWho"); if (w) { var row = w.closest(".lwn-whorow"); (row || w).remove(); } topPill(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

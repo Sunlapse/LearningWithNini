@@ -194,6 +194,7 @@
     var job = first ? pullMerge().then(function (changed) {
       try { sessionStorage.setItem(key, "1"); } catch (e) {}
       if (changed && !/account\.html$/.test(location.pathname)) location.reload();
+      try { document.dispatchEvent(new CustomEvent("lwn-synced", { detail: { changed: changed } })); } catch (e) {}
     }) : push(false);
     job.catch(function () {});
     setInterval(function () { push(false).catch(function () {}); }, 60000);

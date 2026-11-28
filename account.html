@@ -64,6 +64,12 @@ a.go.play{display:block;text-align:center;text-decoration:none}
 .report p{margin:6px 0;font-weight:700;color:#3f4a6b;font-size:14px}
 .report .next a{color:#1E6FD9;font-weight:900}
 .why li{margin:6px 0;font-weight:800;color:#345277}
+  .needs{background:#FFF8E1;border:2px solid #F7C948;border-radius:18px;padding:14px 16px;margin:0 0 16px}
+  .needs h3{margin:0 0 6px}
+  .needs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .needs li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:14px;padding:10px 12px}
+  .needs li small{display:block;color:#6e6688;font-weight:800}
+  .needs li a{background:#367cd1;color:#fff;border-radius:999px;padding:8px 12px;font-weight:900;text-decoration:none;white-space:nowrap}
 </style>
 <!-- Learn With Nini app (Add to Home Screen) -->
 <link rel="manifest" href="/manifest.json">
@@ -208,6 +214,7 @@ a.go.play{display:block;text-align:center;text-decoration:none}
       }).then(function(){$("savePassword").disabled=false;});
   };
 
+  document.addEventListener("lwn-synced",function(){ if(!$("in").hidden){ var n=nick();$("nick").textContent=n||"No nickname yet";$("syncState").textContent="☁️ Last saved: "+when(LWNAccount.lastSync());renderReport(); } });
   function showIn(s){
     $("out").hidden=true;$("in").hidden=false;
     $("whoEmail").textContent=s.user.email;
@@ -227,6 +234,38 @@ a.go.play{display:block;text-align:center;text-decoration:none}
   function hiDay(off){var d=new Date(Date.now()+(off||0)*864e5);return new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Honolulu"}).format(d)}
   var GAMES={place_value:"Place Value",number_battle:"Number Battle",money:"Money Match",time:"Time Match",multiplication:"Multiplication Sprint",division:"Division Dash",math_maze:"Math Maze",fraction:"Fraction Builder",detective:"Math Detective",geometry:"Geometry Builder",length:"Length Lab",capacity:"Capacity Lab",weight_mass:"Weight & Mass Lab"};
   var URLS={place_value:"place-value-challenge.html",number_battle:"number-battle.html",money:"money-match.html",time:"time-match.html",multiplication:"multiplication-sprint.html",division:"division-dash.html",math_maze:"math-maze.html",fraction:"fraction-builder.html",detective:"math-detective.html",geometry:"geometry-builder.html",length:"length-lab.html",capacity:"capacity-lab.html",weight_mass:"weight-mass-lab.html"};
+  // What the kid missed: lwn-skills-v1 holds {day:{questionType:[correct,total]}} from every Daily Challenge
+  var SKILL_RULES=[
+    [/storyTwoStep|twoStep|multiStep|goalTwoStep/i,"Two-step word problems","detective"],
+    [/wordDiv/i,"Division word problems","division"],
+    [/wordMult|multStory|rowsStory|unitPrice/i,"Multiplication word problems","multiplication"],
+    [/wordAddSub|storyAddSub|word2|wordUnknown|wordMulti|takeAway|compareMore|differenceStory|olderWord|startUnknown|exactNeed|teamScore|twoDigitAddStory|dataTable|targetPair|twoWaysSub|story/i,"Add & subtract word problems","detective"],
+    [/money|bills|coin|carnival|stickerPacks/i,"Money","money"],
+    [/frac|equalShares/i,"Fractions","fraction"],
+    [/time|clock/i,"Telling time & elapsed time","time"],
+    [/pattern|compare|deccmp/i,"Number patterns & comparing","number_battle"],
+    [/place|round|expanded|digitSwap|lessBy|wordToStandard/i,"Place value & rounding","place_value"],
+    [/area|perim|angle|volume/i,"Area & perimeter","geometry"],
+    [/measure/i,"Measurement","length"],
+    [/div/i,"Division facts","division"],
+    [/mult|missing$|commutative|associative|skipCount|ninePattern|equalGroup|breakApart|combineFacts|splitArray|partial|areaModel|factorPair|array|pairs/i,"Multiplication facts","multiplication"],
+    [/add|sub|makeTen|doubles|compensation|NumberLine|hundredChart|sumPlace/i,"Adding & subtracting","math_maze"]
+  ];
+  function skillOf(t){for(var i=0;i<SKILL_RULES.length;i++)if(SKILL_RULES[i][0].test(t))return SKILL_RULES[i];return [null,"Mixed practice","detective"]}
+  function practiceHTML(week){
+    var sk=J("lwn-skills-v1",{})||{}, agg={}, today=week[week.length-1], todayMiss={}, any=false;
+    week.forEach(function(d){var day=sk[d]||{};Object.keys(day).forEach(function(t){var v=day[t]||[0,0],c=Number(v[0])||0,n=Number(v[1])||0;if(!n)return;any=true;
+      var r=skillOf(t),a=agg[r[1]]||(agg[r[1]]={name:r[1],game:r[2],miss:0,n:0});a.n+=n;a.miss+=Math.max(0,n-c);
+      if(d===today&&n>c)todayMiss[r[1]]=(todayMiss[r[1]]||0)+(n-c);});});
+    if(!any)return '<div class="needs"><h3>🎯 Needs practice</h3><p class="small">No Daily Challenges saved to this account this week yet.</p></div>';
+    var list=Object.keys(agg).map(function(k){return agg[k]}).filter(function(a){return a.miss>0}).sort(function(a,b){return b.miss-a.miss||(b.miss/b.n)-(a.miss/a.n)}).slice(0,3);
+    var tk=Object.keys(todayMiss);
+    var todayLine=sk[today]?('<p><b>Today:</b> '+(tk.length?tk.map(function(k){return 'missed '+todayMiss[k]+' '+k.toLowerCase()}).join(", "):'nothing missed 🎉')+'</p>'):'';
+    if(!list.length)return '<div class="needs"><h3>🎯 Needs practice</h3>'+todayLine+'<p>Nothing missed this week. Amazing! 🌟</p></div>';
+    return '<div class="needs"><h3>🎯 Needs practice</h3>'+todayLine+
+      '<ul>'+list.map(function(a){return '<li><span><b>'+a.name+'</b><small>missed '+a.miss+' of '+a.n+' this week</small></span><a href="'+URLS[a.game]+'">Practice in '+GAMES[a.game]+' →</a></li>'}).join("")+'</ul>'+
+      '<p class="small">From the Daily Challenges saved to this account (last 7 days).</p></div>';
+  }
   function renderReport(){
     var el=$("report"); if(!el) return;
     var week=[];for(var i=6;i>=0;i--)week.push(hiDay(-i));
@@ -240,7 +279,7 @@ a.go.play{display:block;text-align:center;text-decoration:none}
     var played=Object.keys(GAMES).filter(function(k){return (Number(games[k])||0)>0}).sort(function(a,b){return games[b]-games[a]});
     var next=Object.keys(GAMES).filter(function(k){return (Number(games[k])||0)<30})[0];
     var bars=week.map(function(d){var on=(Number(days[d])||0)>0||log.some(function(r){return r.date===d});var lab=new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"narrow",timeZone:"UTC"});return '<i class="'+(on?"on":"")+'" title="'+d+'"><b>'+(on?"✓":"")+'</b>'+lab+'</i>'}).join("");
-    el.innerHTML='<h3>📊 This week</h3><div class="days">'+bars+'</div>'+
+    el.innerHTML=practiceHTML(week)+'<h3>📊 This week</h3><div class="days">'+bars+'</div>'+
       '<div class="tiles"><div><b>'+active+'/7</b>days practiced</div><div><b>'+mins+'</b>challenge minutes</div><div><b>'+(att?Math.round(cor/att*100)+"%":"–")+'</b>accuracy</div><div><b>'+weekXP+'</b>XP earned</div></div>'+
       '<p><b>Daily Challenges:</b> '+log.length+' this week'+(log.length?' · best '+Math.max.apply(null,log.map(function(r){return Number(r.points)||0}))+' points':'')+'</p>'+
       (played.length?'<p><b>Most practiced:</b> '+played.slice(0,3).map(function(k){return GAMES[k]}).join(", ")+'</p>':'')+
