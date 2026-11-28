@@ -29,6 +29,12 @@
     .top-inner{width:min(1120px,calc(100% - 32px));margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{font-family:"Fredoka",sans-serif;font-size:1.45rem;font-weight:700}.learn{color:#3682df}.nini{color:#ef6d4d}
     .back{font-weight:900;color:#3573bf}
+    .top-links{display:flex;align-items:center;gap:14px}
+    .signin{display:inline-flex;align-items:center;gap:6px;background:#367cd1;color:#fff;font-weight:900;border-radius:999px;padding:9px 16px;white-space:nowrap}
+    .acct-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:#fff;border:2px solid #F7C948;border-radius:24px;padding:20px 22px;margin-top:22px}
+    .acct-box .txt{flex:1 1 320px;font-weight:700;color:#5a5675}
+    .acct-box strong{display:block;font-family:"Fredoka",sans-serif;font-size:1.25rem;color:#2b69b5}
+    .acct-box .buttons{display:flex;gap:10px;flex-wrap:wrap}
     main{width:min(1120px,calc(100% - 32px));margin:34px auto 56px}
     .hero{background:linear-gradient(135deg,#fffcf2,#eaf3ff 55%,#eaf7ff);border:1px solid rgba(59,104,160,.1);border-radius:32px;padding:clamp(28px,5vw,54px);box-shadow:0 18px 50px rgba(55,98,150,.1)}
     h1,h2,h3{font-family:"Fredoka",sans-serif;line-height:1.15}
@@ -59,7 +65,7 @@
     .btn{display:inline-flex;padding:12px 18px;border-radius:999px;font-weight:900;background:#367cd1;color:#fff}
     .btn.secondary{background:#fff;color:#3677c7;border:1px solid #d5e2f3}
     footer{text-align:center;color:#77718d;font-size:.9rem;font-weight:700;padding:0 16px 34px}
-    @media(max-width:760px){.trust,.use-grid{grid-template-columns:1fr}.top-inner{min-height:64px}.back{font-size:.9rem}.hero{padding:26px 20px}}
+    @media(max-width:760px){.trust,.use-grid{grid-template-columns:1fr}.top-inner{min-height:64px}.back{font-size:.9rem}.top-links{gap:10px}.signin{padding:8px 12px;font-size:.9rem}.hero{padding:26px 20px}}
   </style>
 <!-- Learn With Nini app (Add to Home Screen) -->
 <link rel="manifest" href="/manifest.json">
@@ -75,7 +81,10 @@
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="index.html"><span class="learn">LearnWith</span><span class="nini">Nini</span>.com ⭐</a>
-      <a class="back" href="index.html">← Back to Math</a>
+      <div class="top-links">
+        <a class="back" href="index.html">← Back to Math</a>
+        <a class="signin" href="account.html?signin=1">👤 Parent sign in</a>
+      </div>
     </div>
   </header>
 
@@ -87,6 +96,13 @@
         <div><strong>No student accounts</strong>No login or student email is required to play.</div>
         <div><strong>Nickname-only leaderboard</strong>Students should use a fun nickname, not a real name or email address.</div>
         <div><strong>Practice, not grading</strong>Scores are for motivation and progress, not formal assessment.</div>
+      </div>
+      <div class="acct-box" id="parent-account">
+        <div class="txt"><strong>👤 Parent account</strong>Optional and free. Sign in to see your child's progress, save their streak and badges on every device, and get the weekly progress email.</div>
+        <div class="buttons">
+          <a class="btn" href="account.html?signin=1">Parent sign in</a>
+          <a class="btn secondary" href="account.html">Create a free account</a>
+        </div>
       </div>
     </section>
 
@@ -167,6 +183,6 @@
       </div>
     </section>
   </main>
-  <footer>Questions or feedback? <a href="mailto:hello@learnwithnini.com">hello@learnwithnini.com</a> · © 2026 Learn With Nini</footer>
+  <footer><a href="account.html?signin=1" style="text-decoration:underline">Parent sign in</a> · Questions or feedback? <a href="mailto:hello@learnwithnini.com">hello@learnwithnini.com</a> · © 2026 Learn With Nini</footer>
 </body>
 </html>

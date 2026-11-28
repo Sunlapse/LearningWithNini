@@ -162,6 +162,7 @@ a.go.play{display:block;text-align:center;text-decoration:none}
     $("msg").className="msg";
   }
   $("tabUp").onclick=function(){setMode("up")};$("tabIn").onclick=function(){setMode("in")};
+  try{ if(/[?&]signin=1\b/.test(location.search)) setMode("in"); }catch(e){}
 
 
   var recoveryActive = LWNAccount.isRecovering();
