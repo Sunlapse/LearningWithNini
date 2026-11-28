@@ -111,7 +111,8 @@
       o.explain = "The " + dig + " is in the " + names[place] + " place, so it is worth " + fmt(ans) + ".";
       return mc(o, ans, [Number(dig), Number(dig) * Math.pow(10, place + 1), Number(dig) * Math.pow(10, Math.max(0, place - 1))].filter(function (x) { return x !== ans; }), fmt);
     }
-    if (g === 3 || (g === 4 && d === 1) || (g === 2)) { var to = pick(g === 2 ? [10] : [10, 100]); n = R(110, 989); if (n % to === to / 2) n++; ans = Math.round(n / to) * to;
+    if (g === 4 && d === 1) { n = R(1010, 9980); if (n % 100 === 50) n++; ans = Math.round(n / 100) * 100; o.prompt = "Round " + fmt(n) + " to the nearest hundred."; o.explain = "Look at the tens digit. " + (n % 100 >= 50 ? "It is 5 or more, so round up" : "It is less than 5, so round down") + " to " + fmt(ans) + "."; o.type = "num"; o.answer = String(ans); return o; }
+    if (g === 3 || g === 2) { var to = pick(g === 2 ? [10] : [10, 100]); n = R(110, 989); if (n % to === to / 2) n++; ans = Math.round(n / to) * to;
       o.prompt = "Round " + n + " to the nearest " + to + "."; o.explain = "Look at the " + (to === 10 ? "ones" : "tens") + " digit. " + (n % to >= to / 2 ? "It is 5 or more, so round up" : "It is less than 5, so round down") + " to " + ans + ".";
       o.type = "num"; o.answer = String(ans); return o; }
     if (g === 4) { n = R(12100, 98800); if (n % 1000 === 500) n++; ans = Math.round(n / 1000) * 1000; o.prompt = "Round " + fmt(n) + " to the nearest thousand."; o.explain = "Look at the hundreds digit to decide. The answer is " + fmt(ans) + "."; o.type = "num"; o.answer = String(ans); return o; }
@@ -135,7 +136,7 @@
           var f = pick(yes); o.type = "mc"; o.prompt = "Which number is a factor of " + n + "?"; o.choices = shuffle([f].concat(shuffle(notF).slice(0, 3))).map(String); o.answer = String(f); o.explain = n + " ÷ " + f + " = " + n / f + " with nothing left over, so " + f + " is a factor."; return o; } } }
     else { a = R(2, 9); b = R(2, 9); var c = R(2, 9); if (d === 1) { ans = a + b * c; o.prompt = a + " + " + b + " × " + c + " = ?"; o.explain = "Multiply first: " + b + " × " + c + " = " + b * c + ". Then add " + a + ": " + ans + "."; }
       else if (d === 2) { ans = (a + b) * c; o.prompt = "(" + a + " + " + b + ") × " + c + " = ?"; o.explain = "Parentheses first: " + (a + b) + ". Then × " + c + " = " + ans + "."; }
-      else { var x = R(3, 12); ans = x; b = R(2, 9); var tot = b * x + a; o.prompt = b + " × n + " + a + " = " + tot + ". What is n?"; o.explain = "Take away " + a + ": " + (tot - a) + ". Then divide by " + b + ": " + x + "."; } }
+      else { if (a === b) b = a % 9 + 2; o.type = "mc"; o.prompt = "Which expression means “add " + a + " and " + b + ", then multiply by " + c + "”?"; o.answer = "(" + a + " + " + b + ") × " + c; o.choices = shuffle([o.answer, a + " + " + b + " × " + c, a + " × " + c + " + " + b, "(" + a + " × " + b + ") + " + c]); o.explain = "The adding happens first, so it goes in parentheses: (" + a + " + " + b + "). Then multiply by " + c + "."; } }
     if (!o.type) { o.type = "num"; o.answer = String(ans); }
     return o;
   };
@@ -145,6 +146,7 @@
     var o = base("m-frac", g, d), den, num;
     if (g === 2 || (g === 3 && d === 1)) { den = pick(g === 2 ? [2, 3, 4] : [3, 4, 6, 8]); num = g === 2 ? 1 : R(1, den - 1);
       o.svg = Math.random() < .5 ? barSVG(den, num) : circleSVG(den, num); o.prompt = "What fraction of the shape is shaded?";
+      if (g === 2) { var WN = { 2: "one half", 3: "one third", 4: "one fourth" }; o.prompt = "How much of the shape is shaded?"; o.type = "mc"; o.answer = WN[den]; o.choices = shuffle(["one half", "one third", "one fourth", "one whole"]); o.explain = "The shape has " + den + " equal parts and 1 is shaded. That is " + WN[den] + "."; return o; }
       o.type = "mc"; o.answer = num + "/" + den; var ch = [num + "/" + den, (den - num) + "/" + den, num + "/" + (den + 1), den + "/" + num].filter(function (v, i, a) { return a.indexOf(v) === i && v !== "0/" + den; });
       while (ch.length < 4) ch.push((num + ch.length) + "/" + (den + 2)); o.choices = shuffle(ch.slice(0, 4));
       o.explain = "There are " + den + " equal parts and " + num + " " + (num === 1 ? "is" : "are") + " shaded, so it is " + num + "/" + den + "."; return o; }
@@ -172,8 +174,8 @@
       if (d === 2) { var h = R(1, 12), m = 5 * R(0, 11); o.svg = clockSVG(h, m); o.prompt = "What time does the clock show?"; o.type = "mc"; var tt = function (H, M) { return H + ":" + (M < 10 ? "0" : "") + M; }; o.answer = tt(h, m);
         o.choices = shuffle([o.answer, tt(m / 5 === 0 ? 12 : m / 5, h * 5 % 60), tt(h % 12 + 1, m), tt(h, (m + 30) % 60)].filter(function (v, i, a) { return a.indexOf(v) === i; })); o.explain = "The short hand shows the hour (" + h + "). The long hand on " + (m / 5 || 12) + " means " + m + " minutes."; return o; }
       var q = R(1, 3), dm = R(0, 4), n = R(0, 4), p = R(1, 4), tot = 25 * q + 10 * dm + 5 * n + p; o.prompt = q + " quarter" + (q > 1 ? "s" : "") + ", " + dm + " dime" + (dm !== 1 ? "s" : "") + ", " + n + " nickel" + (n !== 1 ? "s" : "") + " and " + p + " penn" + (p > 1 ? "ies" : "y") + ". How many cents?"; o.type = "num"; o.answer = String(tot); o.unit = "¢"; o.explain = "Quarters 25¢, dimes 10¢, nickels 5¢, pennies 1¢. Total: " + tot + "¢."; return o; }
-    if (g === 3) { if (d === 1) { var it = pick([["a paper clip", "grams", ["kilograms"]], ["a car", "kilograms", ["grams"]], ["a bathtub of water", "liters", ["milliliters"]], ["a spoon of medicine", "milliliters", ["liters"]], ["a dog", "kilograms", ["grams"]], ["a grape", "grams", ["kilograms"]]]);
-        o.type = "mc"; o.prompt = "Which unit is best to measure " + it[0] + "?"; o.answer = it[1]; o.choices = shuffle([it[1], it[2][0], it[1] === "grams" || it[1] === "kilograms" ? "liters" : "grams"]); o.explain = "Small things use small units and big things use big units. Use " + it[1] + "."; return o; }
+    if (g === 3) { if (d === 1) { var it = pick([["how heavy a paper clip is", "grams", ["kilograms"]], ["how heavy a car is", "kilograms", ["grams"]], ["how much water a bathtub holds", "liters", ["milliliters"]], ["how much medicine fits in a spoon", "milliliters", ["liters"]], ["how heavy a dog is", "kilograms", ["grams"]], ["how heavy a grape is", "grams", ["kilograms"]]]);
+        o.type = "mc"; o.prompt = "Which unit is best to measure " + it[0] + "?"; o.answer = it[1]; o.choices = shuffle([it[1], it[2][0], it[1] === "grams" || it[1] === "kilograms" ? "liters" : "grams", it[1] === "grams" || it[1] === "kilograms" ? "meters" : "centimeters"]); o.explain = "Small things use small units and big things use big units. Use " + it[1] + "."; return o; }
       var sh = R(1, 10), sm = 5 * R(0, 9), dur = 5 * R(3, 14), em = sh * 60 + sm + dur, eh = Math.floor(em / 60), emm = em % 60; if (eh > 12) eh -= 12;
       var t = function (H, M) { return H + ":" + (M < 10 ? "0" : "") + M; };
       if (d === 2) { o.prompt = "Lily starts reading at " + t(sh, sm) + ". She reads for " + dur + " minutes. What time does she stop?"; o.type = "mc"; o.answer = t(eh, emm);
@@ -183,17 +185,18 @@
       : [["meters", "centimeters", 100], ["kilometers", "meters", 1000], ["liters", "milliliters", 1000], ["gallons", "quarts", 4], ["kilograms", "grams", 1000], ["yards", "inches", 36], ["hours", "minutes", 60]];
     var c = pick(conv), n2 = d === 1 ? R(2, 9) : R(3, 15);
     if (g === 5 && d === 3) { var big = c[2] * R(2, 9); o.prompt = big + " " + c[1] + " = ? " + c[0]; o.type = "num"; o.answer = String(big / c[2]); o.explain = "1 " + c[0].replace(/s$/, "") + " = " + c[2] + " " + c[1] + ". " + big + " ÷ " + c[2] + " = " + big / c[2] + "."; return o; }
-    if (d === 3) { var extra = R(1, c[2] - 1); o.prompt = n2 + " " + c[0] + " " + extra + " " + c[1] + " = ? " + c[1]; o.type = "num"; o.answer = String(n2 * c[2] + extra); o.explain = n2 + " × " + c[2] + " = " + n2 * c[2] + ", plus " + extra + " = " + (n2 * c[2] + extra) + "."; return o; }
+    if (d === 3) { var extra = R(1, c[2] - 1), one = { inches: "inch", feet: "foot" }; o.prompt = n2 + " " + c[0] + " " + extra + " " + (extra === 1 ? (one[c[1]] || c[1].replace(/s$/, "")) : c[1]) + " = ? " + c[1]; o.type = "num"; o.answer = String(n2 * c[2] + extra); o.explain = n2 + " × " + c[2] + " = " + n2 * c[2] + ", plus " + extra + " = " + (n2 * c[2] + extra) + "."; return o; }
     o.prompt = n2 + " " + c[0] + " = ? " + c[1]; o.type = "num"; o.answer = String(n2 * c[2]); o.explain = "1 " + c[0].replace(/s$/, "") + " = " + c[2] + " " + c[1] + ". " + n2 + " × " + c[2] + " = " + n2 * c[2] + "."; return o;
   };
 
+  function an(w) { return (/^[aeiou]/i.test(w) ? "an " : "a ") + w; }
   // Geometry: shapes, perimeter, area, angles, symmetry, volume
   G["m-geo"] = function (g, d) {
     var o = base("m-geo", g, d);
     if (g === 2) { var shp = pick([["triangle", 3], ["square", 4], ["pentagon", 5], ["hexagon", 6], ["octagon", 8], ["rectangle", 4]]);
       if (d === 3) { o.type = "mc"; o.prompt = "Which shape has " + shp[1] + " sides" + (shp[0] === "square" ? " that are all the same length" : shp[0] === "rectangle" ? " and is not always a square" : "") + "?"; o.answer = shp[0];
         o.choices = shuffle(["triangle", "square", "pentagon", "hexagon", "octagon", "rectangle"].filter(function (x) { return x !== shp[0] && !(shp[1] === 4 && (x === "square" || x === "rectangle")); }).slice(0, 3).concat([shp[0]])); o.explain = "A " + shp[0] + " has " + shp[1] + " sides."; return o; }
-      o.prompt = "How many sides does a " + shp[0] + " have?"; o.type = "num"; o.answer = String(shp[1]); o.explain = "A " + shp[0] + " has " + shp[1] + " sides and " + shp[1] + " corners."; return o; }
+      o.prompt = "How many sides does " + an(shp[0]) + " have?"; o.type = "num"; o.answer = String(shp[1]); o.explain = an(shp[0]).replace(/^a/, "A") + " has " + shp[1] + " sides and " + shp[1] + " corners."; return o; }
     if (g === 3) { var w = R(2, 9), h = R(2, 8), u = pick(["cm", "in", "ft", "m"]); o.svg = rectSVG(w, h, u);
       if (d === 1) { o.prompt = "What is the area of the rectangle?"; o.type = "num"; o.answer = String(w * h); o.unit = "sq " + u; o.explain = "Area = across × up and down = " + w + " × " + h + " = " + w * h + " square " + u + "."; return o; }
       if (d === 2) { o.prompt = "What is the perimeter of the rectangle?"; o.type = "num"; o.answer = String(2 * (w + h)); o.unit = u; o.explain = "Add all 4 sides: " + w + " + " + h + " + " + w + " + " + h + " = " + 2 * (w + h) + " " + u + "."; return o; }
@@ -201,7 +204,7 @@
     if (g === 4) { if (d <= 2) { var ang = pick([[90, "right"], [R(25, 70), "acute"], [R(110, 160), "obtuse"]]); o.svg = angleSVG(ang[0]); o.type = "mc"; o.prompt = "What kind of angle is this?"; o.answer = ang[1]; o.choices = ["acute", "right", "obtuse"]; o.explain = ang[1] === "right" ? "It makes a square corner, so it is a right angle (90°)." : ang[1] === "acute" ? "It is smaller than a square corner, so it is acute." : "It is wider than a square corner, so it is obtuse."; return o; }
       var sym = pick([["square", 4], ["rectangle (not a square)", 2], ["equilateral triangle", 3], ["regular hexagon", 6], ["circle", "infinitely many"]]);
       if (sym[1] === "infinitely many") { o.type = "mc"; o.prompt = "How many lines of symmetry does a circle have?"; o.answer = "More than you can count"; o.choices = ["1", "2", "4", "More than you can count"]; o.explain = "Any line through the center of a circle is a line of symmetry."; return o; }
-      o.prompt = "How many lines of symmetry does a " + sym[0] + " have?"; o.type = "num"; o.answer = String(sym[1]); o.explain = "A " + sym[0] + " has " + sym[1] + " lines of symmetry."; return o; }
+      o.prompt = "How many lines of symmetry does " + an(sym[0]) + " have?"; o.type = "num"; o.answer = String(sym[1]); o.explain = an(sym[0]).replace(/^a/, "A") + " has " + sym[1] + " line" + (sym[1] === 1 ? "" : "s") + " of symmetry."; return o; }
     if (d === 1) { var tri = pick([["3 equal sides", "equilateral"], ["exactly 2 equal sides", "isosceles"], ["no equal sides", "scalene"]]); o.type = "mc"; o.prompt = "A triangle has " + tri[0] + ". What kind of triangle is it?"; o.answer = tri[1]; o.choices = ["equilateral", "isosceles", "scalene"]; o.explain = "A triangle with " + tri[0] + " is " + tri[1] + "."; return o; }
     var l = R(2, 9), w2 = R(2, 6), h2 = R(2, 6); o.prompt = "A box is " + l + " cm long, " + w2 + " cm wide and " + h2 + " cm tall. What is its volume?"; o.type = "num"; o.answer = String(l * w2 * h2); o.unit = "cubic cm"; o.explain = "Volume = length × width × height = " + l + " × " + w2 + " × " + h2 + " = " + l * w2 * h2 + " cubic cm."; return o;
   };

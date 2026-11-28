@@ -40,7 +40,7 @@
   A.header(review?"Learn":subject==="vocabulary"?"Vocabulary":subject==="reading"?"Reading":subject==="writing"?"Writing":subject==="grammar"?"Grammar":"Learn");
   var grade=A.grade();
   // start at the level the last assessment found for this skill/subject (practice never changes that result)
-  function startLevel(k){var a=A.latest(A.SKILLS[k].subject); if(a&&a.results.skills[k]&&a.results.skills[k].est) return Math.max(2,Math.min(5.3,a.results.skills[k].est)); if(a&&a.results.subjects[A.SKILLS[k].subject]) return a.results.subjects[A.SKILLS[k].subject].est; return grade;}
+  function startLevel(k){var a=A.latest(A.SKILLS[k].subject); if(a&&a.results.skills[k]&&a.results.skills[k].est!=null) return Math.max(2,Math.min(5.3,a.results.skills[k].est)); var se=a&&a.results.subjects[A.SKILLS[k].subject]; if(se&&se.est!=null) return Math.max(2,Math.min(5.3,se.est)); return grade;}
   var list=A.skillsFor(subject,grade);
   document.getElementById("h1").textContent=review?"🔁 Review time":S.icon+" "+S.name+" practice";
   document.getElementById("hp").textContent=review?"Questions you missed before. Get them right to move them further out.":"10 questions. After each one you'll see why the answer is right.";

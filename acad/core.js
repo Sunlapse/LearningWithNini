@@ -33,6 +33,24 @@
     ["v-multi", "vocabulary", "Multiple-meaning words", 2, 5], ["v-prefix", "vocabulary", "Prefixes", 2, 5], ["v-suffix", "vocabulary", "Suffixes", 2, 5], ["v-root", "vocabulary", "Root words", 4, 5]
   ];
   var SKILLS = {}; SK.forEach(function (s) { SKILLS[s[0]] = { id: s[0], subject: s[1], name: s[2], min: s[3], max: s[4], play: s[5] || "" }; });
+  /* Common Core standards each skill covers, and how far its questions really go.
+     top = the highest grade the questions truly reach. ungraded = same questions at every grade, so no grade level is shown. */
+  var STD = {
+    "m-ops": "2.NBT.5–7, 3.OA.7, 3.NBT.2, 4.NBT.4–5, 5.NBT.5, 5.NBT.7", "m-place": "2.NBT.1, 3.NBT.1, 4.NBT.3, 5.NBT.3", "m-alg": "2.OA.1, 3.OA.4, 3.OA.9, 4.OA.4, 5.OA.1–2",
+    "m-frac": "2.G.3, 3.NF.1–3, 4.NF.1, 4.NF.3, 5.NF.1, 5.NF.4", "m-meas": "2.MD.1, 2.MD.7–8, 3.MD.1–2, 4.MD.1, 5.MD.1", "m-geo": "2.G.1, 3.MD.7, 4.G.1, 4.G.3, 5.MD.5", "m-data": "2.MD.10, 3.MD.3",
+    "r-main": "RL/RI.2–5.2", "r-detail": "RL/RI.2–5.1", "r-infer": "RL/RI.4–5.1", "r-sequence": "RI.2–5.3", "r-cause": "RI.2–5.3", "r-fact": "related to RI.4.8", "r-purpose": "RI.2.6, RI.3.6, RI.4.8",
+    "r-character": "RL.2–5.3", "r-theme": "RL.4.2, RL.5.2", "r-evidence": "RI.4.8, RI.5.8", "r-compare": "RL.5.9, RI.5.9",
+    "w-complete": "L.4.1f", "w-runon": "L.4.1f", "w-order": "L.1.1j, L.2.1f", "w-combine": "L.2.1f, L.3.1i", "w-topic": "W.2–5.1a, W.2–5.2a", "w-detail": "W.2–5.1b, W.2–5.2b", "w-conclude": "W.3–5.1d, W.3–5.2d",
+    "w-sequence": "W.2–5.3", "w-transition": "W.2–5.1c, W.3–5.2c", "w-cause": "W.2–5.1c", "w-style": "W.3–5.1–3",
+    "g-noun": "L.1.1b, L.3.1a", "g-verb": "L.3.1a", "g-adj": "L.3.1a", "g-adv": "L.3.1a", "g-pronoun": "L.2.1c, L.3.1f", "g-plural": "L.2.1b, L.3.1b", "g-sva": "L.3.1f", "g-tense": "L.2.1d, L.3.1d–e",
+    "g-caps": "L.2.2a, L.3.2a, L.4.2a", "g-endpunct": "L.1.2b", "g-commas": "L.2.2b, L.3.2b, L.5.2a–c", "g-apos": "L.2.2c, L.3.2d", "g-conj": "L.3.1h", "g-fix": "L.2–5.1, L.2–5.2",
+    "v-syn": "L.4.5c, L.5.5c", "v-ant": "L.4.5c, L.5.5c", "v-def": "L.2–5.4", "v-context": "L.2–5.4a", "v-multi": "L.2.4a, L.5.5c", "v-prefix": "L.2.4b, L.3.4b", "v-suffix": "L.3.4b", "v-root": "L.2.4c, L.4.4b"
+  };
+  var UNGRADED = ["r-fact", "r-theme", "r-evidence", "r-compare", "w-complete", "w-runon", "w-order", "w-combine", "w-sequence", "w-cause", "w-style",
+    "g-noun", "g-verb", "g-adj", "g-adv", "g-sva", "g-endpunct", "g-apos", "g-conj", "g-fix", "v-multi", "v-prefix", "v-suffix", "v-root"];
+  // highest grade the content really reaches (reading passages are 60–87 words, about grade 3 length; tenses stop at simple tenses; graphs stop at grade 3 work)
+  var TOP = { "m-data": 3, "g-tense": 3, "r-main": 3, "r-detail": 3, "r-infer": 3, "r-sequence": 3, "r-cause": 3, "r-purpose": 3, "r-character": 3 };
+  Object.keys(SKILLS).forEach(function (k) { var s = SKILLS[k]; s.std = STD[k] || ""; s.ungraded = UNGRADED.indexOf(k) >= 0; s.top = TOP[k] || 5; });
   function skillsFor(subject, grade) { return SK.filter(function (s) { return s[1] === subject && (grade == null || (grade >= s[3] - 1 && grade <= s[4] + 1)); }).map(function (s) { return s[0]; }); }
   // shorter lists for the Full Academic Assessment
   var FULL = { math: ["m-ops", "m-frac", "m-meas", "m-geo", "m-data"], reading: ["r-main", "r-detail", "r-infer", "r-cause", "r-purpose"], writing: ["w-complete", "w-runon", "w-combine", "w-topic", "w-detail", "w-transition"],
@@ -123,6 +141,7 @@
   }
   function statusOf(n, acc, est, grade) {
     if (n < 3) return "insufficient";
+    if (est == null) return acc >= 0.8 ? "mastered" : acc < 0.5 ? "needs" : "developing"; // no grade level: judge by accuracy only
     if (acc >= 0.75 && est >= grade - 0.05) return "mastered";
     if (acc < 0.5 || est < grade - 0.6) return "needs";
     return "developing";
@@ -130,17 +149,25 @@
   function results(a) {
     var res = { skills: {}, subjects: {} };
     a.skills.forEach(function (k) {
-      var it = a.per[k].items, n = it.length, c = it.filter(function (x) { return x.ok; }).length, acc = n ? c / n : 0;
+      var it = a.per[k].items, n = it.length, c = it.filter(function (x) { return x.ok; }).length, acc = n ? c / n : 0, S = SKILLS[k];
       // estimate: where the staircase settled, nudged by the hardest item answered right
       var hardest = it.filter(function (x) { return x.ok; }).reduce(function (m, x) { return Math.max(m, x.lv); }, 0), est = n ? (a.per[k].L * 0.6 + (hardest || a.per[k].L - 0.5) * 0.4) : null;
       if (est != null) est = Math.round(Math.max(1.5, Math.min(5.9, est)) * 100) / 100;
-      res.skills[k] = { n: n, c: c, acc: Math.round(acc * 100), est: est, status: statusOf(n, acc, est, a.grade) };
+      var r = { n: n, c: c, acc: Math.round(acc * 100), est: est };
+      if (S.ungraded) { r.ug = 1; r.est = null; }
+      else if (est != null && est >= S.top - 0.05) { if (acc >= 0.75) { r.est = Math.min(est, S.top + 0.17); r.cap = S.top; } else r.est = Math.min(est, S.top); }
+      // a check above the grade our questions reach can only say how many were right
+      r.status = statusOf(n, acc, r.ug || (r.cap && a.grade > S.top) ? null : r.est, a.grade);
+      res.skills[k] = r;
     });
     Object.keys(SUBJECTS).forEach(function (sub) {
-      var ks = a.skills.filter(function (k) { return SKILLS[k].subject === sub && res.skills[k].n >= 3; }); if (!ks.length) return;
-      var est = ks.reduce(function (s, k) { return s + res.skills[k].est; }, 0) / ks.length, n = 0, c = 0;
-      ks.forEach(function (k) { n += res.skills[k].n; c += res.skills[k].c; });
-      res.subjects[sub] = { est: Math.round(est * 100) / 100, acc: Math.round(c / n * 100), n: n };
+      var all = a.skills.filter(function (k) { return SKILLS[k].subject === sub && res.skills[k].n >= 3; }); if (!all.length) return;
+      var ks = all.filter(function (k) { return res.skills[k].est != null; }), n = 0, c = 0;
+      all.forEach(function (k) { n += res.skills[k].n; c += res.skills[k].c; });
+      var o = { acc: Math.round(c / n * 100), n: n };
+      if (!ks.length) { o.est = null; o.ug = 1; }
+      else { o.est = Math.round(ks.reduce(function (s, k) { return s + res.skills[k].est; }, 0) / ks.length * 100) / 100; if (ks.every(function (k) { return res.skills[k].cap; })) o.cap = Math.max.apply(null, ks.map(function (k) { return res.skills[k].cap; })); }
+      res.subjects[sub] = o;
     });
     return res;
   }
@@ -150,6 +177,8 @@
     if (est >= 5.6) return "Above grade 5 work";
     var g = Math.round(est), f = est - g; return "Grade " + g + (f < -0.17 ? " (early)" : f > 0.17 ? " (late)" : " (middle)");
   }
+  // what to show for a skill or subject result
+  function levelOf(r) { if (!r) return "Not enough data"; if (r.ug) return "No grade level yet"; if (r.cap) return "Grade " + r.cap + " or above"; return levelText(r.est); }
   var STATUS = { mastered: { name: "Mastered", color: "#1F9D55", bg: "#E7F7EE", icon: "🌟" }, developing: { name: "Developing", color: "#B7791F", bg: "#FFF6DA", icon: "🌱" }, needs: { name: "Needs practice", color: "#C2410C", bg: "#FFEDE3", icon: "🎯" }, insufficient: { name: "Not enough data", color: "#61708A", bg: "#EEF2F7", icon: "❔" } };
 
   /* ---------- practice records and spaced review ---------- */
@@ -278,6 +307,6 @@
   }
 
   window.LWNAcad = { SUBJECTS: SUBJECTS, SKILLS: SKILLS, FULL: FULL, STATUS: STATUS, skillsFor: skillsFor, load: load, save: save, today: hstDate, uid: uid, grade: profileGrade,
-    make: make, check: check, valid: valid, newAssessment: newAssessment, nextSkill: nextSkill, skillDone: skillDone, record: record, progressOf: progressOf, results: results, levelText: levelText,
+    make: make, check: check, valid: valid, newAssessment: newAssessment, nextSkill: nextSkill, skillDone: skillDone, record: record, progressOf: progressOf, results: results, levelText: levelText, levelOf: levelOf,
     practiced: practiced, dueReviews: dueReviews, practiceStats: practiceStats, recommend: recommend, practiceLink: practiceLink, latest: latest, show: show, round: round, header: header, esc: esc, wireSay: wireSay, addDays: addDays };
 })();

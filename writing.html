@@ -70,7 +70,7 @@
 (function(){
   var A=LWNAcad, B=LWNAcadBank, esc=A.esc, $=function(i){return document.getElementById(i)};
   A.header("Writing");
-  var grade=A.grade(); var last=A.latest("writing"); var L0=last?Math.max(2,Math.min(5.3,last.results.subjects.writing.est)):grade;
+  var grade=A.grade(); var last=A.latest("writing"); var L0=last&&last.results.subjects.writing.est!=null?Math.max(2,Math.min(5.3,last.results.subjects.writing.est)):grade;
   var ACTS={builder:{t:"Sentence Builder",skills:["w-order"]},fix:{t:"Fix the Sentence",skills:["w-complete","w-runon","g-fix"]},combine:{t:"Combine It!",skills:["w-combine"],diff:3},
     detective:{t:"Writing Detective",skills:["w-detail","w-topic","w-conclude"]},transitions:{t:"Transition Time",skills:["w-transition","w-cause"]},story:{t:"Organize the Story",skills:["w-sequence"]}};
   function open(a){

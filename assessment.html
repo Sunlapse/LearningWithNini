@@ -93,16 +93,16 @@
       var sr=r.results.subjects[sub]; if(!sr) return; var S=A.SUBJECTS[sub];
       var ks=Object.keys(r.results.skills).filter(function(k){return A.SKILLS[k].subject===sub});
       ks.sort(function(x,y){return (r.results.skills[y].est||0)-(r.results.skills[x].est||0)});
-      html+='<div class="card res-sub" style="--c:'+S.color+'"><h2>'+S.icon+' '+S.name+' <span class="lvl">'+esc(A.levelText(sr.est))+'</span></h2><p class="note" style="margin:0 0 6px">'+sr.acc+'% correct on '+sr.n+' questions at different levels.</p>'+
-        ks.map(function(k){var x=r.results.skills[k],st=A.STATUS[x.status],w=x.est==null?0:Math.max(3,Math.min(100,(x.est-1.5)/4.5*100)),gm=(r.grade-1.5)/4.5*100;
-          return '<div class="skillrow"><div><div class="nm">'+esc(A.SKILLS[k].name)+'</div><div class="lv">'+esc(A.levelText(x.est))+' · '+x.c+'/'+x.n+'</div></div><div class="sbar" title="Line = starting grade"><i style="width:'+w+'%;background:'+st.color+'"></i><u style="left:'+gm+'%"></u></div><span class="st" style="background:'+st.bg+';color:'+st.color+'">'+st.icon+' '+st.name+'</span></div>'}).join("")+'</div>';
+      html+='<div class="card res-sub" style="--c:'+S.color+'"><h2>'+S.icon+' '+S.name+' <span class="lvl">'+esc(A.levelOf(sr))+'</span></h2><p class="note" style="margin:0 0 6px">'+sr.acc+'% correct on '+sr.n+' questions at different levels.</p>'+
+        ks.map(function(k){var x=r.results.skills[k],st=A.STATUS[x.status],w=x.ug?x.acc:x.est==null?0:Math.max(3,Math.min(100,(x.est-1.5)/4.5*100)),gm=(r.grade-1.5)/4.5*100;
+          return '<div class="skillrow"><div><div class="nm">'+esc(A.SKILLS[k].name)+'</div><div class="lv">'+esc(A.levelOf(x))+' · '+x.c+'/'+x.n+'</div></div><div class="sbar" title="'+(x.ug?'Percent right':'Line = starting grade')+'"><i style="width:'+w+'%;background:'+st.color+(x.ug?';opacity:.55':'')+'"></i>'+(x.ug?'':'<u style="left:'+gm+'%"></u>')+'</div><span class="st" style="background:'+st.bg+';color:'+st.color+'">'+st.icon+' '+st.name+'</span></div>'}).join("")+'</div>';
     });
     var all=Object.keys(r.results.skills).map(function(k){return {k:k,x:r.results.skills[k]}}).filter(function(o){return o.x.n>=3});
     var strong=all.filter(function(o){return o.x.status==="mastered"}).sort(function(p,q){return q.x.est-p.x.est}).slice(0,4);
     var weak=all.filter(function(o){return o.x.status==="needs"||o.x.status==="developing"}).sort(function(p,q){return p.x.est-q.x.est}).slice(0,6);
     html+='<div class="card"><h2>⭐ Strongest skills</h2><p class="note">'+(strong.length?strong.map(function(o){return esc(A.SKILLS[o.k].name)}).join(" · "):"Keep practicing. You'll see mastered skills here soon!")+'</p>'+
       '<h2 style="margin-top:14px">🎯 Practice next</h2><div class="recs">'+(weak.length?weak.map(function(o){var sk=A.SKILLS[o.k];return '<a href="'+A.practiceLink(o.k)+'"><span>'+esc(sk.name)+'<small>'+A.SUBJECTS[sk.subject].name+' · '+A.STATUS[o.x.status].name+'</small></span><span>Practice →</span></a>'}).join(""):'<p class="note">Wow, nothing urgent. Try a harder grade next time!</p>')+'</div>'+
-      '<div class="disclaimer">Learn With Nini curriculum-based skill estimate. Not a standardized test, and not comparable to IXL or school scores. “Not enough data” means we need more questions before deciding.</div>'+
+      '<div class="disclaimer">Learn With Nini curriculum-based skill estimate. Not a standardized test, and not comparable to IXL or school scores. “Not enough data” means we need more questions before deciding. “No grade level yet” means our questions for that skill are the same at every grade, so we only show how many were right. “Grade 3 or above” means the hardest questions we have for that skill were answered well, so the real level could be higher.</div>'+
       '<div class="ac-row"><a class="ac-btn" href="progress.html">📊 See My Progress</a><a class="ac-btn ghost" href="learn.html">Back to Learn</a></div></div>';
     app.innerHTML=html; window.scrollTo({top:0});
   }

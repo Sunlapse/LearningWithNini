@@ -61,7 +61,7 @@
 (function(){
   var A=LWNAcad, B=LWNAcadBank, esc=A.esc, $=function(i){return document.getElementById(i)};
   A.header("Grammar");
-  var grade=A.grade(), last=A.latest("grammar"), L0=last?Math.max(2,Math.min(5.3,last.results.subjects.grammar.est)):grade;
+  var grade=A.grade(), last=A.latest("grammar"), L0=last&&last.results.subjects.grammar.est!=null?Math.max(2,Math.min(5.3,last.results.subjects.grammar.est)):grade;
   var ACTS={patrol:{t:"Punctuation Patrol",skills:["g-endpunct","g-commas","g-apos","g-caps"]},repair:{t:"Sentence Repair Shop",skills:["g-fix","g-caps","w-runon"]},mix:{t:"Grammar Battle",skills:["g-tense","g-sva","g-plural","g-pronoun","g-conj"]}};
   function open(a){
     $("menu").hidden=true; var p=$("play"); p.hidden=false; history.replaceState(null,"","#"+a); window.scrollTo({top:0});
