@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Grammar | Learn With Nini</title>
+<meta name="description" content="Grammar detective, punctuation patrol and word sort games for kids.">
+<link rel="canonical" href="https://learnwithnini.com/grammar.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Grammar"><meta property="og:description" content="Grammar detective, punctuation patrol and word sort games for kids.">
+<meta property="og:url" content="https://learnwithnini.com/grammar.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#7B4FD8;--soft:#F3EEFF}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gd-text{font-size:20px;line-height:2.1;font-weight:700;color:#1B3352;background:#FBFDFF;border:2px solid #E3ECF7;border-radius:16px;padding:12px 14px}
+.gd-w{display:inline;border:0;background:none;font:inherit;color:inherit;padding:2px 3px;margin:0 -1px;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd-w:active{background:#EEF2FF}
+.gd-w.found{background:#E7F7EE;color:#1F7A44;font-weight:900;text-decoration:underline wavy #1F9D55}
+.gd-w.oops{background:#FFF1F0;animation:sh .3s}
+.gd-w.missed{background:#FFEDE3;color:#B9560F;font-weight:900;text-decoration:underline wavy #C2410C}
+.gd-w.sel{outline:3px solid var(--accent)}
+@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.gd-fix{margin-top:10px;border:2px solid #D8CBF7;background:#F8F5FF;border-radius:16px;padding:12px}
+.gd-fix .ac-row{margin-top:8px}
+.gd-stat{display:flex;gap:12px;flex-wrap:wrap;font-weight:900;color:var(--muted);margin:8px 0}
+.ws-sent{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ws-sent button{min-height:48px;border:2px solid #CBD7E6;background:#fff;border-radius:12px;padding:0 14px;font-weight:900;font-size:18px;color:var(--ink);cursor:pointer}
+.ws-sent button.plain{border-style:dashed;color:#9AA7BA;cursor:default}
+.ws-sent button.sel{border-color:var(--accent);background:#F3EEFF}
+.ws-sent button.put{opacity:.35}
+.ws-bins{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ws-bin{border:3px solid var(--line);border-radius:16px;padding:8px;min-height:92px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.ws-bin b{display:block;font-size:15px;margin-bottom:4px}
+.ws-bin small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-bottom:4px}
+.ws-bin span{display:inline-block;margin:3px;padding:4px 9px;border-radius:10px;background:#F1F5FB;font-weight:900}
+.ws-bin span.ok{background:#E7F7EE;color:#1F7A44}.ws-bin span.no{background:#FFF1F0;color:#B42318;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero"><img src="/nini-face.webp" alt=""><div><h1>🔤 Grammar &amp; Mechanics</h1><p>Find mistakes, fix sentences and sort words like a grammar pro.</p></div></section>
+  <div id="menu" class="card"><h2>Pick a game</h2><div class="acts">
+    <button class="tile" data-a="detective" style="border-color:#D8CBF7;background:#F8F5FF"><span class="ic">🕵️</span><b>Grammar Detective</b><small>Each story has hidden mistakes. Tap them and fix them!</small></button>
+    <button class="tile" data-a="patrol"><span class="ic">🚨</span><b>Punctuation Patrol</b><small>Periods, question marks, commas, apostrophes and capitals.</small></button>
+    <button class="tile" data-a="sort"><span class="ic">🗂️</span><b>Word Sort</b><small>Sort the words: noun, verb, adjective, adverb or pronoun?</small></button>
+    <button class="tile" data-a="repair"><span class="ic">🛠️</span><b>Sentence Repair Shop</b><small>Type the sentence the right way.</small></button>
+    <button class="tile" data-a="mix"><span class="ic">⚔️</span><b>Grammar Battle</b><small>Verb tenses, subject-verb agreement, plurals, pronouns and joining words.</small></button>
+  </div></div>
+  <div id="play" class="card" hidden></div>
+</div>
+<script>
+(function(){
+  var A=LWNAcad, B=LWNAcadBank, esc=A.esc, $=function(i){return document.getElementById(i)};
+  A.header("Grammar");
+  var grade=A.grade(), last=A.latest("grammar"), L0=last?Math.max(2,Math.min(5.3,last.results.subjects.grammar.est)):grade;
+  var ACTS={patrol:{t:"Punctuation Patrol",skills:["g-endpunct","g-commas","g-apos","g-caps"]},repair:{t:"Sentence Repair Shop",skills:["g-fix","g-caps","w-runon"]},mix:{t:"Grammar Battle",skills:["g-tense","g-sva","g-plural","g-pronoun","g-conj"]}};
+  function open(a){
+    $("menu").hidden=true; var p=$("play"); p.hidden=false; history.replaceState(null,"","#"+a); window.scrollTo({top:0});
+    if(a==="detective") return detective(p);
+    if(a==="sort") return sort(p);
+    var cfg=ACTS[a]; if(!cfg){back();return}
+    var seen={}, L=L0, ks=cfg.skills.filter(function(k){var s=A.SKILLS[k];return grade>=s.min-1&&grade<=s.max+1});
+    A.round({root:p,title:cfg.t,count:10,backHref:"grammar.html",backLabel:"More grammar",
+      onResult:function(it,ok){L=Math.max(1.8,Math.min(5.6,L+(ok?0.25:-0.3)))},
+      nextItem:function(i){return A.make(ks[i%ks.length],L,seen)}});
+  }
+  function back(){$("menu").hidden=false;$("play").hidden=true;history.replaceState(null,"","grammar.html")}
+  document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){open(b.dataset.a)}});
+
+  /* ---------- Grammar Detective: original stories with planted mistakes ----------
+     [shown|correct|why|skill]  skill: t tense, s agreement, p plural, c capitals, e end mark, a apostrophe, n pronoun, f word choice, d adverb */
+  var SK={t:"g-tense",s:"g-sva",p:"g-plural",c:"g-caps",e:"g-endpunct",a:"g-apos",n:"g-pronoun",f:"g-fix",d:"g-adv"};
+  var STORIES=[
+    {g:2,title:"Beach Day",text:"Last summer my family [goed|went|The past tense of go is went.|t] to the beach. We [was|were|Use were with we.|s] so excited! My brother found three [crabs's|crabs|A plural just adds -s. It does not need an apostrophe.|a] in the sand. [mom|Mom|Mom is used as her name here, so it gets a capital letter.|c] packed sandwiches, and we ate them under a big umbrella."},
+    {g:2,title:"Leilani's Puppies",text:"[my|My|Every sentence begins with a capital letter.|c] friend Leilani has two [puppys|puppies|When a word ends in a consonant + y, change the y to i and add -es.|p]. They [runs|run|Use run with they.|s] around the yard all day. Leilani [feed|feeds|Use feeds with one person (she feeds).|s] them every morning before school."},
+    {g:2,title:"Rainy Day",text:"Yesterday it [rain|rained|Yesterday means the past, so use rained.|t] all afternoon. Kai and [me|I|Kai and I stayed inside. Try it without Kai: I stayed inside.|n] stayed inside and played board games. He [don't|doesn't|Use doesn't with he.|s] like losing, but he laughed when I won. We [eated|ate|The past tense of eat is ate.|t] popcorn while we played."},
+    {g:3,title:"Museum Trip",text:"Our class took a trip to the science museum on [friday|Friday|Days of the week always begin with a capital letter.|c]. We saw a giant whale skeleton and [a|an|Use an before a word that starts with a vowel sound, like old.|f] old rocket. [Me|I|Use I when you are the one doing the action.|n] learned that the [suns|sun's|The light belongs to the sun, so add an apostrophe: sun's.|a] light takes about eight minutes to reach Earth."},
+    {g:3,title:"Busy Bees",text:"Bees are amazing [insect|insects|There are many bees, so use the plural: insects.|p]. A bee can visit hundreds of flowers in one day to collect nectar. Back at the hive, the bees [turns|turn|Use turn with bees (more than one).|s] the nectar into honey. Without bees, many plants could not grow [fruit,|fruit.|This is the end of a telling sentence, so it needs a period.|e]"},
+    {g:3,title:"Kite Flying",text:"On Saturday, Ana [bringed|brought|The past tense of bring is brought.|t] her new kite to the park. The wind was [real|really|Really tells how strong the wind was. It is an adverb.|d] strong. The kite flew so high that it almost touched the clouds. When the wind stopped, the kite [fall|fell|The past tense of fall is fell.|t] gently to the grass."},
+    {g:4,title:"Rainbows",text:"Have you ever seen a [rainbow.|rainbow?|This sentence asks a question, so it ends with a question mark.|e] Rainbows appear when sunlight shines through raindrops. The light [bend|bends|Use bends with the light (one thing).|s] and splits into many colors. If you look closely, [their|there|There tells about a place or starts “there is.” Their means belonging to them.|f] is sometimes a second, fainter rainbow above the first one."},
+    {g:4,title:"Tomato Garden",text:"The students in Ms. Ortiz’s class [has|have|The subject is students (more than one), so use have.|s] been growing tomatoes. Each morning, they measure the plants and write the results in [there|their|Their means belonging to them.|f] notebooks. The tallest plant is now taller [then|than|Use than when you compare two things.|f] the teacher’s desk! [Its|It’s|It’s is short for it is.|a] amazing how fast they grow."},
+    {g:4,title:"Grandpa's Farm",text:"My grandpa grew up on a farm in [iowa|Iowa|Names of states are proper nouns, so they need a capital letter.|c]. When he was a boy, he [wake|woke|The past tense of wake is woke.|t] up before sunrise to feed the chickens. He told me that he [seen|saw|Use saw by itself. Seen needs a helper, like has seen.|t] a tornado once. Today, [him|he|Use he when he is the one doing the action.|n] still wakes up early every day."},
+    {g:5,title:"The Volcano Report",text:"Mount Kilauea is one of the most active [volcanos|volcanoes|Volcano is one of the -o words that adds -es: volcanoes.|p] in the world. Scientists [watches|watch|Use watch with scientists (more than one).|s] it closely, because lava can change direction quickly. In 2018, an eruption [destroy|destroyed|The eruption happened in the past, so use destroyed.|t] hundreds of homes. Even so, many people on the [big|Big|Big Island is the name of a place, so both words get capitals.|c] Island love living near the volcano."},
+    {g:5,title:"Robotics Club",text:"Every Tuesday, our robotics club meets in the library. Last week, Jordan and [i|I|The word I is always a capital letter.|c] built a robot that could sort blocks by color. It worked perfectly until the [batterys|batteries|Change y to i and add -es: batteries.|p] ran out. Neither of us [were|was|Neither of us means not one of us, so use was.|s] ready to give up, so we charged them and tried again. The robot moved more [quick|quickly|Quickly tells how the robot moved. It is an adverb.|d] the second time."}
+  ];
+  function parse(text){var out=[],re=/\[([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|([a-z])\]([.,!?;:]*)|\S+/g,m;while((m=re.exec(text))){if(m[1]){var x=m[5]||"";out.push({w:m[1]+x,fix:m[2]+x,why:m[3],sk:SK[m[4]]})}else out.push({w:m[0]})}return out}
+  function clean(s){return String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim()}
+  function detective(root){
+    var pool=STORIES.filter(function(s){return Math.abs(s.g-L0)<=1.2}); if(pool.length<4) pool=STORIES.slice();
+    var list=B.helpers.shuffle(pool).slice(0,4), n=0, totalFound=0, totalErr=0;
+    function one(){
+      if(n>=list.length) return done();
+      var S=list[n], toks=parse(S.text), errs=toks.filter(function(t){return t.fix}), found=0, wrongTaps=0, finished=false, cur=-1;
+      function draw(){
+        root.innerHTML='<div class="ac-rbar"><span>Grammar Detective · '+(n+1)+' of '+list.length+'</span><span class="pill" style="background:#F3EEFF;color:#6B3FD0">'+esc(S.title)+'</span></div>'+
+          '<p class="note" style="margin:0 0 8px">This story has <b>'+errs.length+' mistakes</b>. Tap a word you think is wrong.</p>'+
+          '<div class="gd-text">'+toks.map(function(t,i){var c=t.done?" found":t.missed?" missed":"";if(i===cur)c+=" sel";return '<button type="button" class="gd-w'+c+'" data-i="'+i+'">'+esc(t.done?t.fix:t.w)+'</button>'}).join(" ")+'</div>'+
+          '<div class="gd-stat"><span>🔍 Found: '+found+' / '+errs.length+'</span><span>'+(wrongTaps?'Oops taps: '+wrongTaps:'')+'</span></div><div id="gdFix"></div>'+
+          (finished?'':'<div class="ac-row"><button class="ac-btn ghost" id="gdGive">I can’t find any more</button></div>');
+        root.querySelectorAll(".gd-w").forEach(function(b){b.onclick=function(){tap(+b.dataset.i,b)}});
+        if($("gdGive")) $("gdGive").onclick=finish;
+        if(cur>=0) fixPanel();
+      }
+      function tap(i,b){
+        if(finished) return; var t=toks[i]; if(t.done) return;
+        if(!t.fix){ wrongTaps++; b.classList.add("oops"); setTimeout(function(){b.classList.remove("oops")},350); var st=root.querySelector(".gd-stat span:last-child"); if(st) st.textContent="That word is correct! Oops taps: "+wrongTaps; return }
+        cur=i; draw();
+      }
+      function fixPanel(){
+        var t=toks[cur], opts=B.helpers.shuffle([t.fix,t.w]);
+        $("gdFix").innerHTML='<div class="gd-fix"><b>You found one! 🔎 How should “'+esc(t.w)+'” be written?</b><div class="ac-row"><input class="ac-in" id="gdIn" value="'+esc(t.w)+'" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="max-width:240px"><button class="ac-btn" id="gdOk">Fix it ✓</button></div><div class="ac-row" id="gdOpts"><button class="ac-btn ghost" id="gdShow">Show me choices</button></div><div id="gdMsg"></div></div>';
+        var inp=$("gdIn"); try{inp.focus({preventScroll:true});inp.select()}catch(e){}
+        function attempt(v){
+          var want=clean(t.fix), got=clean(v); if(t.sk!=="g-endpunct"){want=want.replace(/[.,!?;:]+$/,"");got=got.replace(/[.,!?;:]+$/,"")}
+          var ok=got===want; t.tries=(t.tries||0)+1;
+          if(ok){ t.done=true; found++; cur=-1; A.practiced({subject:"grammar",skill:t.sk,prompt:"Fix the mistake: “"+t.w+"” in “"+S.title+"”",answer:t.fix,sig:"gd|"+S.title+"|"+t.w},t.tries===1,0,v);
+            try{if(window.fun)fun("right")}catch(e){}
+            draw(); $("gdFix").innerHTML='<div class="ac-say-good"><img src="/nini-face.webp" alt=""><div><b>Fixed! “'+esc(t.w)+'” → “'+esc(t.fix)+'”</b><p>'+esc(t.why)+'</p></div></div>';
+            if(found===errs.length) finish();
+          } else { $("gdMsg").innerHTML='<p class="note" style="color:var(--bad);margin:8px 0 0">Not quite. Look again'+(t.tries>=2?' or tap “Show me choices.”':'.')+'</p>'; try{if(window.fun)fun("wrong")}catch(e){} }
+        }
+        $("gdOk").onclick=function(){attempt(inp.value)};
+        inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();attempt(inp.value)}};
+        $("gdShow").onclick=function(){t.tries=(t.tries||0)+1;$("gdOpts").innerHTML=opts.map(function(o){return '<button class="ac-btn ghost" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("");$("gdOpts").querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){attempt(b.dataset.o)}})};
+      }
+      function finish(){
+        if(finished) return; finished=true; cur=-1;
+        errs.forEach(function(t){if(!t.done){t.missed=true;A.practiced({subject:"grammar",skill:t.sk,prompt:"Find the mistake in “"+S.title+"”: “"+t.w+"”",answer:t.fix,sig:"gd|"+S.title+"|"+t.w},false,0,"(not found)")}});
+        totalFound+=found; totalErr+=errs.length; draw();
+        var miss=errs.filter(function(t){return t.missed});
+        $("gdFix").innerHTML='<div class="ac-say-'+(miss.length?'bad':'good')+'"><img src="/nini-face.webp" alt=""><div><b>'+(miss.length?'You found '+found+' of '+errs.length+'. Here’s what was hiding:':'Case closed! You found every mistake! 🕵️')+'</b>'+(miss.length?'<p>'+miss.map(function(t){return '“'+esc(t.w)+'” → “'+esc(t.fix)+'”: '+esc(t.why)}).join("<br>")+'</p>':'')+'</div></div><button class="ac-go next" id="gdNext" style="width:100%;margin-top:10px">Next story →</button>';
+        $("gdNext").onclick=function(){n++;one()};
+      }
+      draw();
+    }
+    function done(){
+      var r=totalFound;
+      try{if(window.LWNXP&&r)LWNXP.add(Math.min(15,r+3),"Grammar Detective")}catch(e){}
+      try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"academics"}}))}catch(e){}
+      root.innerHTML='<div class="ac-done"><div class="ac-stars">'+(r>=totalErr*.85?"⭐⭐⭐":r>=totalErr*.5?"⭐⭐☆":"⭐☆☆")+'</div><h2>You found '+r+' of '+totalErr+' mistakes!</h2><div class="ac-row" style="justify-content:center"><button class="ac-btn" id="again">New cases 🔁</button><a class="ac-btn ghost" href="grammar.html">More grammar</a></div></div>';
+      $("again").onclick=function(){detective(root)};
+    }
+    one();
+  }
+
+  /* ---------- Word Sort ---------- */
+  function sort(root){
+    var BINS=[["N","Noun","person, place, thing"],["V","Verb","action word"],["J","Adjective","describes a noun"],["D","Adverb","tells how, when, where"],["P","Pronoun","takes a noun’s place"]];
+    var useD=grade>=3, sents=B.helpers.shuffle(B.TAGGED.filter(function(s){return useD||!s.some(function(x){return x.t==="D"})})).slice(0,5), n=0, right=0, total=0;
+    function one(){
+      if(n>=sents.length) return done();
+      var s=sents[n], words=s.map(function(x,i){return {w:x.w,t:x.t,i:i,put:null}}), sel=-1, checked=false;
+      var bins=BINS.filter(function(b){return b[0]!=="D"||useD}).filter(function(b){return b[0]!=="P"||s.some(function(x){return x.t==="P"})});
+      function draw(){
+        root.innerHTML='<div class="ac-rbar"><span>Word Sort · '+(n+1)+' of '+sents.length+'</span></div><p class="note" style="margin:0">Tap a word, then tap its box. Grey words (like “the” and “a”) stay out.</p>'+
+          '<div class="ws-sent">'+words.map(function(x){return x.t?'<button type="button" data-w="'+x.i+'" class="'+(x.i===sel?'sel':'')+(x.put?' put':'')+'">'+esc(x.w)+'</button>':'<button type="button" class="plain" tabindex="-1">'+esc(x.w)+'</button>'}).join("")+'</div>'+
+          '<div class="ws-bins">'+bins.map(function(b){return '<button type="button" class="ws-bin" data-b="'+b[0]+'"><b>'+b[1]+'</b><small>'+b[2]+'</small>'+words.filter(function(x){return x.put===b[0]}).map(function(x){return '<span class="'+(checked?(x.t===x.put?'ok':'no'):'')+'" data-back="'+x.i+'">'+esc(x.w)+'</span>'}).join("")+'</button>'}).join("")+'</div>'+
+          '<button class="ac-go'+(checked?' next':'')+'" id="wsGo" style="width:100%;margin-top:12px" '+(!checked&&words.some(function(x){return x.t&&!x.put})?'disabled':'')+'>'+(checked?'Next →':'Check ✓')+'</button><div id="wsFb" style="margin-top:10px"></div>';
+        root.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){if(checked)return;var i=+b.dataset.w;if(words[i].put){words[i].put=null}sel=i;draw()}});
+        root.querySelectorAll("[data-b]").forEach(function(b){b.onclick=function(e){if(checked)return;var back=e.target.closest("[data-back]");if(back){words[+back.dataset.back].put=null;draw();return}if(sel<0)return;words[sel].put=b.dataset.b;sel=-1;var nx=words.filter(function(x){return x.t&&!x.put})[0];if(nx)sel=nx.i;draw()}});
+        $("wsGo").onclick=check;
+        if(checked) feedback();
+      }
+      function check(){
+        if(checked){n++;one();return}
+        checked=true; words.forEach(function(x){if(!x.t)return;total++;var ok=x.put===x.t;if(ok)right++;var sk={N:"g-noun",V:"g-verb",J:"g-adj",D:"g-adv",P:"g-pronoun"}[x.t];
+          A.practiced({subject:"grammar",skill:sk,prompt:"Word Sort: what part of speech is “"+x.w+"” in “"+s.map(function(y){return y.w}).join(" ")+".”?",answer:B.POS[x.t],sig:"ws|"+x.w+"|"+n+"|"+s.map(function(y){return y.w}).join(" ")},ok,0,B.POS[x.put]||"")});
+        try{if(window.fun)fun(words.every(function(x){return !x.t||x.put===x.t})?"right":"wrong")}catch(e){}
+        draw();
+      }
+      function feedback(){
+        var bad=words.filter(function(x){return x.t&&x.put!==x.t});
+        $("wsFb").innerHTML='<div class="ac-say-'+(bad.length?'bad':'good')+'"><img src="/nini-face.webp" alt=""><div><b>'+(bad.length?'Almost!':'All sorted! 🎉')+'</b>'+(bad.length?'<p>'+bad.map(function(x){return '“'+esc(x.w)+'” is a '+B.POS[x.t]+'.'}).join(" ")+'</p>':'')+'</div></div>';
+      }
+      var first=words.filter(function(x){return x.t})[0]; sel=first?first.i:-1; draw();
+    }
+    function done(){
+      try{if(window.LWNXP&&right)LWNXP.add(Math.min(15,Math.round(right/2)+3),"Word Sort")}catch(e){}
+      try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"academics"}}))}catch(e){}
+      root.innerHTML='<div class="ac-done"><div class="ac-stars">'+(right>=total*.85?"⭐⭐⭐":right>=total*.6?"⭐⭐☆":"⭐☆☆")+'</div><h2>'+right+' of '+total+' words sorted right!</h2><p class="note">Nouns name things. Verbs show action. Adjectives describe nouns. Adverbs tell how, when or where.</p><div class="ac-row" style="justify-content:center"><button class="ac-btn" id="again">Play again 🔁</button><a class="ac-btn ghost" href="grammar.html">More grammar</a></div></div>';
+      $("again").onclick=function(){sort(root)};
+    }
+    one();
+  }
+  var h=location.hash.slice(1); if(h&&(ACTS[h]||h==="detective"||h==="sort")) open(h);
+  window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(x&&(ACTS[x]||x==="detective"||x==="sort"))open(x);else back()});
+})();
+</script>
+</body>
+</html>

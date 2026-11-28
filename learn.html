@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Learn | Learn With Nini</title>
+<meta name="description" content="Math, reading, writing, grammar and vocabulary practice for kids.">
+<link rel="canonical" href="https://learnwithnini.com/learn.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Learn"><meta property="og:description" content="Math, reading, writing, grammar and vocabulary practice for kids.">
+<meta property="og:url" content="https://learnwithnini.com/learn.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#1E6FD9;--soft:#EEF5FF}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.next a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;margin-top:8px;text-decoration:none;color:var(--ink);font-weight:900;background:#fff}
+.next a small{display:block;color:var(--muted);font-weight:800;font-size:13px}
+.next a .go{color:var(--accent);white-space:nowrap}
+.tile.math{border-color:#CFE0F3;background:#F4F8FF}.tile.reading{border-color:#BFE6CF;background:#F2FBF6}.tile.writing{border-color:#F8D2AE;background:#FFF8F1}
+.tile.grammar{border-color:#D8CBF7;background:#F8F5FF}.tile.vocab{border-color:#F6C3D5;background:#FFF5F8}.tile.assess{border-color:#BFD3EE;background:#EEF5FF}.tile.prog{border-color:#E3ECF7;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero"><img src="/nini-face.webp" alt=""><div><h1>📚 Learn with Nini</h1><p>Math, reading, writing, grammar and vocabulary. Pick a subject or start with what’s next for you!</p></div></section>
+  <div class="card"><h2>🎯 Next up for you</h2><div class="next" id="next"></div></div>
+  <div class="card"><h2>Subjects</h2>
+    <div class="grid">
+      <a class="tile math" href="/#game-topics"><span class="ic">🧮</span><b>Math</b><small>All the math games, the Daily Challenge and My Path.</small></a>
+      <a class="tile reading" href="practice.html?subject=reading"><span class="ic">📖</span><b>Reading</b><small>Short passages: main idea, inference, cause & effect and more. Plus the <span style="text-decoration:underline">Daily Read</span>.</small></a>
+      <a class="tile writing" href="writing.html"><span class="ic">✏️</span><b>Writing</b><small>Build sentences, fix run-ons, puzzle paragraphs and write your own.</small></a>
+      <a class="tile grammar" href="grammar.html"><span class="ic">🔤</span><b>Grammar</b><small>Grammar Detective, Punctuation Patrol, Word Sort and more.</small></a>
+      <a class="tile vocab" href="practice.html?subject=vocabulary"><span class="ic">🧩</span><b>Vocabulary</b><small>Synonyms, antonyms, context clues, prefixes and suffixes.</small></a>
+      <a class="tile assess" href="assessment.html"><span class="ic">📋</span><b>Skills Check</b><small>Find what you’ve mastered and what to practice next.</small></a>
+      <a class="tile prog" href="progress.html"><span class="ic">📊</span><b>My Progress</b><small>Skill bars, history, writing and practice stats for kids and parents.</small></a>
+    </div>
+    <p class="note" style="margin:12px 0 0">Daily Read: <a href="reading.html">today’s story →</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  var A=LWNAcad, esc=A.esc; A.header("Learn");
+  var r=A.recommend(5), el=document.getElementById("next"), h="";
+  if(r.reviewsDue) h+='<a href="practice.html?review=1"><span>🔁 Review time<small>'+r.reviewsDue+' question'+(r.reviewsDue>1?'s':'')+' you missed before are ready to try again</small></span><span class="go">Review →</span></a>';
+  r.list.forEach(function(x){var sk=A.SKILLS[x.skill],S=A.SUBJECTS[sk.subject];h+='<a href="'+A.practiceLink(x.skill)+'"><span>'+S.icon+' '+esc(sk.name)+'<small>'+esc(x.why)+'</small></span><span class="go">Practice →</span></a>'});
+  if(!r.hasAssessment) h+='<a href="assessment.html"><span>📋 Take your first Skills Check<small>It finds what you know and picks your practice. About 10–40 minutes, pause anytime.</small></span><span class="go">Start →</span></a>';
+  else if(!r.list.length) h+='<a href="assessment.html"><span>🌟 Everything looks strong!<small>Try a Skills Check at a higher grade to find your next challenge.</small></span><span class="go">Start →</span></a>';
+  el.innerHTML=h;
+})();
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!SKIP.test(k)) out[k] = localStorage.getItem(k); } } catch (e) {}
     return out;
   }
-  function hasProgress(snap) { return !!(snap["dm-log"] && snap["dm-log"] !== "[]") || !!snap["lwn-xp-v1"] || !!snap["lwn-badges-v1"]; }
+  function hasProgress(snap) { return !!(snap["dm-log"] && snap["dm-log"] !== "[]") || !!snap["lwn-xp-v1"] || !!snap["lwn-badges-v1"] || !!snap["lwn-acad-v1"]; }
 
   /* ---------- merging two devices' progress ---------- */
   function mergeLog(a, b) {
@@ -73,6 +73,22 @@
     out.cur = x.cur || y.cur || null;                            // this device's pick wins
     return JSON.stringify(out);
   }
+  // Academics (Skills Checks, practice, writing): union records by id so two iPads never lose a result.
+  function mergeAcad(a, b) {
+    var x = json(a, {}) || {}, y = json(b, {}) || {}, gone = union(x.gone, y.gone), dead = {}; gone.forEach(function (g) { dead[g] = 1; });
+    function byId(p, q, better) { var m = {}, order = []; (p || []).concat(q || []).forEach(function (r) { if (!r || !r.id || dead[r.id]) return; if (!m[r.id]) { m[r.id] = r; order.push(r.id); } else if (better(r, m[r.id])) m[r.id] = r; }); return order.map(function (id) { return m[id]; }); }
+    var out = { v: 1, gone: gone.slice(-300), prefs: Object.assign({}, y.prefs || {}, x.prefs || {}) };
+    out.assessments = byId(x.assessments, y.assessments, function (r, o) { return !!r.finished && (!o.finished || r.finished > o.finished); })
+      .sort(function (p, q) { return String(p.finished || p.started).localeCompare(String(q.finished || q.started)); }).slice(-60);
+    out.writing = byId(x.writing, y.writing, function (r, o) { return ((r.parent && r.parent.date) || "") > ((o.parent && o.parent.date) || ""); }).slice(-40);
+    out.external = byId(x.external, y.external, function () { return false; }).slice(-60);
+    out.practice = {}; [x.practice || {}, y.practice || {}].forEach(function (P) { Object.keys(P).forEach(function (d) { var o = out.practice[d] = out.practice[d] || {}; Object.keys(P[d] || {}).forEach(function (k) { var r = P[d][k]; if (!o[k] || (r && r.n > o[k].n)) o[k] = r; }); }); });
+    var ms = {}; out.mistakes = (x.mistakes || []).concat(y.mistakes || []).filter(function (m) { var k = m && [m.d, m.skill, m.q, m.given].join("|"); if (!m || ms[k]) return false; ms[k] = 1; return true; })
+      .sort(function (p, q) { return String(p.d).localeCompare(String(q.d)); }).slice(-150);
+    out.review = {}; [y.review || {}, x.review || {}].forEach(function (R) { Object.keys(R).forEach(function (k) { var r = R[k], o = out.review[k]; if (!o || (r.box || 0) >= (o.box || 0)) out.review[k] = r; }); });
+    var ip = x.inProgress || y.inProgress; if (ip && out.assessments.some(function (r) { return r.id === ip.id; })) ip = null; if (ip) out.inProgress = ip;
+    return JSON.stringify(out);
+  }
   function merge(local, cloud) {
     var out = {};
     Object.keys(cloud || {}).concat(Object.keys(local || {})).forEach(function (k) {
@@ -88,6 +104,7 @@
       else if (k === "lwn-boss-v1") { var bx = json(l, {}), by = json(c, {}), bo = {}; Object.keys(bx).concat(Object.keys(by)).forEach(function (q) { bo[q] = !!(bx[q] || by[q]); }); out[k] = JSON.stringify(bo); }
       else if (k === "lwn-skills-v1") { var sx = json(l, {}), sy = json(c, {}), so = {}; Object.keys(sx).concat(Object.keys(sy)).forEach(function (d) { var a = sx[d] || {}, b2 = sy[d] || {}, o = so[d] = {}; Object.keys(a).concat(Object.keys(b2)).forEach(function (t) { var p = a[t] || [0, 0], q2 = b2[t] || [0, 0]; o[t] = p[1] >= q2[1] ? p : q2; }); }); out[k] = JSON.stringify(so); }
       else if (/^lwn-event-(?!preview$)/.test(k)) out[k] = mergeEvent(l, c);
+      else if (k === "lwn-acad-v1") out[k] = mergeAcad(l, c);
       else if (k === "lwn-league-best") out[k] = String(Math.max(Number(json(l, 0)) || 0, Number(json(c, 0)) || 0));
       else out[k] = l; // this device's choice wins for settings and everything else
     });

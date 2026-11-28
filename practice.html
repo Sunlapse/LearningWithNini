@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Practice | Learn With Nini</title>
+<meta name="description" content="Skill practice with explanations after every question.">
+<link rel="canonical" href="https://learnwithnini.com/practice.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Practice"><meta property="og:description" content="Skill practice with explanations after every question.">
+<meta property="og:url" content="https://learnwithnini.com/practice.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#1E6FD9;--soft:#EEF5FF}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills button{min-height:46px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-weight:900;color:#33405E;cursor:pointer}
+.skills button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero" id="hero"><img src="/nini-face.webp" alt=""><div><h1 id="h1">Practice</h1><p id="hp">10 questions with help after each one.</p></div></section>
+  <div class="card" id="pickCard"><h2>Pick a skill</h2><div class="skills" id="skills"></div><p class="note" id="lvlNote" style="margin:10px 0 0"></p></div>
+  <div class="card" id="play"></div>
+</div>
+<script>
+(function(){
+  var A=LWNAcad, esc=A.esc, q=new URLSearchParams(location.search), skill=q.get("skill"), subject=q.get("subject"), review=q.get("review");
+  if(skill&&A.SKILLS[skill]) subject=A.SKILLS[skill].subject;
+  if(!subject||!A.SUBJECTS[subject]) subject=subject||"vocabulary";
+  var S=A.SUBJECTS[subject]; document.documentElement.style.setProperty("--accent",S.color); document.documentElement.style.setProperty("--soft",S.soft);
+  A.header(review?"Learn":subject==="vocabulary"?"Vocabulary":subject==="reading"?"Reading":subject==="writing"?"Writing":subject==="grammar"?"Grammar":"Learn");
+  var grade=A.grade();
+  // start at the level the last assessment found for this skill/subject (practice never changes that result)
+  function startLevel(k){var a=A.latest(A.SKILLS[k].subject); if(a&&a.results.skills[k]&&a.results.skills[k].est) return Math.max(2,Math.min(5.3,a.results.skills[k].est)); if(a&&a.results.subjects[A.SKILLS[k].subject]) return a.results.subjects[A.SKILLS[k].subject].est; return grade;}
+  var list=A.skillsFor(subject,grade);
+  document.getElementById("h1").textContent=review?"🔁 Review time":S.icon+" "+S.name+" practice";
+  document.getElementById("hp").textContent=review?"Questions you missed before. Get them right to move them further out.":"10 questions. After each one you'll see why the answer is right.";
+  var sk=document.getElementById("skills");
+  function draw(){sk.innerHTML='<button type="button" data-k="" class="'+(!skill?'on':'')+'">🎲 Mix of everything</button>'+list.map(function(k){return '<button type="button" data-k="'+k+'" class="'+(k===skill?'on':'')+'">'+esc(A.SKILLS[k].name)+'</button>'}).join("");
+    sk.querySelectorAll("button").forEach(function(b){b.onclick=function(){skill=b.dataset.k||null;history.replaceState(null,"",skill?"?skill="+skill:"?subject="+subject);draw();go()}});}
+  if(review) document.getElementById("pickCard").hidden=true; else draw();
+  function go(){
+    var seen={}, L={}, due=A.dueReviews(function(it){return review||(skill?it.skill===skill:it.subject===subject)});
+    var n=review?Math.min(10,Math.max(1,due.length)):10;
+    var k0=skill||list[0]; document.getElementById("lvlNote").textContent="Questions start near "+A.levelText(startLevel(k0)).toLowerCase().replace("grade","grade")+" and get harder as you get them right.";
+    A.round({root:document.getElementById("play"),title:review?"Review":(skill?A.SKILLS[skill].name:S.name+" mix"),count:n,backHref:"learn.html",backLabel:"Back to Learn",
+      onResult:function(it,ok){var k=it._k; if(k&&L[k]!=null) L[k]=Math.max(1.8,Math.min(5.6,L[k]+(ok?0.25:-0.3)));},
+      nextItem:function(i){
+        if(due.length && (review || i%3===2)) return due.shift();
+        if(review) return null;
+        var k=skill||list[Math.floor(Math.random()*list.length)]; if(L[k]==null) L[k]=startLevel(k);
+        var it=A.make(k,L[k],seen); it._k=k; return it;
+      }});
+  }
+  go();
+})();
+</script>
+</body>
+</html>

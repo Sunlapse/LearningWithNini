@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Academic Skills Assessment | Learn With Nini</title>
+<meta name="description" content="A free adaptive skills check for grades 2–5 in math, reading, writing, grammar and vocabulary, with practice recommendations.">
+<link rel="canonical" href="https://learnwithnini.com/assessment.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Academic Skills Assessment"><meta property="og:description" content="A free adaptive skills check for grades 2–5 in math, reading, writing, grammar and vocabulary, with practice recommendations.">
+<meta property="og:url" content="https://learnwithnini.com/assessment.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#1E6FD9;--soft:#EEF5FF}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.types{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.types .tile.on{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--soft)}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.grades button{min-width:70px;min-height:50px;border:2px solid var(--line);background:#fff;border-radius:14px;font-weight:900;font-size:17px;color:#33405E;cursor:pointer}
+.grades button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.resume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FFF6DA;border:2px solid #F5D27A;border-radius:18px;padding:12px 14px;margin-top:14px}
+.resume b{font-family:"Fredoka",sans-serif;font-size:19px}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900;color:var(--muted)}
+.tbar .bar{flex:1;min-width:120px}
+.tbar .bar i{background:linear-gradient(90deg,#45B8ED,#2F7FD6)}
+.subj{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:900;font-size:14px}
+.pause{min-height:44px;border:2px solid #CFE0F3;background:#fff;border-radius:999px;padding:0 14px;font-weight:900;color:#1E5FA8;cursor:pointer}
+.saved{color:var(--good);font-weight:900;text-align:center;font-size:18px;padding:16px}
+.res-sub{border-top:5px solid var(--c);}
+.res-sub h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lvl{font-family:"Fredoka",sans-serif;font-size:26px;color:var(--c)}
+.sbar{position:relative;height:14px;border-radius:999px;background:#E8EEF6}
+.sbar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#203D61;border-radius:2px}
+.recs a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;margin-top:8px;text-decoration:none;color:var(--ink);font-weight:900}
+.recs a small{display:block;color:var(--muted);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+  var A=LWNAcad, $=function(i){return document.getElementById(i)}, esc=A.esc, app=$("app");
+  A.header("Assessment");
+  var TYPES=[["full","🎓","Full Academic Assessment","All 5 subjects · about 60–90 questions. Pause anytime."],["math","🧮","Math","7 skills · about 25–35 questions"],["reading","📖","Reading","Short passages · about 30–40 questions"],["writing","✏️","Writing","Sentences & paragraphs · about 30–45 questions"],["grammar","🔤","Grammar","Grammar & mechanics · about 40–55 questions"],["vocabulary","🧩","Vocabulary","Word skills · about 25–35 questions"]];
+  var pickType="full", pickGrade=A.grade(), a=null, seen={}, cur=null;
+
+  function start(){
+    var s=A.load(), ip=s.inProgress;
+    app.innerHTML='<section class="hero"><img src="/nini-face.webp" alt=""><div><h1>📋 Academic Skills Check</h1><p>Find out what you’ve mastered and what to practice next. Questions get harder or easier as you go.</p></div></section>'+
+      (ip?'<div class="resume"><div style="flex:1;min-width:200px"><b>Keep going: '+esc(title(ip.type))+'</b><div class="note">Grade '+ip.grade+' · '+A.progressOf(ip).pct+'% done · started '+ip.date+'</div></div><button class="ac-btn green" id="resume">Resume ▶</button><button class="ac-btn ghost" id="drop">Start over</button></div>':'')+
+      '<div class="card"><h2>1. Pick an assessment</h2><div class="types">'+TYPES.map(function(t){return '<button type="button" class="tile'+(t[0]===pickType?' on':'')+'" data-t="'+t[0]+'"><span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'}).join("")+'</div></div>'+
+      '<div class="card"><h2>2. Pick your grade</h2><p class="note" style="margin:0 0 10px">We start with questions for this grade, then adjust up or down.</p><div class="grades">'+[2,3,4,5].map(function(g){return '<button type="button" data-g="'+g+'" class="'+(g===pickGrade?'on':'')+'">Grade '+g+'</button>'}).join("")+'</div></div>'+
+      '<div class="card"><h2>How it works</h2><ul class="note" style="margin:0;padding-left:20px;line-height:1.7"><li>Do your best. It’s okay to not know some answers. That helps us find the right practice for you.</li><li>You won’t see right or wrong answers during the check. You’ll get your full results at the end.</li><li>There’s no timer. Taking your time never lowers your result.</li><li>You can pause and come back later.</li></ul>'+
+      '<div class="disclaimer">These are <b>Learn With Nini curriculum-based skill estimates</b>, built from grade 2–5 standards like Common Core. They are not a standardized or national test and can’t be compared to IXL or school test scores.</div>'+
+      '<div class="ac-row"><button class="ac-btn orange" id="go">Start '+esc(title(pickType))+' ▶</button></div></div>';
+    app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){pickType=b.dataset.t;start()}});
+    app.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){pickGrade=+b.dataset.g;start()}});
+    $("go").onclick=function(){ if(ip&&!confirm("You have an unfinished assessment. Start a new one instead? The unfinished one will be removed."))return; a=A.newAssessment(pickType,pickGrade); seen={}; persist(); ask(); };
+    if(ip){$("resume").onclick=function(){a=ip;seen={};ask()};$("drop").onclick=function(){if(!confirm("Remove the unfinished assessment?"))return;var s2=A.load();if(s2.inProgress)s2.gone.push(s2.inProgress.id);delete s2.inProgress;A.save(s2);start()}}
+  }
+  function title(t){var x=TYPES.filter(function(y){return y[0]===t})[0];return x?x[2]+(t==="full"?"":" Assessment"):t}
+  function persist(){var s=A.load();s.inProgress=a;A.save(s)}
+  function ask(){
+    var k=A.nextSkill(a); if(!k) return finish();
+    var it=A.make(k,a.per[k].L,seen); if(!it){a.per[k].items.push({lv:a.per[k].L,ok:false,skip:1});return ask();}
+    var S=A.SUBJECTS[A.SKILLS[k].subject], p=A.progressOf(a);
+    app.innerHTML='<div class="card"><div class="tbar"><span class="subj" style="background:'+S.soft+';color:'+S.color+'">'+S.icon+' '+S.name+'</span><span class="bar"><i style="width:'+p.pct+'%"></i></span><span>'+p.pct+'%</span><button type="button" class="pause" id="pause">⏸ Pause</button></div><div id="slot" style="margin-top:14px"></div></div><p class="note" style="text-align:center">Question '+(p.done+1)+' · '+esc(title(a.type))+' · Grade '+a.grade+' start</p>';
+    A.show($("slot"),it,{mode:"test",onAnswer:function(ok,given,ms){A.record(a,k,it,ok,ms);persist();$("slot").innerHTML='<div class="saved">Saved ✓</div>';setTimeout(function(){ask();window.scrollTo({top:0})},350)}});
+    $("pause").onclick=function(){persist();app.innerHTML='<div class="card" style="text-align:center"><div style="font-size:54px">⏸</div><h2>Paused and saved</h2><p class="note">'+A.progressOf(a).pct+'% done. Come back to this page anytime to keep going.</p><div class="ac-row" style="justify-content:center"><button class="ac-btn green" id="r2">Keep going ▶</button><a class="ac-btn ghost" href="learn.html">Back to Learn</a></div></div>';$("r2").onclick=ask};
+  }
+  function finish(){
+    var res=A.results(a), s=A.load(); a.finished=new Date().toISOString(); a.results=res;
+    // keep only the summary needed for history
+    var keep={id:a.id,type:a.type,grade:a.grade,date:a.date,started:a.started,finished:a.finished,ms:a.ms,results:res,items:{}};
+    a.skills.forEach(function(k){keep.items[k]=a.per[k].items.map(function(x){return [x.lv,x.ok?1:0,Math.round((x.ms||0)/1000)]})});
+    s.assessments.push(keep); delete s.inProgress; A.save(s);
+    try{if(window.LWNXP)LWNXP.add(20,"Assessment finished")}catch(e){}
+    try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"academics"}}))}catch(e){}
+    try{if(window.fun)fun("win")}catch(e){}
+    showResults(keep,true);
+  }
+  function showResults(r,fresh){
+    var html='<section class="hero"><img src="/nini-face.webp" alt=""><div><h1>'+(fresh?'🎉 You finished!':'Results')+'</h1><p>'+esc(title(r.type))+' · '+r.date+' · grade '+r.grade+' start · '+Math.max(1,Math.round(r.ms/60000))+' min</p></div></section>';
+    Object.keys(A.SUBJECTS).forEach(function(sub){
+      var sr=r.results.subjects[sub]; if(!sr) return; var S=A.SUBJECTS[sub];
+      var ks=Object.keys(r.results.skills).filter(function(k){return A.SKILLS[k].subject===sub});
+      ks.sort(function(x,y){return (r.results.skills[y].est||0)-(r.results.skills[x].est||0)});
+      html+='<div class="card res-sub" style="--c:'+S.color+'"><h2>'+S.icon+' '+S.name+' <span class="lvl">'+esc(A.levelText(sr.est))+'</span></h2><p class="note" style="margin:0 0 6px">'+sr.acc+'% correct on '+sr.n+' questions at different levels.</p>'+
+        ks.map(function(k){var x=r.results.skills[k],st=A.STATUS[x.status],w=x.est==null?0:Math.max(3,Math.min(100,(x.est-1.5)/4.5*100)),gm=(r.grade-1.5)/4.5*100;
+          return '<div class="skillrow"><div><div class="nm">'+esc(A.SKILLS[k].name)+'</div><div class="lv">'+esc(A.levelText(x.est))+' · '+x.c+'/'+x.n+'</div></div><div class="sbar" title="Line = starting grade"><i style="width:'+w+'%;background:'+st.color+'"></i><u style="left:'+gm+'%"></u></div><span class="st" style="background:'+st.bg+';color:'+st.color+'">'+st.icon+' '+st.name+'</span></div>'}).join("")+'</div>';
+    });
+    var all=Object.keys(r.results.skills).map(function(k){return {k:k,x:r.results.skills[k]}}).filter(function(o){return o.x.n>=3});
+    var strong=all.filter(function(o){return o.x.status==="mastered"}).sort(function(p,q){return q.x.est-p.x.est}).slice(0,4);
+    var weak=all.filter(function(o){return o.x.status==="needs"||o.x.status==="developing"}).sort(function(p,q){return p.x.est-q.x.est}).slice(0,6);
+    html+='<div class="card"><h2>⭐ Strongest skills</h2><p class="note">'+(strong.length?strong.map(function(o){return esc(A.SKILLS[o.k].name)}).join(" · "):"Keep practicing. You'll see mastered skills here soon!")+'</p>'+
+      '<h2 style="margin-top:14px">🎯 Practice next</h2><div class="recs">'+(weak.length?weak.map(function(o){var sk=A.SKILLS[o.k];return '<a href="'+A.practiceLink(o.k)+'"><span>'+esc(sk.name)+'<small>'+A.SUBJECTS[sk.subject].name+' · '+A.STATUS[o.x.status].name+'</small></span><span>Practice →</span></a>'}).join(""):'<p class="note">Wow, nothing urgent. Try a harder grade next time!</p>')+'</div>'+
+      '<div class="disclaimer">Learn With Nini curriculum-based skill estimate. Not a standardized test, and not comparable to IXL or school scores. “Not enough data” means we need more questions before deciding.</div>'+
+      '<div class="ac-row"><a class="ac-btn" href="progress.html">📊 See My Progress</a><a class="ac-btn ghost" href="learn.html">Back to Learn</a></div></div>';
+    app.innerHTML=html; window.scrollTo({top:0});
+  }
+  var id=new URLSearchParams(location.search).get("result");
+  if(id){var r=A.load().assessments.filter(function(x){return x.id===id})[0];if(r){showResults(r,false);return}}
+  start();
+  window.__assess={get:function(){return a}};
+})();
+</script>
+</body>
+</html>

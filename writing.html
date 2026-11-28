@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Writing | Learn With Nini</title>
+<meta name="description" content="Sentence building, paragraph puzzles and writing challenges for kids.">
+<link rel="canonical" href="https://learnwithnini.com/writing.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Writing"><meta property="og:description" content="Sentence building, paragraph puzzles and writing challenges for kids.">
+<meta property="og:url" content="https://learnwithnini.com/writing.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#E8711A;--soft:#FFF1E4}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pz-cards{display:flex;flex-direction:column;gap:8px}
+.pz-card{text-align:left;min-height:52px;border:2px solid #F3D3B2;background:#FFF8F1;border-radius:14px;padding:10px 12px;font-weight:800;font-size:17px;line-height:1.35;color:#3A2E10;cursor:pointer;box-shadow:0 3px 0 #F3D3B2}
+.pz-card.used{opacity:.25;pointer-events:none}
+.pz-slots{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.pz-slot{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:stretch}
+.pz-slot .lab{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-weight:900;font-size:13px;padding:4px;color:#fff}
+.pz-slot .lab.t{background:#E8711A}.pz-slot .lab.d{background:#1E9BB8}.pz-slot .lab.c{background:#7B4FD8}
+.pz-slot button{min-height:52px;border:2px dashed #CBD7E6;background:#F8FBFF;border-radius:12px;text-align:left;padding:8px 12px;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;line-height:1.35}
+.pz-slot button.full{border-style:solid;border-color:#9DB6D8;background:#fff}
+.pz-slot button.ok{border-color:var(--good);background:#E7F7EE}.pz-slot button.no{border-color:var(--bad);background:#FFF1F0}
+@media(max-width:520px){.pz-slot{grid-template-columns:1fr}.pz-slot .lab{justify-content:flex-start;padding:6px 10px}}
+.wc-prompts{display:grid;gap:8px}
+.wc-prompts button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:16px;line-height:1.4;cursor:pointer;color:var(--ink)}
+.wc-prompts button b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.wc-plan{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wc-plan textarea{min-height:70px;border:2px solid #E6D8C7;border-radius:12px;padding:8px 10px;font-weight:700;font-size:16px;resize:vertical;width:100%;color:var(--ink)}
+.wc-box{width:100%;min-height:240px;border:3px solid #CFE0F3;border-radius:16px;padding:12px 14px;font-size:19px;line-height:1.7;font-weight:700;color:#1B3352;background:repeating-linear-gradient(#fff,#fff 31px,#E6EEF8 32px);resize:vertical}
+.wc-box:focus{outline:none;border-color:var(--accent)}
+.wc-count{display:flex;gap:14px;flex-wrap:wrap;font-weight:900;color:var(--muted);margin-top:6px}
+.wc-count .ok{color:var(--good)}
+.rub{display:grid;gap:8px}
+.rub .r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rub .r b{display:block}.rub .r small{color:var(--muted);font-weight:700}
+.rub .stars button{min-width:40px;min-height:40px;border:0;background:none;font-size:24px;cursor:pointer;filter:grayscale(1);opacity:.45}
+.rub .stars button.on{filter:none;opacity:1}
+.auto{border:2px dashed #BFD3EE;border-radius:16px;padding:12px;background:#F8FBFF}
+.auto h3{margin:0 0 6px;font-size:16px}
+.auto li{margin:5px 0;font-weight:700;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero"><img src="/nini-face.webp" alt=""><div><h1>✏️ Writing</h1><p>Build great sentences, organize paragraphs, then write your own!</p></div></section>
+  <div id="menu" class="card"><h2>Pick an activity</h2><div class="acts">
+    <button class="tile" data-a="builder"><span class="ic">🧱</span><b>Sentence Builder</b><small>Put the words in order to build a complete sentence.</small></button>
+    <button class="tile" data-a="fix"><span class="ic">🔧</span><b>Fix the Sentence</b><small>Spot fragments and run-ons, then fix them.</small></button>
+    <button class="tile" data-a="combine"><span class="ic">🔗</span><b>Combine It!</b><small>Join two short sentences into one great one.</small></button>
+    <button class="tile" data-a="puzzle"><span class="ic">🧩</span><b>Paragraph Puzzle</b><small>Topic sentence, details, conclusion. Build the paragraph and toss what doesn’t belong.</small></button>
+    <button class="tile" data-a="detective"><span class="ic">🕵️</span><b>Writing Detective</b><small>Find the main idea, the missing detail and the sentence that doesn’t fit.</small></button>
+    <button class="tile" data-a="transitions"><span class="ic">➡️</span><b>Transition Time</b><small>First, next, however, because… pick the word that links ideas.</small></button>
+    <button class="tile" data-a="story"><span class="ic">📚</span><b>Organize the Story</b><small>Put the beginning, middle and end in order.</small></button>
+    <button class="tile" data-a="challenge" style="border-color:#F8D2AE;background:#FFF8F1"><span class="ic">📝</span><b>Writing Challenge</b><small>Write your own paragraph: opinion, story, how-to and more. Check it with the rubric.</small></button>
+  </div></div>
+  <div id="play" class="card" hidden></div>
+</div>
+<script>
+(function(){
+  var A=LWNAcad, B=LWNAcadBank, esc=A.esc, $=function(i){return document.getElementById(i)};
+  A.header("Writing");
+  var grade=A.grade(); var last=A.latest("writing"); var L0=last?Math.max(2,Math.min(5.3,last.results.subjects.writing.est)):grade;
+  var ACTS={builder:{t:"Sentence Builder",skills:["w-order"]},fix:{t:"Fix the Sentence",skills:["w-complete","w-runon","g-fix"]},combine:{t:"Combine It!",skills:["w-combine"],diff:3},
+    detective:{t:"Writing Detective",skills:["w-detail","w-topic","w-conclude"]},transitions:{t:"Transition Time",skills:["w-transition","w-cause"]},story:{t:"Organize the Story",skills:["w-sequence"]}};
+  function open(a){
+    $("menu").hidden=true; var p=$("play"); p.hidden=false; history.replaceState(null,"","#"+a); window.scrollTo({top:0});
+    if(a==="puzzle") return puzzle(p);
+    if(a==="challenge") return challenge(p);
+    var cfg=ACTS[a]; if(!cfg){back();return}
+    var seen={}, L=L0;
+    A.round({root:p,title:cfg.t,count:8,backHref:"writing.html",backLabel:"More writing",
+      onResult:function(it,ok){L=Math.max(1.8,Math.min(5.6,L+(ok?0.25:-0.3)))},
+      nextItem:function(i){ var k=cfg.skills[i%cfg.skills.length]; return A.make(k,cfg.diff?Math.max(L,3.33):L,seen)}});
+  }
+  function back(){$("menu").hidden=false;$("play").hidden=true;history.replaceState(null,"","writing.html")}
+  document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){open(b.dataset.a)}});
+
+  /* ---------- Paragraph Puzzle ---------- */
+  function puzzle(root){
+    var paras=B.helpers.shuffle(B.PARAS.filter(function(p){return Math.abs(p.g-L0)<=1.5})).slice(0,5), n=0, right=0;
+    function one(){
+      if(n>=paras.length) return done();
+      var P=paras[n], cards=B.helpers.shuffle([P.topic].concat(P.det,[P.off,P.end])), slots=[null,null,null,null,null], checked=false;
+      function draw(){
+        root.innerHTML='<div class="ac-rbar"><span>Paragraph Puzzle · '+(n+1)+' of '+paras.length+'</span><span class="pill" style="background:#FFF1E4;color:#B9560F">'+esc(P.t)+' paragraph</span></div>'+
+          '<p class="note" style="margin:0 0 8px">Tap the sentences to build the paragraph. One sentence does NOT belong, so leave it out!</p><div class="pz-cards">'+cards.map(function(c,i){return '<button class="pz-card'+(slots.indexOf(i)>=0?' used':'')+'" data-i="'+i+'">'+esc(c)+'</button>'}).join("")+'</div>'+
+          '<div class="pz-slots">'+slots.map(function(s,j){var lab=j===0?['t','Topic sentence']:j===4?['c','Conclusion']:['d','Detail '+j];return '<div class="pz-slot"><span class="lab '+lab[0]+'">'+lab[1]+'</span><button data-s="'+j+'" class="'+(s!=null?'full':'')+'">'+(s!=null?esc(cards[s]):'Tap a sentence above')+'</button></div>'}).join("")+'</div>'+
+          '<div class="ac-fb" id="pzFb" style="margin-top:10px"></div><button class="ac-go" id="pzGo" style="margin-top:12px;width:100%" '+(slots.indexOf(null)>=0?'disabled':'')+'>Check my paragraph ✓</button>';
+        root.querySelectorAll(".pz-card").forEach(function(b){b.onclick=function(){if(checked)return;var k=slots.indexOf(null);if(k<0)return;slots[k]=+b.dataset.i;draw()}});
+        root.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){if(checked)return;slots[+b.dataset.s]=null;draw()}});
+        $("pzGo").onclick=check;
+      }
+      function check(){
+        if(checked){n++;one();return} checked=true;
+        var txt=slots.map(function(i){return cards[i]}), ok=[txt[0]===P.topic], mid=txt.slice(1,4);
+        if(P.t==="Narrative") mid.forEach(function(s,i){ok.push(s===P.det[i])}); else mid.forEach(function(s){ok.push(P.det.indexOf(s)>=0)});
+        ok.push(txt[4]===P.end);
+        root.querySelectorAll("[data-s]").forEach(function(b,j){b.classList.add(ok[j]?"ok":"no")});
+        var all=ok.every(Boolean); if(all) right++;
+        A.practiced({subject:"writing",skill:"w-topic",prompt:"Paragraph Puzzle: "+P.topic,answer:P.topic,sig:"pz|"+P.topic},ok[0],0,txt[0]);
+        A.practiced({subject:"writing",skill:"w-detail",prompt:"Paragraph Puzzle: leave out the off-topic sentence",answer:P.off,sig:"pzd|"+P.topic},txt.indexOf(P.off)<0,0,"");
+        A.practiced({subject:"writing",skill:"w-conclude",prompt:"Paragraph Puzzle: conclusion",answer:P.end,sig:"pzc|"+P.topic},ok[4],0,txt[4]);
+        $("pzFb").innerHTML='<div class="ac-say-'+(all?'good':'bad')+'"><img src="/nini-face.webp" alt=""><div><b>'+(all?'Perfect paragraph! ✨':'Almost! Look at the red boxes.')+'</b><p>Topic sentence: “'+esc(P.topic)+'”<br>Doesn’t belong: “'+esc(P.off)+'”<br>Conclusion: “'+esc(P.end)+'”'+(P.t==="Narrative"?'<br>Story details go in time order: first, next, finally.':'<br>The 3 details can go in any order.')+'</p></div></div>';
+        $("pzGo").textContent="Next →"; $("pzGo").classList.add("next");
+        try{if(window.fun)fun(all?"right":"wrong")}catch(e){}
+      }
+      draw();
+    }
+    function done(){
+      try{if(window.LWNXP&&right)LWNXP.add(Math.min(15,right*3),"Paragraph Puzzle")}catch(e){}
+      try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"academics"}}))}catch(e){}
+      root.innerHTML='<div class="ac-done"><div class="ac-stars">'+(right>=4?"⭐⭐⭐":right>=2?"⭐⭐☆":"⭐☆☆")+'</div><h2>'+right+' of '+paras.length+' perfect paragraphs!</h2><p class="note">Every paragraph needs a topic sentence, details that stick to the topic, and a conclusion.</p><div class="ac-row" style="justify-content:center"><button class="ac-btn" id="again">Play again 🔁</button><a class="ac-btn ghost" href="writing.html">More writing</a></div></div>';
+      $("again").onclick=function(){puzzle(root)};
+    }
+    one();
+  }
+
+  /* ---------- Writing Challenge ---------- */
+  var PROMPTS=[
+    {k:"Opinion",t:"Should students have longer recess? Write a paragraph explaining your opinion and give at least two reasons.",plan:["My opinion","Reason 1","Reason 2","My ending"],need:"reasons"},
+    {k:"Opinion",t:"What is the best season of the year? Tell your opinion and give at least two reasons.",plan:["My opinion","Reason 1","Reason 2","My ending"],need:"reasons"},
+    {k:"Persuasive",t:"Write to your principal to convince them to start a school garden. Give at least two strong reasons.",plan:["What I want","Reason 1","Reason 2","My ending"],need:"reasons"},
+    {k:"Persuasive",t:"Convince your family to go on a trip to your favorite place. Give at least two reasons.",plan:["What I want","Reason 1","Reason 2","My ending"],need:"reasons"},
+    {k:"Narrative",t:"Write about a time you tried something new. Tell what happened at the beginning, middle and end.",plan:["Beginning","Middle","End"],need:"sequence"},
+    {k:"Narrative",t:"Write about the best day you ever had at the beach or a park. Use order words like first, next and finally.",plan:["Beginning","Middle","End"],need:"sequence"},
+    {k:"Informational",t:"Teach a younger kid how to make your favorite snack. Use order words like first, next, then and finally.",plan:["What we're making","Step 1","Step 2","Last step"],need:"sequence"},
+    {k:"Informational",t:"Pick an animal you know a lot about. Write a paragraph with a topic sentence and at least three facts.",plan:["My animal","Fact 1","Fact 2","Fact 3"],need:"facts"},
+    {k:"Compare",t:"How are cats and dogs alike and different? Use words like both, but and unlike.",plan:["Alike","Different","My ending"],need:"compare"},
+    {k:"Creative",t:"You find a tiny door in the back of your closet. Write a story about what happens when you open it.",plan:["Beginning","Middle","End"],need:"sequence"},
+    {k:"Creative",t:"Describe a day when everything is made of candy. Use your five senses: what do you see, hear, smell, taste and feel?",plan:["What I see","What I hear & smell","What I taste & feel"],need:"senses"}
+  ];
+  var RUBRIC=[["clarity","Clarity","My idea is clear and easy to understand."],["organization","Organization","Beginning, middle details, and an ending."],["details","Supporting details","Reasons, facts or details that explain my idea."],["sentences","Sentence structure","Complete sentences, no run-ons, some long and some short."],["grammar","Grammar","Right verb forms and subject-verb agreement."],["vocabulary","Vocabulary","Strong, interesting words."],["punctuation","Punctuation & capitals","Capitals at the start, periods and question marks at the end."]];
+  var GOAL={2:30,3:45,4:65,5:85}[Math.max(2,Math.min(5,grade))];
+  function sentencesOf(t){return (t.replace(/\s+/g," ").match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(function(x){return x.trim()}).filter(Boolean)}
+  function words(t){return (t.match(/[A-Za-z’']+/g)||[])}
+  // Simple on-device checks. Labeled as automated hints, not a grade.
+  function autoCheck(text,P){
+    var S=sentencesOf(text), W=words(text), low=text.toLowerCase(), out=[];
+    var noCap=S.filter(function(s){return /^[a-z]/.test(s)}), noEnd=S.filter(function(s){return !/[.!?]["”']?$/.test(s)}), longS=S.filter(function(s){return words(s).length>24&&!/,/.test(s)});
+    var trans=["first","next","then","finally","also","because","for example","however","in conclusion","that is why","another reason","so","after","before","last","both","but","unlike","as a result"].filter(function(w){return new RegExp("\\b"+w+"\\b").test(low)});
+    var iLower=(text.match(/(^|\s)i(\s|')/g)||[]).length;
+    var pw=P.t.toLowerCase(), big=W.filter(function(w,i,a){return w.length>=7&&/^[a-z]/.test(w)&&pw.indexOf(w.toLowerCase())<0&&a.map(function(x){return x.toLowerCase()}).indexOf(w.toLowerCase())===i}).slice(0,8);
+    var counts={};W.forEach(function(w){w=w.toLowerCase();if(w.length>3)counts[w]=(counts[w]||0)+1});var rep=Object.keys(counts).filter(function(w){return counts[w]>=4&&["that","this","with","they","have","because","there"].indexOf(w)<0});
+    out.push([W.length>=GOAL?"✔":"💡","Length: "+W.length+" words, "+S.length+" sentence"+(S.length===1?"":"s")+(W.length>=GOAL?". Great!":". Goal for grade "+grade+": about "+GOAL+" words. Add more details!")]);
+    out.push([noCap.length?"💡":"✔",noCap.length?noCap.length+" sentence"+(noCap.length>1?"s start":" starts")+" with a lowercase letter: “"+esc(noCap[0].slice(0,40))+"…”":"Every sentence starts with a capital."]);
+    if(iLower) out.push(["💡","Remember: the word “I” is always a capital letter."]);
+    out.push([noEnd.length?"💡":"✔",noEnd.length?"Check the end of: “"+esc(noEnd[0].slice(-40))+"”. Does it need a period, question mark or exclamation mark?":"Every sentence has an ending mark."]);
+    out.push([longS.length?"💡":"✔",longS.length?"This sentence is very long. Could it be a run-on? “"+esc(longS[0].slice(0,50))+"…”":"No very long run-on sentences found."]);
+    out.push([trans.length>=2?"✔":"💡",trans.length?"Linking words you used: "+trans.join(", ")+".":"Try linking words like first, also, because or finally."]);
+    if(P.need==="reasons"){var rc=(low.match(/\bbecause\b|\bfirst\b|\bsecond\b|\balso\b|\banother reason\b|\bfinally\b|\bone reason\b/g)||[]).length, op=/\b(i think|i believe|in my opinion|should|the best|i feel)\b/.test(low);
+      out.push([op?"✔":"💡",op?"You clearly told your opinion.":"Tell your opinion clearly, like “I think…” or “Schools should…”"]); out.push([rc>=2?"✔":"💡",rc>=2?"It looks like you gave at least two reasons.":"Give at least two reasons. Words like because, first, also and another reason help the reader find them."]);}
+    if(P.need==="sequence"){var sq=(low.match(/\b(first|next|then|after that|later|finally|at last|in the end)\b/g)||[]).length; out.push([sq>=2?"✔":"💡",sq>=2?"Order words help the reader follow along.":"Use order words like first, next, then and finally."]);}
+    if(P.need==="facts"){out.push([S.length>=4?"✔":"💡",S.length>=4?"You have a topic sentence plus several facts.":"Write a topic sentence plus at least three facts."]);}
+    if(P.need==="compare"){var cw=(low.match(/\b(both|but|unlike|however|alike|different|same)\b/g)||[]).length; out.push([cw>=2?"✔":"💡",cw>=2?"You used compare-and-contrast words.":"Use words like both, but and unlike to show alike and different."]);}
+    if(P.need==="senses"){var se=(low.match(/\b(see|saw|hear|heard|smell|smelled|taste|tasted|feel|felt|looked|sounded|crunch|sweet|soft|sticky)\b/g)||[]).length; out.push([se>=3?"✔":"💡",se>=3?"Great sense words!":"Use more sense words: see, hear, smell, taste, feel."]);}
+    var lastS=S[S.length-1]||""; out.push([/\b(that is why|that's why|in conclusion|for these reasons|so|overall|the end|i hope|now i)\b/i.test(lastS)||S.length<3?"✔":"💡",S.length<3?"Add an ending sentence that wraps it up.":/\b(that is why|that's why|in conclusion|for these reasons|so|overall|the end|i hope|now i)\b/i.test(lastS)?"Your last sentence wraps it up.":"Make sure your last sentence wraps up your idea."]);
+    out.push([big.length>=2?"✔":"💡",big.length?"Strong words: "+big.join(", ")+".":"Try a few bigger, interesting words."]);
+    if(rep.length) out.push(["💡","You used “"+rep[0]+"” "+counts[rep[0]]+" times. Can you swap in a different word?"]);
+    return out;
+  }
+  function challenge(root){
+    var s=A.load(), mine=s.writing.slice(-3).reverse();
+    root.innerHTML='<h2>📝 Writing Challenge</h2><p class="note">Pick a prompt. Plan it, write it, then check it with the rubric. A grown-up can read it later in My Progress.</p><div class="wc-prompts">'+PROMPTS.map(function(p,i){return '<button data-p="'+i+'"><b>'+p.k+'</b>'+esc(p.t)+'</button>'}).join("")+'</div>'+
+      (mine.length?'<h2 style="margin-top:16px">Your recent writing</h2>'+mine.map(function(w){return '<p class="note">'+w.date+' · '+esc(w.kind)+' · '+w.words+' words'+(w.parent?' · ✅ reviewed by a grown-up':'')+'</p>'}).join(""):"");
+    root.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){write(root,PROMPTS[+b.dataset.p])}});
+  }
+  function write(root,P){
+    var t0=Date.now(), draftKey="lwn-wc-draft";
+    var draft={};try{draft=JSON.parse(localStorage.getItem(draftKey)||"{}")}catch(e){}; if(draft.p!==P.t) draft={p:P.t,plan:[],text:""};
+    root.innerHTML='<div class="pill" style="background:#FFF1E4;color:#B9560F">'+P.k+'</div><h2 style="margin-top:8px">'+esc(P.t)+'</h2>'+
+      '<h3 style="margin:14px 0 6px">1. Plan it <span class="note">(optional)</span></h3><div class="wc-plan">'+P.plan.map(function(l,i){return '<label class="field">'+esc(l)+'<textarea data-pl="'+i+'" placeholder="A few words…">'+esc(draft.plan[i]||"")+'</textarea></label>'}).join("")+'</div>'+
+      '<h3 style="margin:16px 0 6px">2. Write it</h3><textarea class="wc-box" id="wcText" placeholder="Start writing here…" autocapitalize="sentences" spellcheck="true">'+esc(draft.text||"")+'</textarea>'+
+      '<div class="wc-count" id="wcCount"></div><div class="ac-row"><button class="ac-btn orange" id="wcCheck">Check my writing ✓</button><button class="ac-btn ghost" id="wcBack">← Other prompts</button></div><div id="wcOut"></div>';
+    var box=$("wcText");
+    function count(){var w=words(box.value).length,s=sentencesOf(box.value).length;$("wcCount").innerHTML='<span class="'+(w>=GOAL?'ok':'')+'">Words: '+w+' / goal '+GOAL+'</span><span>Sentences: '+s+'</span>';
+      draft.text=box.value; draft.plan=[].map.call(root.querySelectorAll("[data-pl]"),function(t){return t.value}); try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch(e){}}
+    box.oninput=count; root.querySelectorAll("[data-pl]").forEach(function(t){t.oninput=count}); count();
+    $("wcBack").onclick=function(){challenge(root)};
+    $("wcCheck").onclick=function(){
+      if(words(box.value).length<5){$("wcOut").innerHTML='<p class="note" style="color:var(--bad)">Write a few sentences first!</p>';return}
+      var auto=autoCheck(box.value,P), self={};
+      $("wcOut").innerHTML='<div class="auto" style="margin-top:14px"><h3>🤖 Automated writing helper</h3><p class="note" style="margin:0 0 6px">These tips come from simple computer checks on this device. They can miss things or be wrong, and they are not a grade.</p><ul style="padding-left:4px;list-style:none;margin:0">'+auto.map(function(a){return '<li>'+a[0]+' '+a[1]+'</li>'}).join("")+'</ul></div>'+
+        '<h3 style="margin:16px 0 6px">3. Check yourself with the rubric</h3><p class="note" style="margin:0 0 8px">Tap 1 to 4 stars for each one. Be honest! Then you can fix your writing above before you save.</p><div class="rub">'+RUBRIC.map(function(r){return '<div class="r"><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><div class="stars" data-r="'+r[0]+'">'+[1,2,3,4].map(function(n){return '<button type="button" data-n="'+n+'" aria-label="'+n+' stars">⭐</button>'}).join("")+'</div></div>'}).join("")+'</div>'+
+        '<div class="ac-row"><button class="ac-btn green" id="wcSave">Save my writing 💾</button></div>';
+      root.querySelectorAll(".stars").forEach(function(g){g.querySelectorAll("button").forEach(function(b){b.onclick=function(){self[g.dataset.r]=+b.dataset.n;g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",+x.dataset.n<=+b.dataset.n)})}})});
+      $("wcSave").onclick=function(){
+        var st=A.load(); st.writing.push({id:A.uid(),date:A.today(),kind:P.k,prompt:P.t,plan:draft.plan,text:box.value.slice(0,6000),words:words(box.value).length,sentences:sentencesOf(box.value).length,mins:Math.max(1,Math.round((Date.now()-t0)/60000)),auto:auto.map(function(a){return a[0]+" "+a[1].replace(/<[^>]+>/g,"")}),self:self,grade:grade});
+        st.writing=st.writing.slice(-40); A.save(st); try{localStorage.removeItem(draftKey)}catch(e){}
+        try{if(window.LWNXP)LWNXP.add(15,"Writing Challenge")}catch(e){}
+        try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"academics"}}))}catch(e){}
+        try{if(window.fun)fun("win")}catch(e){}
+        root.innerHTML='<div class="ac-done"><div class="ac-stars">📝✨</div><h2>Saved! Great writing!</h2><p class="note">A grown-up can read it and add their own rubric check in <a href="progress.html#writing">My Progress → Writing</a>.</p><div class="ac-row" style="justify-content:center"><button class="ac-btn" id="more">Write another</button><a class="ac-btn ghost" href="writing.html">More writing</a></div></div>';
+        $("more").onclick=function(){challenge(root)};
+      };
+      $("wcOut").scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  }
+  var h=location.hash.slice(1); if(h&&(ACTS[h]||h==="puzzle"||h==="challenge")) open(h);
+  window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(x&&(ACTS[x]||x==="puzzle"||x==="challenge"))open(x);else back()});
+})();
+</script>
+</body>
+</html>

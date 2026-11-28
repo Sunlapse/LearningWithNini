@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>My Progress | Learn With Nini</title>
+<meta name="description" content="Skill levels, practice history and writing samples.">
+<link rel="canonical" href="https://learnwithnini.com/progress.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="My Progress"><meta property="og:description" content="Skill levels, practice history and writing samples.">
+<meta property="og:url" content="https://learnwithnini.com/progress.html"><meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<link rel="stylesheet" href="/acad/acad.css?v=1">
+<style>:root{--accent:#1E6FD9;--soft:#EEF5FF}</style>
+<script src="/install-banner.js" defer></script>
+<script src="/fun.js" defer></script>
+<script src="/acad/bank-math.js?v=1"></script><script src="/acad/bank-ela.js?v=1"></script><script src="/acad/core.js?v=1"></script>
+<style>
+.sumgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.sum{border:2px solid var(--line);border-radius:16px;padding:12px;border-top:5px solid var(--c);background:#fff}
+.sum .s{font-weight:900;font-size:14px;color:var(--muted)}
+.sum .v{font-family:"Fredoka",sans-serif;font-size:22px;color:var(--c);line-height:1.2;margin:4px 0}
+.sum small{display:block;font-weight:800;color:var(--muted)}
+.up{color:#1F9D55}.down{color:#C2410C}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lst{margin:0;padding-left:18px}.lst li{margin:5px 0;font-weight:800}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-weight:900;font-size:13px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.hist a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-top:8px;color:var(--ink);text-decoration:none;font-weight:900;background:#fff}
+.hist a small{display:block;color:var(--muted);font-weight:800}
+.cmp select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font-weight:800;font-size:15px;background:#fff;color:var(--ink)}
+.ws{border:1px solid var(--line);border-radius:16px;margin-top:10px;background:#fff}
+.ws>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ws>summary::-webkit-details-marker{display:none}
+.ws .body{padding:0 14px 14px}
+.ws .text{white-space:pre-wrap;font-size:17px;line-height:1.6;font-weight:700;background:#FBFDFF;border:2px solid #E3ECF7;border-radius:14px;padding:12px;color:#1B3352}
+.ws table.t td:nth-child(n+2),.ws table.t th:nth-child(n+2){text-align:center}
+.ws select{min-height:38px;border:2px solid var(--line);border-radius:10px;font-weight:800;background:#fff}
+.ws textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px;font-weight:700;font-size:15px}
+.mist{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.mist p{margin:4px 0;font-size:14px;font-weight:700}
+.mist .g{color:#B42318}.mist .r{color:#1F7A44}
+.ext{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.strand{display:grid;grid-template-columns:1fr 100px auto;gap:6px;margin-top:6px}
+.strand input{min-height:42px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-weight:800;font-size:15px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}.seg button{min-height:38px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font-weight:900;cursor:pointer;color:#33405E}.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero"><img src="/nini-face.webp" alt=""><div><h1>📊 My Progress</h1><p id="who">Skills, levels, practice and writing in one place.</p></div></section>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="view"></div>
+  <p class="disclaimer">Learn with Nini curriculum-based skill estimates. These are not standardized test scores and are not equivalent to IXL or any national test. Results stay in this kid’s private profile on this device and in your family account.</p>
+</div>
+<script>
+(function(){
+  var A=LWNAcad, esc=A.esc, $=function(i){return document.getElementById(i)};
+  A.header("My Progress");
+  var SUBS=Object.keys(A.SUBJECTS);
+  var TABS=[["overview","⭐ Overview"],["assessments","📋 Assessments"],["practice","🎯 Practice"],["writing","📝 Writing"],["outside","📎 Outside scores"]];
+  var tab=(location.hash.slice(1)||"overview"); if(!TABS.some(function(t){return t[0]===tab})) tab="overview";
+  window.addEventListener("load",function(){try{var nm=null; if(window.LWNKids){var ac=LWNKids.active(); nm=LWNKids.list().filter(function(k){return k.id===ac})[0]} if(nm&&nm.name) $("who").textContent=nm.name+"’s skills, levels, practice and writing.";}catch(e){}});
+  function drawTabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>'}).join("");
+    $("tabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;history.replaceState(null,"","#"+tab);drawTabs();render()}})}
+  function fin(){return A.load().assessments.filter(function(a){return a.finished&&a.results})}
+  function mins(ms){var m=Math.round(ms/60000);return m<1?"<1 min":m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"}
+  function stChip(st){var S=A.STATUS[st];return '<span class="st" style="background:'+S.bg+';color:'+S.color+'">'+S.icon+' '+S.name+'</span>'}
+  function skillBar(x,grade){var st=A.STATUS[x.status],w=x.est==null?0:Math.max(3,Math.min(100,(x.est-1.5)/4.5*100)),gm=(grade-1.5)/4.5*100;return '<div class="sbar" title="Line = grade level of the check"><i style="width:'+w+'%;background:'+st.color+'"></i><u style="left:'+gm+'%"></u></div>'}
+
+  /* ---------- Overview ---------- */
+  function overview(){
+    var as=fin(), h='';
+    if(!as.length){ return '<div class="card"><div class="empty">No Skills Check yet.<br><br><a class="ac-btn" href="assessment.html">Take the first Skills Check 📋</a></div></div>'+practiceSummaryCard(); }
+    h+='<div class="card"><h2>Current levels</h2><p class="note" style="margin:0 0 10px">From the most recent Skills Check for each subject. Practice doesn’t change these. Only a new Skills Check does.</p><div class="sumgrid">';
+    SUBS.forEach(function(sub){var S=A.SUBJECTS[sub], a=A.latest(sub); if(!a){h+='<div class="sum" style="--c:#9AA7BA"><div class="s">'+S.icon+' '+S.name+'</div><div class="v">Not checked yet</div><small><a href="assessment.html">Check it →</a></small></div>';return}
+      var r=a.results.subjects[sub], prev=null; as.forEach(function(b){if(b.id!==a.id&&b.finished<a.finished&&b.results.subjects[sub]) prev=b});
+      var d=prev?Math.round((r.est-prev.results.subjects[sub].est)*100)/100:null;
+      h+='<div class="sum" style="--c:'+S.color+'"><div class="s">'+S.icon+' '+S.name+'</div><div class="v">'+esc(A.levelText(r.est))+'</div><small>'+r.acc+'% on '+r.n+' questions · '+a.date+'</small>'+(d!=null?'<small class="'+(d>=0.1?'up':d<=-0.1?'down':'')+'">'+(d>=0.1?'▲ up ':d<=-0.1?'▼ down ':'≈ about the same ')+(Math.abs(d)>=0.1?Math.abs(d).toFixed(1)+' grade':'')+' since '+prev.date+'</small>':'')+'</div>'});
+    h+='</div></div>';
+    var strong=[], need=[];
+    SUBS.forEach(function(sub){var a=A.latest(sub);if(!a)return;Object.keys(a.results.skills).forEach(function(k){if(A.SKILLS[k].subject!==sub)return;var x=a.results.skills[k];if(x.status==="mastered")strong.push([k,x]);if(x.status==="needs"||x.status==="developing")need.push([k,x])})});
+    strong.sort(function(p,q){return q[1].est-p[1].est}); need.sort(function(p,q){return (p[1].status==="needs"?0:1)-(q[1].status==="needs"?0:1)||p[1].est-q[1].est});
+    h+='<div class="two"><div class="card"><h2>🌟 Strengths</h2>'+(strong.length?'<ul class="lst">'+strong.slice(0,8).map(function(o){return '<li>'+A.SUBJECTS[A.SKILLS[o[0]].subject].icon+' '+esc(A.SKILLS[o[0]].name)+' <span class="note">'+esc(A.levelText(o[1].est))+'</span></li>'}).join("")+'</ul>':'<p class="note">No mastered skills yet. Keep going!</p>')+'</div>'+
+      '<div class="card"><h2>🎯 Work on next</h2>'+(need.length?'<ul class="lst">'+need.slice(0,8).map(function(o){return '<li><a href="'+A.practiceLink(o[0])+'">'+A.SUBJECTS[A.SKILLS[o[0]].subject].icon+' '+esc(A.SKILLS[o[0]].name)+'</a> '+stChip(o[1].status)+'</li>'}).join("")+'</ul>':'<p class="note">Nothing flagged. Try a Skills Check at a higher grade.</p>')+'</div></div>';
+    var rec=A.recommend(6);
+    h+='<div class="card"><h2>📌 Recommended practice</h2>'+(rec.reviewsDue?'<p><a class="ac-btn orange" href="practice.html?review=1">🔁 '+rec.reviewsDue+' review question'+(rec.reviewsDue>1?'s':'')+' due</a></p>':'')+
+      (rec.list.length?rec.list.map(function(x){return '<div class="skillrow"><div><div class="nm">'+esc(A.SKILLS[x.skill].name)+'</div><div class="lv">'+esc(x.why)+'</div></div><div></div><a class="ac-btn ghost" href="'+A.practiceLink(x.skill)+'">Practice →</a></div>'}).join(""):'<p class="note">No recommendations right now.</p>')+'</div>';
+    SUBS.forEach(function(sub){var a=A.latest(sub);if(!a)return;var S=A.SUBJECTS[sub],ks=Object.keys(a.results.skills).filter(function(k){return A.SKILLS[k].subject===sub});
+      h+='<div class="card" style="border-top:5px solid '+S.color+'"><h2>'+S.icon+' '+S.name+' skills <span class="note">('+a.date+')</span></h2>'+ks.map(function(k){var x=a.results.skills[k];return '<div class="skillrow"><div><div class="nm">'+esc(A.SKILLS[k].name)+'</div><div class="lv">'+esc(A.levelText(x.est))+' · '+x.c+'/'+x.n+' right</div></div>'+skillBar(x,a.grade)+stChip(x.status)+'</div>'}).join("")+'</div>'});
+    return h+practiceSummaryCard();
+  }
+  function practiceSummaryCard(){var p=A.practiceStats(7).tot;return '<div class="card"><h2>This week’s practice</h2>'+(p.n?'<p style="font-weight:900;margin:0">'+p.n+' questions · '+Math.round(p.c/p.n*100)+'% right · '+mins(p.ms)+'</p><p class="note"><a href="#practice" data-go="practice">See practice details →</a></p>':'<p class="note">No practice this week yet. <a href="learn.html">Pick something to practice →</a></p>')+'</div>'}
+
+  /* ---------- Assessments ---------- */
+  function lineChart(as){
+    var pts=as.filter(function(a){return SUBS.some(function(s){return a.results.subjects[s]})}); if(pts.length<2) return '<p class="note">After two or more Skills Checks, a chart of each subject’s level over time shows up here.</p>';
+    var W=640,H=240,l=44,r=14,t=12,b=34,ys=[1.5,6], X=function(i){return l+(W-l-r)*(pts.length===1?0.5:i/(pts.length-1))}, Y=function(v){return t+(H-t-b)*(1-(v-ys[0])/(ys[1]-ys[0]))};
+    var g='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Level by subject over time">';
+    [2,3,4,5].forEach(function(v){g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E8EEF6"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" font-weight="800" fill="#61708A">Gr '+v+'</text>'});
+    pts.forEach(function(a,i){g+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#61708A">'+a.date.slice(5)+'</text>'});
+    SUBS.forEach(function(sub){var c=A.SUBJECTS[sub].color,seg=[];pts.forEach(function(a,i){var r=a.results.subjects[sub];if(r)seg.push([X(i),Y(r.est)])});if(!seg.length)return;
+      if(seg.length>1)g+='<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round" points="'+seg.map(function(p){return p.join(",")}).join(" ")+'"/>';
+      seg.forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#fff" stroke="'+c+'" stroke-width="3"/>'})});
+    g+='</svg><div class="legend">'+SUBS.filter(function(s){return pts.some(function(a){return a.results.subjects[s]})}).map(function(s){return '<span><i style="background:'+A.SUBJECTS[s].color+'"></i>'+A.SUBJECTS[s].name+'</span>'}).join("")+'</div>';
+    return g;
+  }
+  var TYPEN={full:"Full Skills Check",math:"Math check",reading:"Reading check",writing:"Writing check",grammar:"Grammar check",vocabulary:"Vocabulary check"};
+  function assessments(){
+    var as=fin(), h='';
+    if(!as.length) return '<div class="card"><div class="empty">No Skills Checks yet.<br><br><a class="ac-btn" href="assessment.html">Start one 📋</a></div></div>';
+    h+='<div class="card"><h2>Levels over time</h2>'+lineChart(as)+'</div>';
+    h+='<div class="card hist"><h2>History</h2>'+as.slice().reverse().map(function(a){var subs=SUBS.filter(function(s){return a.results.subjects[s]});return '<a href="assessment.html?result='+a.id+'"><span>'+esc(TYPEN[a.type]||a.type)+' · '+a.date+'<small>Grade '+a.grade+' start · '+mins(a.ms||0)+' · '+subs.map(function(s){return A.SUBJECTS[s].icon+' '+esc(A.levelText(a.results.subjects[s].est))}).join(" · ")+'</small></span><span class="note">Open →</span></a>'}).join("")+'</div>';
+    if(as.length>=2){
+      var opt=function(sel){return as.map(function(a){return '<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+a.date+' · '+esc(TYPEN[a.type]||a.type)+'</option>'}).join("")};
+      h+='<div class="card cmp"><h2>Compare two dates</h2><div class="ac-row"><select id="cA">'+opt(as[as.length-2].id)+'</select><span style="font-weight:900">→</span><select id="cB">'+opt(as[as.length-1].id)+'</select></div><div id="cOut" style="margin-top:10px;overflow-x:auto"></div></div>';
+    }
+    return h;
+  }
+  function compare(){
+    if(!$("cA")) return; var as=fin(), byId={}; as.forEach(function(a){byId[a.id]=a});
+    function go(){var a=byId[$("cA").value], b=byId[$("cB").value]; if(!a||!b) return;
+      var ks=Object.keys(a.results.skills).filter(function(k){return b.results.skills[k]&&a.results.skills[k].n>=3&&b.results.skills[k].n>=3});
+      var subs=SUBS.filter(function(s){return a.results.subjects[s]&&b.results.subjects[s]});
+      if(!subs.length){$("cOut").innerHTML='<p class="note">These two checks don’t share a subject.</p>';return}
+      var row=function(name,x,y,ex,ey){var d=Math.round((y-x)*100)/100;return '<tr><td>'+name+'</td><td>'+esc(ex)+'</td><td>'+esc(ey)+'</td><td class="'+(d>=0.1?'up':d<=-0.1?'down':'')+'" style="font-weight:900">'+(d>=0.1?'▲ ':d<=-0.1?'▼ ':'≈ ')+(Math.abs(d)>=0.1?Math.abs(d).toFixed(1):'')+'</td></tr>'};
+      $("cOut").innerHTML='<table class="t"><tr><th>Subject / skill</th><th>'+a.date+'</th><th>'+b.date+'</th><th>Change</th></tr>'+
+        subs.map(function(s){return row('<b>'+A.SUBJECTS[s].icon+' '+A.SUBJECTS[s].name+'</b>',a.results.subjects[s].est,b.results.subjects[s].est,A.levelText(a.results.subjects[s].est),A.levelText(b.results.subjects[s].est))+
+          ks.filter(function(k){return A.SKILLS[k].subject===s}).map(function(k){var x=a.results.skills[k],y=b.results.skills[k];return row('&nbsp;&nbsp;'+esc(A.SKILLS[k].name),x.est,y.est,A.STATUS[x.status].icon+' '+A.levelText(x.est),A.STATUS[y.status].icon+' '+A.levelText(y.est))}).join("")}).join("")+'</table><p class="note">Change is in grade levels (0.3 ≈ one third of a school year). Small changes can just be a good or bad day.</p>'}
+    $("cA").onchange=go; $("cB").onchange=go; go();
+  }
+
+  /* ---------- Practice ---------- */
+  var range=30;
+  function practice(){
+    var st=A.practiceStats(range), s=A.load(), h='';
+    h+='<div class="card"><div class="ac-row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Practice</h2><span class="seg">'+[[7,"7 days"],[30,"30 days"],[3650,"All time"]].map(function(r){return '<button type="button" data-r="'+r[0]+'" class="'+(r[0]===range?'on':'')+'">'+r[1]+'</button>'}).join("")+'</span></div>'+
+      '<p class="note">Practice is kept separate from Skills Check results. Accuracy shows how often answers were right; time shows how long was spent.</p>';
+    if(!st.tot.n) return h+'<div class="empty">No practice in this time yet.</div></div>';
+    h+='<div class="sumgrid"><div class="sum" style="--c:#1E6FD9"><div class="s">Questions</div><div class="v">'+st.tot.n+'</div></div><div class="sum" style="--c:#1F9D55"><div class="s">Accuracy</div><div class="v">'+Math.round(st.tot.c/st.tot.n*100)+'%</div></div><div class="sum" style="--c:#7B4FD8"><div class="s">Time practicing</div><div class="v">'+mins(st.tot.ms)+'</div></div></div>';
+    // last 14 days bar chart
+    var days=[],d0=A.today(); for(var i=13;i>=0;i--){var d=A.addDays(d0,-i),r=s.practice[d]||{},n=0,c=0;Object.keys(r).forEach(function(k){n+=r[k].n;c+=r[k].c});days.push({d:d,n:n,c:c})}
+    var mx=Math.max.apply(null,days.map(function(x){return x.n}).concat([10])),W=640,H=170,bw=(W-20)/14;
+    h+='<h3 style="margin:16px 0 4px">Last 14 days</h3><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Questions per day">'+days.map(function(x,i){var bh=(H-40)*x.n/mx,ch=(H-40)*x.c/mx,xx=10+i*bw;return '<rect x="'+(xx+4)+'" y="'+(H-24-bh)+'" width="'+(bw-8)+'" height="'+bh+'" rx="4" fill="#F3C8B8"/><rect x="'+(xx+4)+'" y="'+(H-24-ch)+'" width="'+(bw-8)+'" height="'+ch+'" rx="4" fill="#1F9D55"/>'+(x.n?'<text x="'+(xx+bw/2)+'" y="'+(H-28-bh)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#33405E">'+x.n+'</text>':'')+'<text x="'+(xx+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#61708A">'+x.d.slice(8)+'</text>'}).join("")+'</svg><div class="legend"><span><i style="background:#1F9D55"></i>Right</span><span><i style="background:#F3C8B8"></i>Missed</span></div></div>';
+    SUBS.forEach(function(sub){var ks=Object.keys(st.by).filter(function(k){return A.SKILLS[k]&&A.SKILLS[k].subject===sub});if(!ks.length)return;var S=A.SUBJECTS[sub],n=0,c=0,ms=0;ks.forEach(function(k){n+=st.by[k].n;c+=st.by[k].c;ms+=st.by[k].ms});
+      ks.sort(function(p,q){return st.by[q].n-st.by[p].n});
+      h+='<div class="card" style="border-top:5px solid '+S.color+';overflow-x:auto"><h2>'+S.icon+' '+S.name+' <span class="note">'+n+' questions · '+Math.round(c/n*100)+'% · '+mins(ms)+'</span></h2><table class="t"><tr><th>Skill</th><th>Questions</th><th>Accuracy</th><th>Time</th></tr>'+ks.map(function(k){var b=st.by[k],acc=Math.round(b.c/b.n*100);return '<tr><td><a href="'+A.practiceLink(k)+'">'+esc(A.SKILLS[k].name)+'</a></td><td>'+b.n+'</td><td style="font-weight:900;color:'+(acc>=85?'#1F9D55':acc>=65?'#B7791F':'#C2410C')+'">'+acc+'%</td><td>'+mins(b.ms)+'</td></tr>'}).join("")+'</table></div>'});
+    // recurring mistakes
+    var since=A.addDays(A.today(),-range), mm=s.mistakes.filter(function(m){return m.d>=since}), by={}; mm.forEach(function(m){(by[m.skill]=by[m.skill]||[]).push(m)});
+    var top=Object.keys(by).filter(function(k){return A.SKILLS[k]}).sort(function(p,q){return by[q].length-by[p].length}).slice(0,6);
+    h+='<div class="card"><h2>🔁 Recurring mistakes</h2>'+(top.length?'<p class="note" style="margin:0">Skills with the most missed questions. Missed questions come back for review after 1, 3, 7, 14 and 30 days.</p>'+top.map(function(k){var L=by[k].slice(-3).reverse();return '<div class="mist"><b>'+esc(A.SKILLS[k].name)+'</b> <span class="note">'+by[k].length+' missed</span>'+L.map(function(m){return '<p>'+esc(m.q)+'<br><span class="g">Answered: '+esc(m.given||"—")+'</span> · <span class="r">Right: '+esc(m.right)+'</span></p>'}).join("")+'<a class="note" href="'+A.practiceLink(k)+'">Practice this →</a></div>'}).join(""):'<p class="note">No missed questions in this time. 🎉</p>')+'</div>';
+    return h;
+  }
+
+  /* ---------- Writing samples ---------- */
+  var RUB=[["clarity","Clarity"],["organization","Organization"],["details","Supporting details"],["sentences","Sentence structure"],["grammar","Grammar"],["vocabulary","Vocabulary"],["punctuation","Punctuation"]];
+  var LV=["","1 Beginning","2 Developing","3 Proficient","4 Excellent"];
+  function writing(){
+    var s=A.load(), W=s.writing.slice().reverse();
+    if(!W.length) return '<div class="card"><div class="empty">No writing saved yet.<br><br><a class="ac-btn orange" href="writing.html#challenge">Try a Writing Challenge 📝</a></div></div>';
+    var reviewed=W.filter(function(w){return w.parent&&w.parent.rubric}).slice().reverse();
+    var h='<div class="card"><h2>📝 Writing samples</h2><p class="note" style="margin:0">Tap a sample to read the original writing. Grown-ups: add your own rubric scores and a comment. Rubric scores are a guide, not an exact measurement.</p>';
+    if(reviewed.length>=2){var f=reviewed[0],l=reviewed[reviewed.length-1],avg=function(w){var v=RUB.map(function(r){return +w.parent.rubric[r[0]]||0}).filter(Boolean);return v.length?v.reduce(function(a,b){return a+b},0)/v.length:0};
+      h+='<p style="font-weight:900">Grown-up rubric average: '+avg(f).toFixed(1)+' ('+f.date+') → '+avg(l).toFixed(1)+' ('+l.date+')</p>'}
+    h+='</div>';
+    h+=W.map(function(w){var P=w.parent||{},pr=P.rubric||{};
+      return '<details class="ws card" data-id="'+w.id+'"><summary><span>'+esc(w.kind)+' · '+w.date+'<br><span class="note">'+esc(w.prompt.slice(0,80))+(w.prompt.length>80?'…':'')+'</span></span><span class="note">'+w.words+' words'+(P.date?' · ✅ reviewed':' · not reviewed yet')+'</span></summary><div class="body">'+
+        '<p class="note"><b>Prompt:</b> '+esc(w.prompt)+'</p>'+(w.plan&&w.plan.some(function(x){return x&&x.trim()})?'<p class="note"><b>Plan:</b> '+w.plan.filter(function(x){return x&&x.trim()}).map(esc).join(" · ")+'</p>':'')+
+        '<div class="text">'+esc(w.text)+'</div><p class="note">'+w.words+' words · '+w.sentences+' sentences · about '+w.mins+' min</p>'+
+        (w.auto&&w.auto.length?'<div class="auto" style="border:2px dashed #BFD3EE;border-radius:14px;padding:10px;background:#F8FBFF"><b>🤖 Automated helper tips</b> <span class="note">(simple on-device checks, not a grade)</span><ul style="margin:6px 0 0;padding-left:18px">'+w.auto.map(function(a){return '<li style="font-weight:700">'+esc(a)+'</li>'}).join("")+'</ul></div>':'')+
+        '<div style="overflow-x:auto;margin-top:10px"><table class="t"><tr><th>Rubric</th><th>Kid’s self-check</th><th>Grown-up</th></tr>'+RUB.map(function(r){return '<tr><td>'+r[1]+'</td><td>'+(w.self&&w.self[r[0]]?'⭐'.repeat(w.self[r[0]]):'—')+'</td><td><select data-r="'+r[0]+'"><option value="">—</option>'+[1,2,3,4].map(function(n){return '<option value="'+n+'"'+(+pr[r[0]]===n?' selected':'')+'>'+LV[n]+'</option>'}).join("")+'</select></td></tr>'}).join("")+'</table></div>'+
+        '<label class="field" style="margin-top:8px">Grown-up comment<textarea data-c placeholder="What went well? What to try next time?">'+esc(P.comment||"")+'</textarea></label><div class="ac-row"><button class="ac-btn green" data-save>Save review</button><span class="note" data-msg>'+(P.date?'Last reviewed '+P.date:'')+'</span></div></div></details>'}).join("");
+    return h;
+  }
+  function wireWriting(){
+    document.querySelectorAll("details.ws").forEach(function(d){var b=d.querySelector("[data-save]");if(!b)return;b.onclick=function(){
+      var s=A.load(), w=s.writing.filter(function(x){return x.id===d.dataset.id})[0]; if(!w) return; var rub={};
+      d.querySelectorAll("select[data-r]").forEach(function(sel){if(sel.value)rub[sel.dataset.r]=+sel.value});
+      w.parent={rubric:rub,comment:d.querySelector("[data-c]").value.slice(0,1500),date:A.today()}; A.save(s);
+      d.querySelector("[data-msg]").textContent="Saved ✓ "+w.parent.date; var sm=d.querySelector("summary .note:last-child"); if(sm) sm.textContent=w.words+" words · ✅ reviewed";}});
+    var id=new URLSearchParams(location.search).get("w"); if(id){var el=document.querySelector('details.ws[data-id="'+id+'"]');if(el){el.open=true;el.scrollIntoView()}}
+  }
+
+  /* ---------- Outside scores (manual entry, kept separate) ---------- */
+  function outside(){
+    var s=A.load(), X=s.external.slice().sort(function(a,b){return a.date<b.date?1:-1});
+    var h='<div class="card"><h2>📎 Outside scores</h2><p class="note" style="margin:0 0 10px">Optional: type in scores from another program (like an IXL diagnostic or a school report) to keep them next to your Learn with Nini results. They are stored exactly as you type them, kept separate, and never mixed into Learn with Nini estimates. Different programs use different scales, so the numbers can’t be compared directly.</p>'+
+      '<div class="ext"><label class="field">Source<input id="xSrc" value="IXL" maxlength="40"></label><label class="field">Date<input id="xDate" type="date" value="'+A.today()+'"></label><label class="field">Subject<select id="xSub"><option>Math</option><option>ELA</option><option>Reading</option><option>Writing</option><option>Other</option></select></label><label class="field">Overall score<input id="xAll" inputmode="decimal" maxlength="12" placeholder="e.g. 420"></label></div>'+
+      '<h3 style="margin:12px 0 0">Strand scores <span class="note">(optional)</span></h3><div id="xStr"></div><div class="ac-row"><button class="ac-btn ghost" id="xAdd">+ Add a strand</button></div>'+
+      '<label class="field" style="margin-top:8px">Notes<input id="xNote" maxlength="200" placeholder="Optional"></label><div class="ac-row"><button class="ac-btn green" id="xSave">Save outside score</button><span class="note" id="xMsg"></span></div></div>';
+    h+='<div class="card"><h2>Saved</h2>'+(X.length?'<div style="overflow-x:auto">'+X.map(function(x){return '<div class="mist"><b>'+esc(x.source)+' · '+esc(x.subject)+' · '+x.date+'</b>'+(x.overall?' <span class="pill">Overall '+esc(x.overall)+'</span>':'')+(x.strands&&x.strands.length?'<p>'+x.strands.map(function(r){return esc(r[0])+': <b>'+esc(r[1])+'</b>'}).join(" · ")+'</p>':'')+(x.note?'<p class="note">'+esc(x.note)+'</p>':'')+'<button class="ac-btn ghost" data-del="'+x.id+'" style="min-height:36px;padding:0 12px;font-size:13px">Remove</button></div>'}).join("")+'</div>':'<p class="note">No outside scores saved.</p>')+'</div>';
+    return h;
+  }
+  function wireOutside(){
+    function addRow(a,b){var d=document.createElement("div");d.className="strand";d.innerHTML='<input placeholder="Strand (e.g. Fractions)" maxlength="40" value="'+esc(a||"")+'"><input placeholder="Score" inputmode="decimal" maxlength="12" value="'+esc(b||"")+'"><button class="ac-btn ghost" type="button" style="min-height:42px;padding:0 12px">✕</button>';d.querySelector("button").onclick=function(){d.remove()};$("xStr").appendChild(d)}
+    addRow(); addRow(); $("xAdd").onclick=function(){addRow()};
+    $("xSave").onclick=function(){
+      var strands=[].map.call(document.querySelectorAll("#xStr .strand"),function(r){var i=r.querySelectorAll("input");return [i[0].value.trim(),i[1].value.trim()]}).filter(function(r){return r[0]&&r[1]});
+      var all=$("xAll").value.trim(); if(!all&&!strands.length){$("xMsg").textContent="Type an overall score or at least one strand.";return}
+      var s=A.load(); s.external.push({id:A.uid(),source:$("xSrc").value.trim()||"Other",date:$("xDate").value||A.today(),subject:$("xSub").value,overall:all,strands:strands.slice(0,15),note:$("xNote").value.trim()}); s.external=s.external.slice(-60); A.save(s); render();
+    };
+    document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var s=A.load();s.gone.push(b.dataset.del);s.external=s.external.filter(function(x){return x.id!==b.dataset.del});A.save(s);render()}});
+  }
+
+  function render(){
+    var v=$("view"); v.innerHTML=tab==="overview"?overview():tab==="assessments"?assessments():tab==="practice"?practice():tab==="writing"?writing():outside();
+    if(tab==="assessments") compare(); if(tab==="writing") wireWriting(); if(tab==="outside") wireOutside();
+    v.querySelectorAll("[data-r]").forEach(function(b){if(b.tagName==="BUTTON")b.onclick=function(){range=+b.dataset.r;render()}});
+    v.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(e){e.preventDefault();tab=a.dataset.go;history.replaceState(null,"","#"+tab);drawTabs();render();window.scrollTo({top:0})}});
+  }
+  drawTabs(); render();
+  window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(TABS.some(function(t){return t[0]===x})){tab=x;drawTabs();render()}});
+})();
+</script>
+</body>
+</html>
