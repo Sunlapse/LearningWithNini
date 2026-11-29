@@ -8,10 +8,21 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function it(subject, skill, g, d, o) { o.subject = subject; o.skill = skill; o.grade = g; o.diff = d; return o; }
+  // CG = the grade of the content byGrade just picked. it() labels the question with that real grade, not the grade that was asked for.
+  var CG = null;
+  function it(subject, skill, g, d, o) {
+    o.subject = subject; o.skill = skill;
+    if (CG != null) { var G2 = Math.max(2, Math.min(5, Math.round(CG))), f = CG - G2; o.grade = G2; o.diff = f <= -0.17 ? 1 : f >= 0.17 ? 3 : 2; CG = null; }
+    else { o.grade = g; o.diff = d; }
+    return o;
+  }
   function mc(o, answer, wrong) { o.type = "mc"; o.answer = answer; o.choices = shuffle([answer].concat(wrong.filter(function (w, i, a) { return w !== answer && a.indexOf(w) === i; }).slice(0, 3))); return o; }
   // pick a list entry near the target grade
-  function byGrade(list, g, d) { var want = g + (d - 2) * 0.5, c = list.filter(function (x) { return Math.abs((x.g || 3) - want) <= 0.75; }); return pick(c.length ? c : list); }
+  function byGrade(list, g, d) {
+    var want = g + (d - 2) * 0.5, gap = function (x) { return Math.abs((x.g || 3) - want); }, best = Math.min.apply(null, list.map(gap));
+    var p = pick(list.filter(function (x) { return gap(x) <= Math.max(0.75, best + 0.01); })); CG = p.g || 3; return p;
+  }
+  A.ela = { R: R, pick: pick, shuffle: shuffle, cap: cap, it: it, mc: mc, byGrade: byGrade, resetCG: function () { CG = null; } };
 
   /* =================== GRAMMAR =================== */
   // Tagged sentences: N noun · V verb · J adjective · D adverb · P pronoun (other words untagged)

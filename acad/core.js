@@ -30,7 +30,7 @@
     ["g-tense", "grammar", "Verb tenses", 2, 5, "grammar.html#mix"], ["g-caps", "grammar", "Capitalization", 2, 5, "grammar.html#patrol"], ["g-endpunct", "grammar", "End punctuation", 2, 3, "grammar.html#patrol"],
     ["g-commas", "grammar", "Commas", 3, 5, "grammar.html#patrol"], ["g-apos", "grammar", "Apostrophes", 2, 5, "grammar.html#patrol"], ["g-conj", "grammar", "Conjunctions", 2, 5, "grammar.html#mix"], ["g-fix", "grammar", "Sentence correction", 2, 5, "grammar.html#repair"],
     ["v-syn", "vocabulary", "Synonyms", 2, 5], ["v-ant", "vocabulary", "Antonyms", 2, 5], ["v-def", "vocabulary", "Word meanings", 2, 5], ["v-context", "vocabulary", "Context clues", 2, 5],
-    ["v-multi", "vocabulary", "Multiple-meaning words", 2, 5], ["v-prefix", "vocabulary", "Prefixes", 2, 5], ["v-suffix", "vocabulary", "Suffixes", 2, 5], ["v-root", "vocabulary", "Root words", 4, 5]
+    ["v-multi", "vocabulary", "Multiple-meaning words", 2, 5], ["v-prefix", "vocabulary", "Prefixes", 2, 5], ["v-suffix", "vocabulary", "Suffixes", 2, 5], ["v-root", "vocabulary", "Root words", 4, 5], ["v-figure", "vocabulary", "Figurative language & idioms", 3, 5]
   ];
   var SKILLS = {}; SK.forEach(function (s) { SKILLS[s[0]] = { id: s[0], subject: s[1], name: s[2], min: s[3], max: s[4], play: s[5] || "" }; });
   /* Common Core standards each skill covers, and how far its questions really go.
@@ -42,19 +42,19 @@
     "r-character": "RL.2–5.3", "r-theme": "RL.4.2, RL.5.2", "r-evidence": "RI.4.8, RI.5.8", "r-compare": "RL.5.9, RI.5.9",
     "w-complete": "L.4.1f", "w-runon": "L.4.1f", "w-order": "L.1.1j, L.2.1f", "w-combine": "L.2.1f, L.3.1i", "w-topic": "W.2–5.1a, W.2–5.2a", "w-detail": "W.2–5.1b, W.2–5.2b", "w-conclude": "W.3–5.1d, W.3–5.2d",
     "w-sequence": "W.2–5.3", "w-transition": "W.2–5.1c, W.3–5.2c", "w-cause": "W.2–5.1c", "w-style": "W.3–5.1–3",
-    "g-noun": "L.1.1b, L.3.1a", "g-verb": "L.3.1a", "g-adj": "L.3.1a", "g-adv": "L.3.1a", "g-pronoun": "L.2.1c, L.3.1f", "g-plural": "L.2.1b, L.3.1b", "g-sva": "L.3.1f", "g-tense": "L.2.1d, L.3.1d–e",
-    "g-caps": "L.2.2a, L.3.2a, L.4.2a", "g-endpunct": "L.1.2b", "g-commas": "L.2.2b, L.3.2b, L.5.2a–c", "g-apos": "L.2.2c, L.3.2d", "g-conj": "L.3.1h", "g-fix": "L.2–5.1, L.2–5.2",
-    "v-syn": "L.4.5c, L.5.5c", "v-ant": "L.4.5c, L.5.5c", "v-def": "L.2–5.4", "v-context": "L.2–5.4a", "v-multi": "L.2.4a, L.5.5c", "v-prefix": "L.2.4b, L.3.4b", "v-suffix": "L.3.4b", "v-root": "L.2.4c, L.4.4b"
+    "g-noun": "L.1.1b, L.2.1a, L.3.1c", "g-verb": "L.3.1a, L.4.1c", "g-adj": "L.3.1a, L.3.1g, L.4.1d", "g-adv": "L.3.1a, L.4.1a", "g-pronoun": "L.2.1c, L.3.1f, L.4.1a", "g-plural": "L.2.1b, L.3.1b", "g-sva": "L.3.1f, L.5.1e", "g-tense": "L.2.1d, L.3.1e, L.4.1b, L.5.1b–d",
+    "g-caps": "L.2.2a, L.3.2a, L.4.2a", "g-endpunct": "L.1.2b", "g-commas": "L.2.2b, L.3.2b, L.4.2b–c, L.5.2a–c", "g-apos": "L.2.2c, L.3.2d", "g-conj": "L.1.1g, L.3.1h, L.5.1e", "g-fix": "L.2–5.1, L.2–5.2, L.4.1g",
+    "v-syn": "L.4.5c, L.5.5c", "v-ant": "L.4.5c, L.5.5c", "v-def": "L.2–5.4", "v-context": "L.2–5.4a", "v-multi": "L.2.4a, L.5.5c", "v-prefix": "L.2.4b, L.3.4b, L.4.4b", "v-suffix": "L.3.4b, L.4.4b", "v-root": "L.4.4b, L.5.4b", "v-figure": "L.3.5a, L.4.5a–b, L.5.5a–b"
   };
-  var UNGRADED = ["r-fact", "r-theme", "r-evidence", "r-compare", "w-complete", "w-runon", "w-order", "w-combine", "w-sequence", "w-cause", "w-style",
-    "g-noun", "g-verb", "g-adj", "g-adv", "g-sva", "g-endpunct", "g-apos", "g-conj", "g-fix", "v-multi", "v-prefix", "v-suffix", "v-root"];
-  // highest grade the content really reaches (reading passages are 60–87 words, about grade 3 length; tenses stop at simple tenses; graphs stop at grade 3 work)
-  var TOP = { "m-data": 3, "g-tense": 3, "r-main": 3, "r-detail": 3, "r-infer": 3, "r-sequence": 3, "r-cause": 3, "r-purpose": 3, "r-character": 3 };
+  var UNGRADED = ["r-fact", "r-theme", "r-evidence", "r-compare", "w-style", "g-endpunct"];
+  // highest grade the content really reaches (reading passages are 60–87 words, about grade 3 length)
+  var TOP = { "m-data": 3, "r-main": 3, "r-detail": 3, "r-infer": 3, "r-sequence": 3, "r-cause": 3, "r-purpose": 3, "r-character": 3,
+    "g-noun": 3, "w-order": 3, "g-verb": 4, "g-adj": 4, "g-adv": 4 };
   Object.keys(SKILLS).forEach(function (k) { var s = SKILLS[k]; s.std = STD[k] || ""; s.ungraded = UNGRADED.indexOf(k) >= 0; s.top = TOP[k] || 5; });
   function skillsFor(subject, grade) { return SK.filter(function (s) { return s[1] === subject && (grade == null || (grade >= s[3] - 1 && grade <= s[4] + 1)); }).map(function (s) { return s[0]; }); }
   // shorter lists for the Full Academic Assessment
   var FULL = { math: ["m-ops", "m-frac", "m-meas", "m-geo", "m-data"], reading: ["r-main", "r-detail", "r-infer", "r-cause", "r-purpose"], writing: ["w-complete", "w-runon", "w-combine", "w-topic", "w-detail", "w-transition"],
-    grammar: ["g-sva", "g-tense", "g-caps", "g-commas", "g-apos", "g-pronoun"], vocabulary: ["v-syn", "v-ant", "v-context", "v-prefix"] };
+    grammar: ["g-sva", "g-tense", "g-caps", "g-commas", "g-apos", "g-pronoun"], vocabulary: ["v-syn", "v-ant", "v-context", "v-prefix", "v-figure"] };
 
   /* ---------- storage (per kid; kids.js swaps it with everything else) ---------- */
   function load() {
@@ -89,6 +89,7 @@
   function make(skill, L, seen) {
     var gen = B.gens[skill]; if (!gen) return null;
     for (var i = 0; i < 25; i++) {
+      if (B.ela) B.ela.resetCG();
       var gd = levelToGD(L), it = gen(gd.g, gd.d);
       if (!valid(it)) continue;
       var sig = skill + "|" + it.prompt + "|" + (it.passage || "") + "|" + it.answer;
