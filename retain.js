@@ -193,6 +193,12 @@
   function afterGame() {
     finishes++; set("lwn-finishes", finishes);
     if (finishes < 4) return;                                   // let them play a little first (a first visit stays about the kid)
+    // Never ask over the Daily Challenge results: kids read this screen, and leaving it loses their score view.
+    // Ask on the next homepage visit instead, where a grown-up is more likely to be looking.
+    if (page === "daily-challenge.html") { set("lwn-optin-later", today); return; }
+    maybeAsk();
+  }
+  function maybeAsk() {
     var st = get("lwn-optin-ask", { n: 0, last: "" }) || { n: 0, last: "" };
     if (st.last && addDays(st.last, 7) > today) return;         // at most once a week
     getMeta().then(function (m) {
@@ -221,6 +227,7 @@
   }
 
   function boot() {
+    if (page === "index.html" && get("lwn-optin-later", "")) { try { localStorage.removeItem("lwn-optin-later"); } catch (e) {} setTimeout(maybeAsk, 5000); }
     setTimeout(function () { whenFree(welcomeBack); }, 1200);
     setTimeout(undecidedCheck, 3000);
     setTimeout(seasonalReask, 3500);
