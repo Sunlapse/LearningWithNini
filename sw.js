@@ -1,6 +1,6 @@
 // Learn With Nini – service worker (lets the app open fast and work offline)
 // Bump this number any time you change the site so the iPad gets the new version.
-const CACHE = "nini-v124"
+const CACHE = "nini-v125"
 
 // Pages/files saved for offline use. Add new game pages here.
 const PRECACHE = [
@@ -30,6 +30,7 @@ const PRECACHE = [
   "/game-round-ui.js",
   "/games-registry.js",
   "/fraction-lessons.js",
+  "/fraction-lessons2.js",
   "/nini-hero.webp",
   "/adv-hawaii.webp",
   "/adv-alaska.webp",
