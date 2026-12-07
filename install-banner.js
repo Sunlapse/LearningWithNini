@@ -48,6 +48,9 @@
     var ps = document.createElement("script"); ps.src = "/profile.js"; ps.defer = true; document.head.appendChild(ps);
   }
   // Treasure chest, collectible icons, Beat Nini, league recap.
+  if (!document.querySelector('script[src="/jokes.js"],script[src="jokes.js"]')) {
+    var js = document.createElement("script"); js.src = "/jokes.js"; js.defer = true; document.head.appendChild(js);
+  }
   if (!document.querySelector('script[src="/rewards.js"]')) {
     var rs = document.createElement("script"); rs.src = "/rewards.js"; rs.defer = true; document.head.appendChild(rs);
   }

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Word Problem Coach | Learn With Nini</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn With Nini">
+<meta property="og:title" content="Word Problem Coach | Learn With Nini">
+<meta property="og:description" content="Step-by-step word problem practice for grades 2–4: plan it, solve it, check it.">
+<meta property="og:url" content="https://learnwithnini.com/word-problems.html">
+<meta property="og:image" content="https://learnwithnini.com/social-preview.png?v=3">
+<meta name="description" content="Free step-by-step word problem practice for grades 2–4: choose the plan, solve with regrouping help, and check with an estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2456;--muted:#6B7392;--blue:#1E6FD9;--line:#DFE9F5;--bg:#F6F9FD;--good:#1F9D55;--bad:#E5533A;--orange:#F08A24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,sans-serif;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+@media (display-mode:standalone){.top{padding-top:max(34px,calc(10px + env(safe-area-inset-top,0px)))}}
+.top a,.top span{text-decoration:none;font-weight:900;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:inherit}
+main{max-width:640px;margin:0 auto;padding:6px 16px 120px}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#FFF3E0,#E8F2FF);border:2px solid #F7D7A8;border-radius:24px;padding:16px}
+.hero img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.hero h1{margin:0;font:700 28px/1.05 "Fredoka",sans-serif;color:#B9560F}.hero p{margin:4px 0 0;font-weight:800;color:#5c5470}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 10px 24px rgba(40,76,120,.07)}
+h2{font:700 24px/1.15 "Fredoka",sans-serif;color:var(--blue);margin:0 0 10px}
+.levels{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.levels button{text-align:left;border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.levels button b{display:block;font:700 19px/1.2 "Fredoka",sans-serif;color:#203D61}.levels button small{display:block;margin-top:4px;font-weight:800;color:var(--muted);line-height:1.35}
+.levels button .ic{font-size:26px}
+.steps{display:flex;gap:6px;margin:0 0 12px}.steps span{flex:1;text-align:center;padding:7px 4px;border-radius:12px;background:#EEF2F7;font-weight:900;font-size:13px;color:#7A8499}
+.steps span.on{background:#FFF1E4;color:#B9560F;box-shadow:inset 0 0 0 2px #F7C08A}.steps span.done{background:#E7F7EE;color:#1F7A44}
+.story{font:700 22px/1.45 "Fredoka",sans-serif;color:#1B3352;background:#FBFDFF;border:2px solid #E3ECF7;border-radius:18px;padding:14px 16px}
+.story .n{background:#FFF1B8;border-radius:8px;padding:0 4px;color:#8A4B00}
+.ask{font-weight:900;font-size:17px;margin:14px 0 8px;color:#33405E}
+.opts{display:grid;gap:10px}
+.opts button{border:2px solid #D4E2F3;background:#fff;border-radius:16px;padding:14px;font:700 20px/1.25 "Fredoka",sans-serif;color:#203D61;cursor:pointer;text-align:left;min-height:56px}
+.opts button.bad{background:#FDE6EC;border-color:var(--bad);color:#A02350}.opts button.good{background:#E5F8EE;border-color:#2BB673;color:#13734A}
+.col{display:inline-grid;grid-auto-rows:auto;font:700 34px/1.25 "Fredoka",ui-monospace,monospace;color:#203D61;background:#F8FBFF;border:2px dashed #CFE0F3;border-radius:16px;padding:10px 22px;margin:4px auto 10px;text-align:right;letter-spacing:.14em}
+.col .op{display:flex;justify-content:space-between;gap:16px}.col .line{border-top:4px solid #203D61;margin:4px 0 2px}
+.solve{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.solve input{flex:1;min-width:140px;font:700 28px "Fredoka",sans-serif;padding:10px 14px;border:3px solid #CFE0F3;border-radius:16px;color:#203D61}
+.solve input:focus{outline:none;border-color:var(--orange)}
+.btn{border:0;border-radius:16px;padding:14px 18px;background:linear-gradient(135deg,#FFA94D,#F0761F);color:#fff;font:700 20px/1 "Fredoka",sans-serif;cursor:pointer;box-shadow:0 4px 0 #C25E12}
+.btn.blue{background:linear-gradient(135deg,#45b8ed,#1E6FD9);box-shadow:0 4px 0 #1553A8}.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--line);box-shadow:none;font-size:16px}
+.btn.wide{display:block;width:100%;margin-top:14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:16px;font-weight:800;line-height:1.45}
+.say img{width:40px;height:40px;border-radius:50%;flex:none}.say.good{background:#E7F7EE;color:#14532D}.say.bad{background:#FFF1F0;color:#7A1F12}.say.tip{background:#FFF8E6;color:#5A3D00}
+.say b{display:block;font-size:17px;margin-bottom:2px}
+.help{margin-top:10px;font-weight:800;line-height:1.6;color:#33405E;background:#F3F7FD;border-radius:14px;padding:10px 14px}
+.help li{margin:4px 0}
+.top-row{display:flex;justify-content:space-between;font-weight:900;color:var(--muted);margin-bottom:10px}
+.center{text-align:center}.big{font-size:64px;line-height:1.1}
+p{font-weight:800;color:#55607F;line-height:1.45}
+.tips{margin:0;padding-left:20px;font-weight:800;color:#3f4a6b;line-height:1.6}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nini Math">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=3">
+<script src="/fun.js"></script>
+<script src="/install-banner.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="/">← Home</a><span id="score">⭐ 0</span></header>
+<main id="app"></main>
+<script>
+(function(){
+  var app=document.getElementById("app"), R=function(a,b){return Math.floor(Math.random()*(b-a+1))+a}, pick=function(a){return a[R(0,a.length-1)]};
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function fmt(n){return n>=10000?n.toLocaleString("en-US"):String(n)}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
+  var NAMES=["Ruby","Kai","Leilani","Noah","Ellie","Mateo","Ava","Jayden","Mia","Kekoa"];
+  var THINGS=[["shells","collected"],["stickers","has"],["points","earned"],["strawberries","picked"],["books","read"],["cans","collected"],["beads","has"],["pages","read"]];
+  var LEVELS=[
+    {id:"one",ic:"1️⃣",t:"One-step stories",d:"Add or subtract with 2- and 3-digit numbers, including regrouping."},
+    {id:"more",ic:"🎯",t:"How many more?",d:"Goals, comparing and missing parts. These are the tricky ones on tests!"},
+    {id:"two",ic:"🪜",t:"Two-step stories",d:"Do one step, then use that answer for the next step."},
+    {id:"times",ic:"✖️",t:"Groups & sharing",d:"Equal groups, arrays and sharing fairly (× and ÷)."},
+    {id:"mix",ic:"🎲",t:"Test practice mix",d:"A mix of everything, like a real test."}];
+  var score=0, level=null, n=0, ROUND=8, perfect=0;
+  function setScore(){document.getElementById("score").textContent="⭐ "+score}
+
+  /* ---------- numbers ---------- */
+  // a 3-digit subtraction that needs regrouping at least once (like 931 − 376)
+  function subPair(big){var a,b;do{a=big?R(300,999):R(30,99);b=big?R(110,a-20):R(11,a-5)}while(a-b<5||(a%10>=b%10&&(!big||Math.floor(a/10)%10>=Math.floor(b/10)%10)));return[a,b]}
+  function addPair(big){var a,b;do{a=big?R(120,699):R(15,69);b=big?R(110,399):R(12,39)}while(a%10+b%10<10);return[a,b]}
+  function bigNums(){return n>=2||level==="two"}
+
+  /* ---------- problem makers: each returns {story, plan:[correct, ...wrong], steps:[{a,op,b,ans}], est, check} ---------- */
+  function oneStep(){
+    var k=pick(["join","separate","start"]), nm=pick(NAMES), th=pick(THINGS), big=bigNums();
+    if(k==="join"){var p=addPair(big);return mk(nm+" "+th[1]+" "+p[0]+" "+th[0]+" on Saturday and "+p[1]+" "+th[0]+" on Sunday. How many "+th[0]+" did "+nm+" get in all?",[p[0]+" + "+p[1],p[0]+" − "+p[1],p[0]+" × "+p[1]],[[p[0],"+",p[1]]],"“In all” means put the two amounts together, so add.")}
+    if(k==="separate"){var s=subPair(big);return mk(nm+" had "+s[0]+" "+th[0]+". "+nm+" gave "+s[1]+" "+th[0]+" to friends. How many "+th[0]+" does "+nm+" have now?",[s[0]+" − "+s[1],s[0]+" + "+s[1],s[1]+" − "+s[0]],[[s[0],"−",s[1]]],nm+" gave some away, so there are fewer now. Take away: subtract.")}
+    var p2=subPair(big);return mk("After giving away "+p2[1]+" "+th[0]+", "+nm+" had "+(p2[0]-p2[1])+" "+th[0]+" left. How many "+th[0]+" did "+nm+" have at the start?",[p2[1]+" + "+(p2[0]-p2[1]),(p2[0]-p2[1])+" − "+p2[1],p2[1]+" − "+(p2[0]-p2[1])],[[p2[1],"+",p2[0]-p2[1]]],"The start = what was given away + what was left. Put them back together: add.");
+  }
+  function howMore(){
+    var k=pick(["goal","compare","morethan"]), nm=pick(NAMES), nm2=pick(NAMES.filter(function(x){return x!==nm})), th=pick(THINGS), s=subPair(bigNums()||n>=1);
+    if(k==="goal")return mk(nm+"’s goal is "+s[0]+" "+th[0]+". "+nm+" has "+s[1]+" so far. How many more "+th[0]+" does "+nm+" need to reach the goal?",[s[0]+" − "+s[1],s[0]+" + "+s[1],s[1]+" − "+s[0]],[[s[0],"−",s[1]]],"The goal is the whole. "+s[1]+" is the part "+nm+" already has. The missing part = goal − what you have. (Think: "+s[1]+" + ? = "+s[0]+".)");
+    if(k==="compare")return mk(nm+" "+th[1]+" "+s[0]+" "+th[0]+". "+nm2+" "+th[1]+" "+s[1]+" "+th[0]+". How many more "+th[0]+" did "+nm+" get than "+nm2+"?",[s[0]+" − "+s[1],s[0]+" + "+s[1],s[1]+" − "+s[0]],[[s[0],"−",s[1]]],"“How many more” compares two amounts. Find the difference: bigger − smaller.");
+    var d=s[1];var base=s[0]-s[1];if(base<10)return howMore();
+    return mk(nm2+" has "+base+" "+th[0]+". "+nm+" has "+d+" more "+th[0]+" than "+nm2+". How many "+th[0]+" does "+nm+" have?",[base+" + "+d,base+" − "+d,d+" − "+base],[[base,"+",d]],nm+" has MORE than "+nm2+", so add the extra "+d+" to "+nm2+"’s "+base+". (Careful! The word “more” doesn’t always mean add, but here "+nm+" has the bigger amount.)");
+  }
+  function twoStep(){
+    var k=pick(["earnSpend","goal2","change"]), nm=pick(NAMES), th=pick(THINGS);
+    if(k==="earnSpend"){var a=R(300,699),b=R(110,299),c=R(120,a+b-50);return mk(nm+" had "+a+" "+th[0]+", "+th[1].replace("has","got")+" "+b+" more, then gave away "+c+". How many "+th[0]+" are left?",
+      [a+" + "+b+", then subtract "+c,a+" − "+b+", then add "+c,a+" + "+b+" + "+c,a+" − "+c+" only"],[[a,"+",b],[a+b,"−",c]],"Two things happened, in order. Step 1: add what "+nm+" got. Step 2: take away what "+nm+" gave away.")}
+    if(k==="goal2"){var g=R(600,999),f=R(150,300),s2=R(120,g-f-50);return mk("The class goal is "+g+" cans. They collected "+f+" cans on Friday and "+s2+" cans on Saturday. How many more cans do they need to reach the goal?",
+      [f+" + "+s2+", then "+g+" minus that",g+" − "+f+" only",f+" + "+s2+" + "+g,g+" + "+f+", then subtract "+s2],[[f,"+",s2],[g,"−",f+s2]],"Step 1: find how many they have so far (add the two days). Step 2: goal − what they have = how many more.")}
+    var p1=R(12,45),p2=R(8,30),bill=p1+p2<50?50:100;return mk(nm+" buys a game for $"+p1+" and a book for $"+p2+". "+nm+" pays with a $"+bill+" bill. How much change does "+nm+" get?",
+      [p1+" + "+p2+", then "+bill+" minus that",bill+" − "+p1+" only",p1+" + "+p2+" + "+bill,p1+" − "+p2+", then add "+bill],[[p1,"+",p2],[bill,"−",p1+p2]],"Step 1: add to find the total cost. Step 2: change = money paid − total cost.");
+  }
+  function times(){
+    var k=pick(["groups","share","array","howmany"]), nm=pick(NAMES), a=R(3,9), b=R(3,9);
+    if(k==="groups")return mk("There are "+a+" boxes. Each box has "+b+" crayons. How many crayons are there in all?",[a+" × "+b,a+" + "+b,b+" − "+a],[[a,"×",b]],"Equal groups: "+a+" groups of "+b+". Multiply.");
+    if(k==="array")return mk("A garden has "+a+" rows of plants with "+b+" plants in each row. How many plants are in the garden?",[a+" × "+b,a+" + "+b,(a*b)+" ÷ "+a],[[a,"×",b]],"Rows × how many in each row. Multiply.");
+    if(k==="share")return mk(nm+" has "+(a*b)+" cookies and shares them equally with "+a+" friends. How many cookies does each friend get?",[(a*b)+" ÷ "+a,(a*b)+" − "+a,(a*b)+" × "+a],[[a*b,"÷",a]],"Sharing equally means dividing into "+a+" equal groups.");
+    return mk("There are "+(a*b)+" students going on a trip. Each van holds "+b+" students. How many vans are needed?",[(a*b)+" ÷ "+b,(a*b)+" × "+b,(a*b)+" − "+b],[[a*b,"÷",b]],"How many groups of "+b+" fit in "+(a*b)+"? Divide.");
+  }
+  function calc(a,op,b){return op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:a/b}
+  function mk(story,plan,steps,why){return {story:story,plan:plan,steps:steps.map(function(s){return{a:s[0],op:s[1],b:s[2],ans:calc(s[0],s[1],s[2])}}),why:why}}
+  function nextProblem(){var f={one:oneStep,more:howMore,two:twoStep,times:times}[level]||pick([oneStep,howMore,howMore,twoStep,twoStep,times]);return f()}
+
+  /* ---------- help: column layout and regrouping walk-through ---------- */
+  function column(a,op,b){var w=Math.max(String(a).length,String(b).length);
+    return '<div class="center"><div class="col"><div class="op"><span></span><span>'+String(a).padStart(w," ").replace(/ /g,"&nbsp;")+'</span></div><div class="op"><span>'+op+'</span><span>'+String(b).padStart(w," ").replace(/ /g,"&nbsp;")+'</span></div><div class="line"></div><div class="op"><span></span><span>?</span></div></div></div>'}
+  var PLACE=["ones","tens","hundreds","thousands"];
+  function walk(a,op,b){
+    var A=String(a).split("").reverse().map(Number),B=String(b).split("").reverse().map(Number),L=[],i,borrow=0,carry=0;
+    if(op==="+"){for(i=0;i<Math.max(A.length,B.length);i++){var s=(A[i]||0)+(B[i]||0)+carry;L.push("<li><b>"+cap(PLACE[i])+":</b> "+(A[i]||0)+" + "+(B[i]||0)+(carry?" + 1 (carried)":"")+" = "+s+(s>=10?". Write "+(s%10)+", carry 1 to the "+PLACE[i+1]+".":".")+"</li>");carry=s>=10?1:0}if(carry)L.push("<li><b>"+cap(PLACE[i])+":</b> write the carried 1.</li>")}
+    else if(op==="−"){var T=A.slice();for(i=0;i<A.length;i++){var top=T[i],bot=B[i]||0;if(top<bot){var j=i+1;while(T[j]===0){j++}L.push("<li><b>"+cap(PLACE[i])+":</b> "+top+" − "+bot+" doesn’t work, so trade 1 from the "+PLACE[j]+(j>i+1?" (through the zero)":"")+". Now it’s "+(top+10)+" − "+bot+" = "+(top+10-bot)+".</li>");T[j]--;for(var k=j-1;k>i;k--)T[k]+=9;T[i]+=10}else L.push("<li><b>"+cap(PLACE[i])+":</b> "+top+" − "+bot+" = "+(top-bot)+(T[i]!==A[i]?" (after trading)":"")+".</li>")}}
+    else if(op==="×")L.push("<li>"+a+" groups of "+b+": skip count by "+b+" "+a+" times, or use the fact "+a+" × "+b+".</li>");
+    else L.push("<li>Think multiplication: "+b+" × ? = "+a+".</li>");
+    return '<ol class="help">'+L.join("")+"</ol>";
+  }
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function round10(x){var p=x>=100?100:10;return Math.round(x/p)*p}
+  function estimate(st){if(st.op==="+"||st.op==="−"){var ra=round10(st.a),rb=round10(st.b);return "Estimate: "+st.a+" is about "+ra+" and "+st.b+" is about "+rb+". "+ra+" "+st.op+" "+rb+" = "+calc(ra,st.op,rb)+", so "+st.ans+" makes sense."}return ""}
+  function inverse(st){return st.op==="−"?"Check: "+st.ans+" + "+st.b+" = "+st.a+" ✓":st.op==="+"?"Check: "+st.ans+" − "+st.b+" = "+st.a+" ✓":st.op==="×"?"Check: "+st.ans+" ÷ "+st.a+" = "+st.b+" ✓":"Check: "+st.ans+" × "+st.b+" = "+st.a+" ✓"}
+
+  /* ---------- screens ---------- */
+  function menu(){
+    level=null;
+    app.innerHTML='<section class="hero"><img src="/nini-face.webp" alt=""><div><h1>Word Problem Coach</h1><p>Plan it, solve it, check it. One step at a time!</p></div></section>'+
+      '<div class="card"><h2>Pick a level</h2><div class="levels">'+LEVELS.map(function(l){return '<button data-l="'+l.id+'"><span class="ic">'+l.ic+'</span><b>'+l.t+'</b><small>'+l.d+'</small></button>'}).join("")+'</div></div>'+
+      '<div class="card"><h2>The 3-step trick</h2><ol class="tips"><li><b>Plan it:</b> read the story. What is happening, and what is the question asking?</li><li><b>Solve it:</b> line up the numbers and regroup when you need to.</li><li><b>Check it:</b> estimate. Does your answer make sense?</li></ol></div>';
+    app.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){level=b.dataset.l;n=0;perfect=0;history.replaceState(null,"","#"+level);play()}});
+  }
+  function stepsBar(s){return '<div class="steps">'+["1 Plan it","2 Solve it","3 Check it"].map(function(t,i){return '<span class="'+(i<s?"done":i===s?"on":"")+'">'+t+'</span>'}).join("")+'</div>'}
+  function play(){
+    if(n>=ROUND)return done();
+    var P=nextProblem(), miss=0, si=0;
+    var story=esc(P.story).replace(/\$?\d+/g,function(m){return '<span class="n">'+m+'</span>'});
+    function head(){return '<div class="top-row"><span>'+LEVELS.filter(function(l){return l.id===level})[0].t+'</span><span>Problem '+(n+1)+' of '+ROUND+'</span></div><div class="story">'+story+'</div>'}
+    function plan(){
+      var opts=shuffle(P.plan);
+      app.innerHTML='<div class="card">'+head()+stepsBar(0)+'<div class="ask">'+(P.steps.length>1?"This story has two steps. Which plan works?":"What do we need to do?")+'</div><div class="opts">'+opts.map(function(o){return '<button data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div></div>';
+      app.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){
+        if(b.dataset.o===P.plan[0]){b.classList.add("good");try{fun&&fun("right")}catch(e){}document.getElementById("fb").innerHTML='<div class="say good"><img src="/nini-face.webp" alt=""><div><b>Great plan!</b>'+esc(P.why)+'</div></div><button class="btn blue wide" id="go">Solve it →</button>';document.getElementById("go").onclick=solve;app.querySelectorAll("[data-o]").forEach(function(x){x.disabled=true})}
+        else{miss++;b.classList.add("bad");b.disabled=true;try{fun&&fun("wrong")}catch(e){}document.getElementById("fb").innerHTML='<div class="say tip"><img src="/nini-face.webp" alt=""><div><b>Not that one. Think about the story:</b>'+esc(P.why)+'</div></div>'}
+      }});
+    }
+    function solve(){
+      var st=P.steps[si], tries=0;
+      app.innerHTML='<div class="card">'+head()+stepsBar(1)+'<div class="ask">'+(P.steps.length>1?"Step "+(si+1)+" of 2: ":"")+st.a+" "+st.op+" "+st.b+' = ?</div>'+(st.op==="+"||st.op==="−"?column(st.a,st.op,st.b):"")+
+        '<div class="solve"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="?"><button class="btn" id="chk">Check</button></div><button class="btn ghost wide" id="how">Show me how 💡</button><div id="howBox"></div><div id="fb"></div></div>';
+      var inp=document.getElementById("ans");try{inp.focus({preventScroll:true})}catch(e){}
+      document.getElementById("how").onclick=function(){miss++;document.getElementById("howBox").innerHTML=walk(st.a,st.op,st.b);this.remove()};
+      function check(){
+        var v=parseInt(inp.value.replace(/[^0-9]/g,""),10); if(isNaN(v))return;
+        if(v===st.ans){try{fun&&fun("right")}catch(e){}si++;var last=si>=P.steps.length;
+          document.getElementById("fb").innerHTML='<div class="say good"><img src="/nini-face.webp" alt=""><div><b>'+st.a+" "+st.op+" "+st.b+" = "+st.ans+' ✓</b>'+(last?"":"Now use "+st.ans+" in the next step.")+'</div></div><button class="btn blue wide" id="go">'+(last?"Check it →":"Next step →")+'</button>';
+          inp.disabled=true;document.getElementById("chk").disabled=true;document.getElementById("go").onclick=last?checkIt:solve;
+        }else{tries++;miss++;try{fun&&fun("wrong")}catch(e){}
+          var msg=tries>=2?'Here’s how to do it, step by step:'+walk(st.a,st.op,st.b):'Not quite. Look at each place carefully. '+(st.op==="−"?"When the top digit is smaller, trade from the next place.":st.op==="+"?"Did you carry when a place made 10 or more?":"Try again.");
+          document.getElementById("fb").innerHTML='<div class="say bad"><img src="/nini-face.webp" alt=""><div><b>Try again!</b>'+msg+'</div></div>';inp.select()}
+      }
+      document.getElementById("chk").onclick=check; inp.onkeydown=function(e){if(e.key==="Enter")check()};
+    }
+    function checkIt(){
+      var last=P.steps[P.steps.length-1], fin=last.ans, ok=miss===0; if(ok)perfect++;
+      var stars=miss===0?3:miss<=2?2:1; score+=stars; setScore();
+      app.innerHTML='<div class="card">'+head()+stepsBar(2)+'<div class="say good"><img src="/nini-face.webp" alt=""><div><b>Answer: '+fin+' '+'⭐'.repeat(stars)+'</b>'+esc(estimate(last))+'<br>'+esc(inverse(last))+'</div></div><button class="btn blue wide" id="nx">'+(n+1>=ROUND?"See my score →":"Next problem →")+'</button></div>';
+      document.getElementById("nx").onclick=function(){n++;play()};
+    }
+    plan();
+  }
+  function done(){
+    try{if(window.LWNXP)LWNXP.add(Math.min(30,score+5),"Word Problem Coach")}catch(e){}
+    try{window.dispatchEvent(new CustomEvent("lwn:round-done",{detail:{kind:"math"}}))}catch(e){}
+    try{if(window.fun)fun("win")}catch(e){}
+    app.innerHTML='<div class="card center"><div class="big">'+(perfect>=6?"🏆":perfect>=3?"🌟":"💪")+'</div><h2>'+perfect+' of '+ROUND+' perfect!</h2><p>Every problem you plan, solve and check makes the next one easier.</p><div id="jk"></div><button class="btn wide" id="again">Play again</button><button class="btn ghost wide" id="lv">Pick another level</button></div>';
+    try{if(window.LWNJokes)LWNJokes.card(document.getElementById("jk"))}catch(e){}
+    document.getElementById("again").onclick=function(){n=0;perfect=0;play()};document.getElementById("lv").onclick=menu;
+  }
+  var h=location.hash.slice(1); if(LEVELS.some(function(l){return l.id===h})){level=h;play()}else menu();
+})();
+</script>
+<script src="/jokes.js"></script>
+</body>
+</html>

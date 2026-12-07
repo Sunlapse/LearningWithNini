@@ -551,6 +551,7 @@ button:disabled{opacity:.28;cursor:default}
     <div class="big" id="bigScore"></div>
     <div class="stats" id="stats"></div>
     <div class="global-save" id="globalSaveStatus">Your best score will save to the global leaderboard.</div>
+    <div id="jokeSlot"></div>
     <h2 class="results-review-title">📝 Your question review <small style="font-size:11px;color:#777">v3</small></h2>
     <p class="results-review-copy">Check what you got right, missed, skipped, or needed another try.</p>
     <ul class="list" id="review"><li>Review will appear here after your challenge.</li></ul>
@@ -587,6 +588,7 @@ button:disabled{opacity:.28;cursor:default}
 <script src="leaderboard-api.js"></script>
 <script src="badges.js"></script>
 <script src="fun.js"></script>
+<script src="jokes.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1584,6 +1586,7 @@ const PRACTICE_GAMES={
   multiplication:{title:'Multiplication Sprint',href:'multiplication-sprint.html',icon:'✖️',desc:'Arrays, equal groups, multiplication facts, and break-apart strategies.'},
   division:{title:'Division Dash',href:'division-dash.html',icon:'➗',desc:'Division facts, missing factors, and equal-group division.'},
   detective:{title:'Math Detective',href:'math-detective.html',icon:'🔎',desc:'Word problems, missing quantities, differences, and multi-step reasoning.'},
+  coach:{title:'Word Problem Coach',href:'word-problems.html',icon:'🪜',desc:'Plan it, solve it, check it: step-by-step help with story problems and regrouping.'},
   maze:{title:'Math Maze',href:'math-maze.html',icon:'🧩',desc:'Extra addition and subtraction calculation practice.'},
   place:{title:'Place Value Challenge',href:'place-value-challenge.html',icon:'🔢',desc:'Place value, expanded form, regrouping, and rounding.'},
   number:{title:'Number Battle',href:'number-battle.html',icon:'⚔️',desc:'Compare numbers, patterns, and number-sense reasoning.'},
@@ -1623,6 +1626,7 @@ function inferPracticeGame(item){
   if(/divide|division|quotient|shared equally|each group/.test(s))return 'division';
   if(/multiply|multiplication|product|rows|groups of|times/.test(s))return 'multiplication';
   if(/pattern|compare|greater|less|comes next/.test(s))return 'number';
+  if(s.length>45&&/how many|how much|left|more|fewer|difference|total|altogether|in all|goal/.test(s))return 'coach';
   if(/how many|how much|left|more|fewer|difference|total|altogether/.test(s))return 'detective';
   return 'maze';
 }
@@ -1631,6 +1635,7 @@ const PRACTICE_FUN={
   multiplication:{xp:'multiplication',fun:'Race the clock with times tables!',c:['#FF8A5B','#F2545B','#C23B3F']},
   division:{xp:'division',fun:'Share the treats fair and square!',c:['#6C8CFF','#4C63E0','#3446A8']},
   detective:{xp:'detective',fun:'Crack the case with math clues!',c:['#7A5CE6','#5A3FC0','#3F2A8C']},
+  coach:{fun:'Plan it, solve it, check it!',c:['#FFA94D','#F0761F','#B9560F']},
   maze:{xp:'math_maze',fun:'Add and subtract your way out!',c:['#3CC48D','#21A06E','#167A52']},
   place:{xp:'place_value',fun:'Find where every digit lives!',c:['#2BB3E8','#1E8FD0','#16699A']},
   number:{xp:'number_battle',fun:'Battle with bigger numbers!',c:['#FF6FA8','#E04585','#A82E61']},
@@ -1846,6 +1851,7 @@ function renderTodayResult(){
     const items=Array.isArray(r.items)?r.items:[];renderReview(items);
     $('#practiceNext').hidden=false;try{renderPracticeRecommendations(items)}catch(e){}
     $('#globalSaveStatus').textContent='✅ Your score from today is saved.';
+    try{if(window.LWNJokes)LWNJokes.card($('#jokeSlot'))}catch(e){}
     show('done');window.scrollTo({top:0});
   };
 }
@@ -2049,6 +2055,7 @@ function finish(){
   $('#stats').innerHTML=`<div><b>${done.correct}/${attempted}</b>correct</div><div><b>${pct}%</b>accuracy</div><div><b>${Math.floor(secs/60)}:${pad2(secs%60)}</b>time</div><div><b>${streak()}</b>day streak</div>`;
   // Keep today's result so it can be opened again if the page reloads or the kid leaves the results screen.
   if(attempted>0&&!done.testMinute){try{LS.set('lwn-dc-result-v1',{date:today(),dash:!!done.dash,score:$('#bigScore').innerHTML,stats:$('#stats').innerHTML,items:(done.items||[]).slice(0,80)})}catch(e){}}
+  try{if(window.LWNJokes)LWNJokes.card($('#jokeSlot'))}catch(e){}
   // Review was already rendered above; never clear it during scoring or saving.
   try{sessionStorage.setItem('lwn-last-question-review',JSON.stringify(done.items||[]))}catch(e){}
   try{

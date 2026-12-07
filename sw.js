@@ -51,6 +51,8 @@ const PRECACHE = [
   "/leaderboard.html",
   "/length-lab.html",
   "/math-detective.html",
+  "/word-problems.html",
+  "/jokes.js",
   "/math-maze.html",
   "/money-match.html",
   "/multiplication-sprint.html",
