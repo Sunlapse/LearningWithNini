@@ -238,7 +238,7 @@
     if (rar === "rare" && Math.random() < 0.5 && (Number(fz.have) || 0) < 2) prizes.push({ type: "freeze" });
     if ((rar === "epic" || rar === "legendary") && missingIcons.length && Math.random() < 0.5) prizes.push({ type: "icon", icon: missingIcons[Math.floor(Math.random() * missingIcons.length)] });
     if (rar === "epic" || rar === "legendary" || Math.random() < 0.15) prizes.push({ type: "boost" });
-    if (rar === "common") prizes.push({ type: "joke", t: JOKES[Math.floor(Math.random() * JOKES.length)] });
+    if (rar === "common") { var jk = window.LWNJokes ? LWNJokes.next() : null; prizes.push({ type: "joke", t: jk ? jk.q + " " + jk.a : JOKES[Math.floor(Math.random() * JOKES.length)] }); }
     return { rar: rar, golden: !!golden, prizes: prizes };
   }
   function grant(rw) {
