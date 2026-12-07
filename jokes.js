@@ -91,7 +91,7 @@
     if (!target) return;
     var old = target.querySelector(".lwn-joke"); if (old) old.remove();
     var j = next(), d = document.createElement("div"); d.className = "lwn-joke";
-    d.innerHTML = '<div class="lwn-joke-h">😂 Joke time!</div><div class="lwn-joke-q">' + esc(j.q) + '</div><button type="button" class="lwn-joke-btn">Tell me! 🤔</button><div class="lwn-joke-a" hidden>' + esc(j.a) + "</div>";
+    d.innerHTML = '<div class="lwn-joke-h">😂 Joke time!</div><div class="lwn-joke-q">' + esc(j.q) + '</div><div class="lwn-joke-a" hidden>' + esc(j.a) + '</div><button type="button" class="lwn-joke-btn">Tell me! 🤔</button>';
     var b = d.querySelector("button"), shown = false;
     b.onclick = function () {
       if (!shown) { shown = true; d.querySelector(".lwn-joke-a").hidden = false; b.textContent = "Another one! 😂"; try { if (window.fun) fun("right"); } catch (e) {} return; }
