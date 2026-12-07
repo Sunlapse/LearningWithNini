@@ -74,14 +74,159 @@
     ["Why did the turkey join the band?", "Because it had the drumsticks!"],
     ["What do you call a pig that does karate?", "A pork chop!"],
     ["Why did the computer go to the doctor?", "It had a virus!"],
-    ["What do you call a train carrying bubble gum?", "A chew-chew train!"]
+    ["What do you call a train carrying bubble gum?", "A chew-chew train!"],
+    // added Dec 7, 2026
+    ["Why did the student do multiplication problems on the floor?", "The teacher said not to use tables!"],
+    ["What did the acorn say when it grew up?", "Geometry! (Gee, I'm a tree!)"],
+    ["Why was the equal sign so humble?", "It knew it wasn't less than or greater than anyone else."],
+    ["What do you call an angle that's adorable?", "Acute angle!"],
+    ["Why did the clock go back for seconds?", "It was still hungry!"],
+    ["How do you stay warm in a cold room?", "Go to a corner. It's always 90 degrees!"],
+    ["What kind of tree does a math teacher climb?", "Geometry!"],
+    ["Why did the decimal point go to the party?", "It wanted to get to the point!"],
+    ["Why is the number 4 so honest?", "It's always square with you!"],
+    ["What did the minus sign say to the plus sign?", "You're so positive!"],
+    ["What's the loudest pet you can get?", "A trumpet!"],
+    ["What do you call a fake noodle?", "An impasta!"],
+    ["Why don't eggs tell jokes?", "They'd crack each other up!"],
+    ["What do you call a dinosaur that is sleeping?", "A dino-snore!"],
+    ["What did one wall say to the other wall?", "I'll meet you at the corner!"],
+    ["Why did the golfer bring two pairs of pants?", "In case he got a hole in one!"],
+    ["What has four wheels and flies?", "A garbage truck!"],
+    ["What do you call a bear in the rain?", "A drizzly bear!"],
+    ["What's orange and sounds like a parrot?", "A carrot!"],
+    ["Why can't you give Elsa a balloon?", "Because she will let it go!"],
+    ["How does the moon cut its hair?", "Eclipse it!"],
+    ["Why did the tomato turn red?", "Because it saw the salad dressing!"],
+    ["What's a cat's favorite color?", "Purr-ple!"],
+    ["What did the stamp say to the envelope?", "Stick with me and we'll go places!"],
+    ["Why do bees have sticky hair?", "Because they use honeycombs!"],
+    ["What do you call a snowman in summer?", "A puddle!"],
+    ["What kind of key opens a banana?", "A monkey!"],
+    ["What do you call a pile of kittens?", "A meow-ntain!"],
+    ["Why was the broom late?", "It over-swept!"],
+    ["What do you call a dog that loves bubble baths?", "A shampoodle!"],
+    ["Why did the cow cross the road?", "To get to the udder side!"],
+    ["What did the pirate say on his 80th birthday?", "Aye matey! (I'm eighty!)"],
+    ["What do you call a shoe made of a banana?", "A slipper!"],
+    ["Why did the music teacher need a ladder?", "To reach the high notes!"],
+    ["What do you call a duck that gets all A's?", "A wise quacker!"],
+    ["Why did the student throw the clock out the window?", "To see time fly!"],
+    ["What did the sushi say to the bee?", "Wasabi!"],
+    ["Why are spiders great at websites?", "They know how to make webs!"],
+    ["What do you call a happy cowboy?", "A jolly rancher!"],
+    ["What's a frog's favorite drink?", "Croak-a-cola!"],
+    ["How do you catch a squirrel?", "Climb a tree and act like a nut!"],
+    ["What sound do porcupines make when they kiss?", "Ouch!"],
+    ["What did the dog say to the tree?", "Bark!"],
+    ["What do you call a boomerang that doesn't come back?", "A stick!"],
+    ["Why do cows wear bells?", "Because their horns don't work!"],
+    ["What do you get when you plant kisses?", "Tulips! (Two lips!)"],
+    ["What did the hat say to the scarf?", "You hang around, I'll go on ahead!"],
+    ["Why did the gum cross the road?", "It was stuck to the chicken's foot!"],
+    ["How do you make a tissue dance?", "Put a little boogie in it!"],
+    ["What do you call a sleeping pizza?", "A pizZZZZa!"],
+    ["Why did the robot go on vacation?", "To recharge its batteries!"],
+    ["What is a tornado's favorite game?", "Twister!"],
+    ["What do you call a rabbit with fleas?", "Bugs Bunny!"],
+    ["Where do fish keep their money?", "In a riverbank!"],
+    ["Why can't a leopard hide?", "Because it's always spotted!"],
+    ["What do you call a funny mountain?", "Hill-arious!"],
+    ["What kind of music do mummies like?", "Wrap music!"],
+    ["What do you call a cold puppy?", "A chili dog!"],
+    ["Why did the picture go to jail?", "It was framed!"],
+    ["What do you call an alligator in a vest?", "An investigator!"],
+    ["What does a cloud wear under its raincoat?", "Thunderwear!"],
+    ["Why did the kid bring a pencil to bed?", "To draw the curtains!"],
+    ["What has ears but cannot hear?", "A cornfield!"],
+    ["What can travel around the world while staying in a corner?", "A stamp!"],
+    ["What has one eye but can't see?", "A needle!"],
+    ["What can you catch but not throw?", "A cold!"],
+    ["What has a neck but no head?", "A bottle!"],
+    ["What runs but never walks?", "Water!"],
+    ["What has a thumb and four fingers but isn't alive?", "A glove!"],
+    ["What building has the most stories?", "The library!"],
+    ["What gets bigger the more you take away?", "A hole!"],
+    ["What can fill a room but takes up no space?", "Light!"],
+    ["What belongs to you but other people use it more?", "Your name!"],
+    ["What kind of band never plays music?", "A rubber band!"],
+    ["What has words but never speaks?", "A book!"],
+    ["What is full of holes but still holds water?", "A sponge!"],
+    ["What has legs but doesn't walk?", "A table!"],
+    ["What can you hold without touching it?", "Your breath!"],
+    ["What comes once in a minute, twice in a moment, but never in a thousand years?", "The letter M!"],
+    ["What has a bottom at the top?", "Your legs!"],
+    ["What goes up and down but doesn't move?", "The stairs!"],
+    ["What is always in front of you but can't be seen?", "The future!"],
+    ["What has 13 hearts but no other organs?", "A deck of cards!"],
+    ["What can you break even if you never pick it up or touch it?", "A promise!"],
+    ["I'm tall when I'm young and short when I'm old. What am I?", "A candle!"],
+    ["What has lots of eyes but can't see?", "A potato!"],
+    ["Where does today come before yesterday?", "In the dictionary!"],
+    ["What has a head and a tail but no body?", "A coin!"],
+    ["What goes through cities and fields but never moves?", "A road!"],
+    ["What word is spelled wrong in every dictionary?", "\"Wrong\"!"],
+    ["What two things can you never eat for breakfast?", "Lunch and dinner!"],
+    ["What room has no doors or windows?", "A mushroom!"],
+    ["If you have 3 apples and take away 2, how many do you have?", "2! You took them."],
+    ["How many months have 31 days?", "Seven!"],
+    ["What number do you get when you multiply all the numbers on a phone keypad?", "Zero! (because of the 0)"],
+    ["What can you put in a bucket to make it lighter?", "A hole!"],
+    ["A rooster lays an egg on the very top of a roof. Which side does it roll down?", "Neither! Roosters don't lay eggs."],
+    ["How many sides does a circle have?", "Two! The inside and the outside."],
+    ["What has 4 legs in the morning, 2 at noon and 3 at night?", "A person! (crawling baby, walking adult, cane when old)"],
+    ["What 5-letter word becomes shorter when you add two letters to it?", "Short! (short + er = shorter)"],
+    ["Mary's mom has four kids: April, May, June and…?", "Mary!"],
+    ["What do you call a bee that can't make up its mind?", "A maybe!"],
+    ["Which hand is better for writing?", "Neither! It's better to write with a pencil."],
+    ["What can run but can't walk, has a mouth but can't talk?", "A river!"],
+    ["How many seconds are in a year?", "Twelve! January 2nd, February 2nd, March 2nd…"],
+    ["What starts with \"e\", ends with \"e\" and has one letter in it?", "An envelope!"],
+    ["What has a ring but no finger?", "A telephone!"],
+    ["What's black and white and read all over?", "A newspaper!"],
+    ["What kind of cup can't hold water?", "A cupcake!"],
+    ["What is easy to get into but hard to get out of?", "Trouble!"],
+    ["I add 5 to 9 and get 2. How?", "On a clock! 9 o'clock + 5 hours = 2 o'clock."],
+    ["When is 9 + 5 = 2?", "When you're telling time on a clock!"],
+    ["What did the number 7 say to the number 9?", "Hey, don't eat me!"],
+    ["Why did the triangle go to the gym?", "To get in shape!"],
+    ["What do you call a square that's been in a car crash?", "A wreck-tangle!"],
+    ["Why did the two triangles go to the party together?", "They were the best angles!"],
+    ["What did one math book say to the other?", "I've got problems too!"],
+    ["What is a bird's favorite type of math?", "Owl-gebra!"],
+    ["Why was the calculator a good friend?", "You could always count on it!"],
+    ["How do you make one disappear?", "Add a G and it's gone!"],
+    ["What did the ruler say to the pencil?", "I'm measuring up to you!"],
+    ["What did the bunny say about its math test?", "It was hare-raising!"],
+    ["Why didn't the quarter roll down the hill with the nickel?", "Because it had more cents!"],
+    ["How do you fix a broken pizza?", "With tomato paste!"],
+    ["What is the strongest day of the week?", "Sunday! The rest are weekdays."],
+    ["What did the paper say to the pencil?", "Write on!"],
+    ["Why was the student's report card wet?", "It was below C level!"],
+    ["What happens if you add two apples and three oranges?", "A fruit salad!"],
+    ["What did the triangle say to the rectangle?", "You're so square!"],
+    ["Why did the student bring a ladder to math class?", "The problem said to go up to 100!"],
+    ["How do you count cows?", "With a cowculator!"],
+    ["What's a whale's favorite math tool?", "A sea-lculator!"],
+    ["What do you get when you cross a math teacher with a clock?", "Arithma-ticks!"],
+    ["What did 0 say to the other 0?", "Let's stick together and be a big 8!"],
+    ["What's a cat's favorite math?", "Meow-ltiplication!"],
+    ["Why are skeletons so calm during math tests?", "Nothing gets under their skin!"],
+    ["What's an octopus's favorite number?", "Eight! (Ate!)"],
+    ["Why did the cookie cry?", "Its mom was a wafer so long!"],
+    ["Why did the kid study on the airplane?", "She wanted a higher education!"],
+    ["What is a snake's favorite subject?", "Hiss-tory!"],
+    ["What do you call a ghost that loves math?", "A spook-ulator!"]
   ].map(function (x) { return { q: x[0], a: x[1] }; });
-  var KEY = "lwn-jokes-seen-v1";
+  var KEY = "lwn-jokes-seen-v1", DAY = "lwn-jokes-day-v1", PER_DAY = 5;   // a few new jokes a day so they last for months
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function usedToday() { try { var o = JSON.parse(localStorage.getItem(DAY) || "{}"); return o.d === today() ? (o.n || 0) : 0; } catch (e) { return 0; } }
+  function countOne() { try { localStorage.setItem(DAY, JSON.stringify({ d: today(), n: usedToday() + 1 })); } catch (e) {} }
   function seen() { try { var s = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(s) ? s : []; } catch (e) { return []; } }
   function next() {
     var s = seen(), left = J.map(function (_, i) { return i; }).filter(function (i) { return s.indexOf(i) < 0; });
     if (!left.length) { s = []; left = J.map(function (_, i) { return i; }); }
-    var i = left[Math.floor(Math.random() * left.length)]; s.push(i);
+    var i = left[Math.floor(Math.random() * left.length)]; s.push(i); countOne();
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
     return J[i];
   }
@@ -90,13 +235,20 @@
   function card(target) {
     if (!target) return;
     var old = target.querySelector(".lwn-joke"); if (old) old.remove();
-    var j = next(), d = document.createElement("div"); d.className = "lwn-joke";
+    var d = document.createElement("div"); d.className = "lwn-joke";
+    if (usedToday() >= PER_DAY) { d.innerHTML = '<div class="lwn-joke-h">😂 Joke time!</div><div class="lwn-joke-q">You heard all of today\'s jokes! Come back tomorrow for new ones. 😄</div>'; addCss(); target.appendChild(d); return; }
+    var j = next();
     d.innerHTML = '<div class="lwn-joke-h">😂 Joke time!</div><div class="lwn-joke-q">' + esc(j.q) + '</div><div class="lwn-joke-a" hidden>' + esc(j.a) + '</div><button type="button" class="lwn-joke-btn">Tell me! 🤔</button>';
     var b = d.querySelector("button"), shown = false;
     b.onclick = function () {
-      if (!shown) { shown = true; d.querySelector(".lwn-joke-a").hidden = false; b.textContent = "Another one! 😂"; try { if (window.fun) fun("right"); } catch (e) {} return; }
+      if (!shown) { shown = true; d.querySelector(".lwn-joke-a").hidden = false; if (b.dataset.last) { b.textContent = "More jokes tomorrow! 😄"; b.disabled = true; b.style.opacity = ".6"; } else b.textContent = "Another one! 😂"; try { if (window.fun) fun("right"); } catch (e) {} return; }
       card(target);
     };
+    if (usedToday() >= PER_DAY) b.dataset.last = "1";
+    addCss();
+    target.appendChild(d);
+  }
+  function addCss() {
     if (!document.getElementById("lwnJokeCss")) {
       var st = document.createElement("style"); st.id = "lwnJokeCss";
       st.textContent = ".lwn-joke{margin:14px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#FFF7D6,#FFE9F1);border:2px solid #FFD36B;text-align:center;box-shadow:0 8px 20px rgba(180,120,30,.12)}" +
@@ -105,7 +257,6 @@
         "@keyframes lwnJokePop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}";
       document.head.appendChild(st);
     }
-    target.appendChild(d);
   }
   window.LWNJokes = { all: J, next: next, card: card };
 })();
