@@ -55,6 +55,9 @@
     var rs = document.createElement("script"); rs.src = "/rewards.js"; rs.defer = true; document.head.appendChild(rs);
   }
   // Seasonal puzzle event (Thanksgiving Puzzle Hunt) + costume icons.
+  if (!document.querySelector('script[src^="/holiday.js"]')) {
+    var hs = document.createElement("script"); hs.src = "/holiday.js?v=1"; hs.defer = true; document.head.appendChild(hs);
+  }
   if (!document.querySelector('script[src^="/event.js"]')) {
     var es = document.createElement("script"); es.src = "/event.js?v=9"; es.defer = true; document.head.appendChild(es);
   }
