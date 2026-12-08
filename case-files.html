@@ -148,11 +148,103 @@ h2{font-family:"Fredoka",sans-serif;color:var(--accent2);margin:0 0 10px;font-si
 (function(){
   /* ===== Cases: add each new case to the TOP of this list, with live = its Monday (YYYY-MM-DD). ===== */
   var CASES = [{
+    id: "c7-gingerbread-star",
+    num: 7,
+    live: "2026-12-14",
+    title: "The Case of the Missing Gingerbread Star ❄️",
+    next: "More holiday mysteries coming soon!",
+    intro: "Detective, we have a new case! ❄️ The holiday season is here! It's the Winter Craft Fair at the community center, with snow falling outside, paper snowflakes on every wall, and a giant gingerbread house in the main hall. Chef Bea put her golden gingerbread star on top of the house. She saw it there at 10:15. At 10:50 it was GONE, and the star is supposed to shine at the 11:00 holiday lights show! Solve each math problem to unlock a clue. Then tell me who took the star.",
+    suspects: [
+      { id: "bea", e: "🧑‍🍳", name: "Chef Bea", note: "the baker, in a flour-dusted apron and a tall white chef hat" },
+      { id: "jonah", e: "⛸️", name: "Jonah", note: "the cousin who brought his ice skates" },
+      { id: "ivy", e: "🎨", name: "Ms. Ivy", note: "the craft helper, in a sparkly silver sweater and a blue knitted hat with a pom-pom" },
+      { id: "snowball", e: "🐰", name: "Snowball", note: "the fluffy white bunny from the petting corner" }
+    ],
+    culprit: "ivy",
+    solved: "It was <b>Ms. Ivy</b>! 🎨 At 10:20, a gust of wind slammed the front door, and Ms. Ivy saw one point of the gingerbread star crack. She didn't want Chef Bea to feel sad right before the lights show, so she carried the star to the craft room to fix it with thick icing. Silver glitter from her sparkly sweater left a trail down the hall, and her blue pom-pom fell off her hat on the way! Chef Bea was innocent. She was busy in the kitchen baking more cookies. Ms. Ivy said sorry for not telling anyone first, and Chef Bea gave her a big hug. At 11:00 the star went back on top, and it shone brighter than ever when the holiday lights came on. Remember, detectives: helping fix things is kind, but always tell a grown-up before you move something. Case closed! ❄️",
+    wrong: "Not this one! Look at clues 3 and 6 again: a trail of sparkly silver glitter and a fuzzy blue pom-pom. 🔎",
+    chapters: {
+      g23: [
+        { story: "The Winter Craft Fair has 6 rows of tables, with 7 tables in each row.", q: "How many tables are at the craft fair?", a: 42, unit: "tables", hint: "6 groups of 7. Try 7 + 7 + 7 + 7 + 7 + 7.",
+          clue: "Past the <b>42 tables</b> stands the giant gingerbread house. Chef Bea saw her golden star on top at 10:15. At 10:50 it was gone, so the star vanished between 10:15 and 10:50! 😱" },
+        { story: "Jonah had an ice skating lesson on the rink behind the community center. It started at 10:05 and ended at 11:00.", q: "How many minutes long was Jonah's lesson?", a: 55, unit: "minutes", hint: "From 10:05 to 10:55 is 50 minutes. Then add 5 more minutes to get to 11:00.",
+          clue: "Jonah skated for <b>55 minutes</b>, from 10:05 to 11:00. His coach watched him on the rink the whole time. That covers all of 10:15 to 10:50. Jonah is cleared! ⛸️", clear: "jonah" },
+        { story: "A sparkly trail goes from the gingerbread house down the hall. The trail has 6 parts, and each part is 40 cm long.", q: "How long is the trail?", a: 240, unit: "cm", hint: "6 parts × 40 cm each. 6 × 4 tens = 24 tens.",
+          clue: "The <b>240 cm</b> trail is made of tiny bits of <b>sparkly silver glitter</b>. It is not white flour, and there are no paw prints! ✨ Which suspect is covered in silver sparkles?" },
+        { story: "The petting corner keeper cut 24 carrot sticks for the bunnies. She shared them equally among 3 bunnies.", q: "How many carrot sticks did each bunny get?", a: 8, unit: "carrot sticks", hint: "24 ÷ 3. Think: 3 × what = 24?",
+          clue: "Each bunny got <b>8 carrot sticks</b> from the keeper. Snowball stayed in her pen in the petting corner from 10:00 to 11:15, and the keeper watched her the whole time. That covers all of 10:15 to 10:50. Snowball is cleared! 🐰", clear: "snowball" },
+        { story: "The glitter trail goes past paper snowflakes on the hallway walls. The groups of snowflakes have 15, 30, 45, ... snowflakes.", q: "How many snowflakes are in the next group?", a: 60, unit: "snowflakes", hint: "Each group has 15 more snowflakes than the one before. 45 + 15.",
+          clue: "Right after the group of <b>60 snowflakes</b>, the glitter trail turns into the <b>craft room</b>. 🚪" },
+        { story: "In the craft room is a box of paper snowflake kits. The box had 75 kits. Kids have used 48 of them, and all the rest are still in the box.", q: "How many kits are still in the box?", a: 27, unit: "kits", hint: "75 − 48. Take away 40 to get 35, then take away 8 more.",
+          clue: "Next to the box of <b>27 kits</b> sat the golden gingerbread star, safe and whole with fresh icing on one point! And on the floor was a fuzzy <b>blue pom-pom</b>. 🧶" }
+      ],
+      g45: [
+        { story: "The Winter Craft Fair has 14 rows of tables, with 18 tables in each row.", q: "How many tables are at the craft fair?", a: 252, unit: "tables", hint: "14 × 18 = 10 × 18 + 4 × 18.",
+          clue: "Past the <b>252 tables</b> stands the giant gingerbread house. Chef Bea saw her golden star on top at 10:15. At 10:50 it was gone, so the star vanished between 10:15 and 10:50! 😱" },
+        { story: "Jonah had an ice skating lesson on the rink behind the community center. It started at 9:50 and ended at 11:05.", q: "How many minutes long was Jonah's lesson?", a: 75, unit: "minutes", hint: "From 9:50 to 10:50 is 60 minutes. Then add 15 more minutes to get to 11:05.",
+          clue: "Jonah skated for <b>75 minutes</b>, from 9:50 to 11:05. His coach watched him on the rink the whole time. That covers all of 10:15 to 10:50. Jonah is cleared! ⛸️", clear: "jonah" },
+        { story: "A sparkly trail goes from the gingerbread house down the hall. The trail is 3.2 meters long, and it is made of same-size parts that are each 40 cm long.", q: "How many parts make up the trail?", a: 8, unit: "parts", hint: "3.2 m = 320 cm. Then 320 ÷ 40. (Think: 4 × 8 = 32.)",
+          clue: "The trail has <b>8 parts</b>, made of tiny bits of <b>sparkly silver glitter</b>. It is not white flour, and there are no paw prints! ✨ Which suspect is covered in silver sparkles?" },
+        { story: "The petting corner keeper used 112 scoops of hay in 7 days. She used the same number of scoops each day.", q: "How many scoops of hay did she use each day?", a: 16, unit: "scoops", hint: "112 ÷ 7. Split it: 70 ÷ 7 = 10 and 42 ÷ 7 = 6.",
+          clue: "The keeper used <b>16 scoops</b> a day. Snowball stayed in her pen in the petting corner from 10:00 to 11:15, and the keeper watched her the whole time. That covers all of 10:15 to 10:50. Snowball is cleared! 🐰", clear: "snowball" },
+        { story: "The hallway walls have 120 paper snowflakes. The glitter trail went past 3/4 of them, then turned off the hall.", q: "How many snowflakes did the trail go past?", a: 90, unit: "snowflakes", hint: "120 ÷ 4 = 30. Then 30 × 3.",
+          clue: "The trail went past <b>90 snowflakes</b>, then turned into the <b>craft room</b>. 🚪" },
+        { story: "In the craft room is a box that held 140 paper snowflake kits. Kids have used 2/5 of them, and all the rest are still in the box.", q: "How many kits are still in the box?", a: 84, unit: "kits", hint: "First find 2/5 of 140: 140 ÷ 5 = 28, and 28 × 2 = 56. Then 140 − 56.",
+          clue: "Next to the box of <b>84 kits</b> sat the golden gingerbread star, safe and whole with fresh icing on one point! And on the floor was a fuzzy <b>blue pom-pom</b>. 🧶" }
+      ]
+    }
+  }, {
+    id: "c6-missing-gelt",
+    num: 6,
+    live: "2026-12-07",
+    title: "The Case of the Missing Gelt 🕎",
+    next: "Case #7 drops Monday, Dec 14",
+    intro: "Detective, we have a new case! 🕎 It's the fourth night of Hanukkah, and my friend Eli invited me to his family's Hanukkah party! There are crispy latkes, jelly donuts called sufganiyot, a menorah waiting by the window, and a big bowl of chocolate gelt coins for the dreidel game. Eli's mom saw the gelt bowl on the dining table at 5:30. At 6:10 it was GONE, and the dreidel game starts right after the grown-ups light the candles at 6:30! Solve each math problem to unlock a clue. Then tell me who took the gelt.",
+    suspects: [
+      { id: "ruth", e: "👵", name: "Grandma Ruth", note: "frying latkes, in a flour-dusted apron and a blue cardigan" },
+      { id: "noam", e: "🎸", name: "Cousin Noam", note: "who brought his guitar to play Hanukkah songs" },
+      { id: "dalia", e: "🎲", name: "Dalia", note: "Eli's big sister, the family dreidel champion" },
+      { id: "ben", e: "🍩", name: "Uncle Ben", note: "rolling jelly donuts in powdered sugar, in a blue-and-white striped sweater" }
+    ],
+    culprit: "ben",
+    solved: "It was <b>Uncle Ben</b>! 🍩 At 5:45 he noticed the gelt bowl was on the end of the table right above a warm heater vent, and the chocolate coins were getting soft. He carried the bowl to the cool back porch, with powdered sugar from the jelly donuts still on his hands, so he left a sweet, sugary trail. Then he shared the coins equally into little bags, so every kid would get a fair share for the dreidel game. His striped sweater snagged on the cooler latch on the way! Grandma Ruth was innocent. She was in the kitchen frying latkes the whole time. Uncle Ben said sorry for not telling anyone first. At 6:30, Eli's mom lit the shamash and used it to light four candles for the fourth night. Then all the kids played dreidel with perfect, firm gelt. Remember, detectives: helping is kind, but always tell a grown-up before you move something. Case closed! 🕎",
+    wrong: "Not this one! Look at clues 3 and 6 again: a trail of sweet powdered sugar and a blue-and-white striped thread. 🔎",
+    chapters: {
+      g23: [
+        { story: "Grandma Ruth made latkes for the party. She filled 4 platters with 9 latkes on each platter.", q: "How many latkes did Grandma Ruth make?", a: 36, unit: "latkes", hint: "4 groups of 9. Try 9 + 9 + 9 + 9.",
+          clue: "Next to the <b>36 latkes</b> sat the big bowl of chocolate gelt on the dining table. Eli's mom saw it there at 5:30. At 6:10 it was gone, so the gelt vanished between 5:30 and 6:10! 😱" },
+        { story: "Cousin Noam and his mom drove to the store for more applesauce. They left at 5:20 and got back at 6:25.", q: "How many minutes were Noam and his mom gone?", a: 65, unit: "minutes", hint: "From 5:20 to 6:20 is 60 minutes. Then add 5 more minutes to get to 6:25.",
+          clue: "Noam was gone for <b>65 minutes</b>, from 5:20 to 6:25. His mom was with him the whole time. That covers all of 5:30 to 6:10. Noam is cleared! 🎸", clear: "noam" },
+        { story: "A trail of white powder goes from the dining table toward the back hall. The trail has 7 parts, and each part is 30 cm long.", q: "How long is the trail?", a: 210, unit: "cm", hint: "7 parts × 30 cm each. 7 × 3 tens = 21 tens.",
+          clue: "The <b>210 cm</b> trail is made of white powder that smells sweet, like the jelly donuts. It is <b>powdered sugar</b>, not flour! 🍩 Which suspect has powdered sugar on their hands?" },
+        { story: "Dalia taught 6 little kids to play dreidel in the den. A dreidel has four sides: Nun, Gimel, Hei, and Shin. Dalia had 24 small dreidels and gave each kid the same number.", q: "How many dreidels did each kid get?", a: 4, unit: "dreidels", hint: "24 ÷ 6. Think: 6 × what = 24?",
+          clue: "Each kid got <b>4 dreidels</b>. Dalia taught dreidel in the den from 5:15 to 6:25, and the kids' parents watched her the whole time. That covers all of 5:30 to 6:10. Dalia is cleared! 🎲", clear: "dalia" },
+        { story: "The sugar trail goes past kids' drawings of a menorah in the back hall. Each night has one more candle, plus the shamash. The drawings show 2, 3, 4, 5, ... flames for nights 1, 2, 3, 4, and so on.", q: "How many flames are in the drawing for night 8?", a: 9, unit: "flames", hint: "Each night has 1 more flame. Night 4 has 5, so keep adding 1 until night 8.",
+          clue: "Right after the drawing with <b>9 flames</b>, the sugar trail goes out the door to the <b>cool back porch</b>. 🚪" },
+        { story: "On the back porch is a cooler. Inside are 8 little bags of gelt, with 6 chocolate coins in each bag.", q: "How many gelt coins are in the bags?", a: 48, unit: "coins", hint: "8 groups of 6. Try 6 × 8, or 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6.",
+          clue: "All <b>48 gelt coins</b> are safe and cold in the cooler! And caught on the cooler latch is a <b>blue-and-white striped thread</b>. 🧶" }
+      ],
+      g45: [
+        { story: "Grandma Ruth made latkes for the party. She fried 16 batches with 15 latkes in each batch.", q: "How many latkes did Grandma Ruth make?", a: 240, unit: "latkes", hint: "16 × 15 = 10 × 15 + 6 × 15.",
+          clue: "Next to the <b>240 latkes</b> sat the big bowl of chocolate gelt on the dining table. Eli's mom saw it there at 5:30. At 6:10 it was gone, so the gelt vanished between 5:30 and 6:10! 😱" },
+        { story: "Cousin Noam and his mom drove to the store for more applesauce. They left at 5:05 and got back at 6:35.", q: "How many minutes were Noam and his mom gone?", a: 90, unit: "minutes", hint: "From 5:05 to 6:05 is 60 minutes. Then add 30 more minutes to get to 6:35.",
+          clue: "Noam was gone for <b>90 minutes</b>, from 5:05 to 6:35. His mom was with him the whole time. That covers all of 5:30 to 6:10. Noam is cleared! 🎸", clear: "noam" },
+        { story: "A trail of white powder goes from the dining table toward the back hall. The trail is 2.4 meters long, and it is made of same-size parts that are each 30 cm long.", q: "How many parts make up the trail?", a: 8, unit: "parts", hint: "2.4 m = 240 cm. Then 240 ÷ 30. (Think: 3 × 8 = 24.)",
+          clue: "The trail has <b>8 parts</b> of white powder that smells sweet, like the jelly donuts. It is <b>powdered sugar</b>, not flour! 🍩 Which suspect has powdered sugar on their hands?" },
+        { story: "In the den, Dalia taught the little kids about the menorah. Each night, a grown-up lights the shamash plus 1 candle on night 1, 2 candles on night 2, and so on up to 8 candles on night 8. New candles are used every night.", q: "How many candles are needed for all 8 nights, counting the shamash each night?", a: 44, unit: "candles", hint: "Add the candles: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36. Then add 8 more, one shamash for each night.",
+          clue: "All 8 nights need <b>44 candles</b>. Dalia taught the kids in the den from 5:15 to 6:25, and the kids' parents watched her the whole time. That covers all of 5:30 to 6:10. Dalia is cleared! 🎲", clear: "dalia" },
+        { story: "The back hall has 72 paper dreidel decorations on the walls. The sugar trail went past 5/8 of them, then turned.", q: "How many decorations did the trail go past?", a: 45, unit: "decorations", hint: "72 ÷ 8 = 9. Then 9 × 5.",
+          clue: "The trail went past <b>45 decorations</b>, then went out the door to the <b>cool back porch</b>. 🚪" },
+        { story: "On the back porch is a cooler. Someone shared 156 gelt coins equally into 12 little bags, with none left over.", q: "How many coins are in each bag?", a: 13, unit: "coins", hint: "156 ÷ 12. Think: 12 × 10 = 120, and 156 − 120 = 36 = 12 × 3.",
+          clue: "Each bag has <b>13 coins</b>, safe and cold in the cooler! And caught on the cooler latch is a <b>blue-and-white striped thread</b>. 🧶" }
+      ]
+    }
+  }, {
     id: "c5-vanishing-pie",
     num: 5,
     live: "2026-11-23",
     title: "The Case of the Vanishing Pie 🥧",
-    next: "Case #6 drops Monday, Nov 30",
+    next: "Case #6 is out now!",
     intro: "Detective, we have a new case! 🥧 It's Thanksgiving at Auntie Rose's farmhouse, with the first snow of the year, a long feast table, and paper turkeys on every window. Auntie Rose set her famous pumpkin pie on the cooling rack on the front porch. She saw it there at 3:20. At 4:05 it was GONE! Solve each math problem to unlock a clue. Then tell me who took the pie.",
     suspects: [
       { id: "ray", e: "🧑‍🍳", name: "Uncle Ray", note: "in a striped apron and white sneakers" },
