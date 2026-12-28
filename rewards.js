@@ -59,6 +59,12 @@
       ".lwn-album .st{position:relative;border:3px solid;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#F4F4F8;opacity:.55}" +
       ".lwn-album .st.on{background:#fff;opacity:1}.lwn-album .e{font-size:40px;line-height:1}.lwn-album .n{font-size:12px;font-weight:900;color:#33405E;line-height:1.15}" +
       ".lwn-album .x{position:absolute;top:4px;right:6px;font-size:11px;font-weight:900;color:#7B3FE4}" +
+      ".lwn-album .st.gold{background:linear-gradient(150deg,#FFF6D6,#FFE08A 55%,#F5C542);border-color:#D9A400!important;box-shadow:0 0 14px rgba(255,200,40,.75)}" +
+      ".lwn-album .st.gold .e{filter:drop-shadow(0 0 6px rgba(255,190,0,.95))}.lwn-album .gtag{font-size:11px;font-weight:900;color:#8A5A00}" +
+      ".lwn-album .mk{margin-top:2px;border:0;border-radius:12px;padding:6px 8px;font:900 12px/1.1 inherit;color:#5A3A00;background:linear-gradient(#FFE27A,#F5B800);box-shadow:0 3px 0 #C98F00;cursor:pointer}" +
+      ".lwn-album .mk:active{transform:translateY(2px);box-shadow:0 1px 0 #C98F00}" +
+      ".lwn-album .st.pop{animation:lwnGoldPop .9s ease}@keyframes lwnGoldPop{0%{transform:scale(.6)}55%{transform:scale(1.12)}100%{transform:scale(1)}}" +
+      ".lwn-gold-sum{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:20px;background:#FFF3C4;color:#8A5A00;font-weight:900;font-size:14px}" +
       "@keyframes lwnTap1{0%,100%{transform:none}25%{transform:rotate(-10deg) scale(1.05)}75%{transform:rotate(10deg) scale(1.05)}}" +
       "@keyframes lwnTap2{0%,100%{transform:none}20%{transform:rotate(-16deg) scale(1.12)}40%{transform:rotate(16deg) scale(1.12)}60%{transform:rotate(-12deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}}" +
       "@media (prefers-reduced-motion:reduce){.lwn-chest-tap,#lwnChestBtn{animation:none}}";
@@ -221,6 +227,14 @@
     return st.e === "nini" ? '<img src="/nini-face.webp" alt="" style="width:' + size + "px;height:" + size + 'px;border-radius:50%;border:3px solid #FFD84D;object-fit:cover;vertical-align:middle">' : st.e;
   }
   function myStickers() { var m = get("lwn-stickers-v1", {}); return m && typeof m === "object" ? m : {}; }
+  // Golden stickers: 2 of the same sticker combine into 1 golden one. The total ever found stays in lwn-stickers-v1
+  // (so signing in on another device can never bring spent stickers back); spares = found - 2 x golden.
+  function myGold() { var m = get("lwn-stickers-gold-v1", {}); return m && typeof m === "object" ? m : {}; }
+  function spares(id) { return Math.max(0, (Number(myStickers()[id]) || 0) - 2 * (Number(myGold()[id]) || 0)); }
+  function makeGolden(id) {
+    if (spares(id) < 2) return false;
+    var g = myGold(); g[id] = (Number(g[id]) || 0) + 1; set("lwn-stickers-gold-v1", g); return true;
+  }
   function boostOn() { var b = get("lwn-boost-v1", {}) || {}; return Number(b.until) > Date.now(); }
   function rollRarity(golden) {
     var r = Math.random();
@@ -265,17 +279,34 @@
     return { lines: lines, em: em };
   }
   function openAlbum() {
-    var have = myStickers(), got = STICKERS.filter(function (x) { return have[x.id]; }).length;
+    var have = myStickers(), gold = myGold(), got = STICKERS.filter(function (x) { return have[x.id]; }).length;
+    var golds = STICKERS.filter(function (x) { return gold[x.id] > 0; }).length, canMake = STICKERS.some(function (x) { return spares(x.id) >= 2; });
     var order = ["legendary", "epic", "rare", "common"];
     var m = modal('<div style="font-weight:900;color:#B7791F;letter-spacing:.06em;font-size:13px">MY STICKER BOOK</div><h2>Mathimals</h2>' +
-      '<p>' + got + " of " + STICKERS.length + ' found. Open a treasure chest every day to find more!</p><div class="lwn-album">' +
+      '<p>' + got + " of " + STICKERS.length + ' found. Open a treasure chest every day to find more!</p>' +
+      '<div class="lwn-gold-sum">✨ Golden collection: ' + golds + " of " + STICKERS.length + "</div>" +
+      '<p style="font-size:13px;color:#6B6480;margin-top:6px">' + (canMake ? "You have doubles! Tap <b>Make Golden</b> to combine 2 of the same sticker into 1 golden one." : "Get 2 of the same sticker to make a golden one ✨") + '</p><div class="lwn-album">' +
       order.map(function (r) {
         return STICKERS.filter(function (x) { return x.r === r; }).map(function (x) {
-          var on = !!have[x.id];
-          return '<div class="st ' + (on ? "on" : "") + '" style="border-color:' + RAR[r].c + '" title="' + esc(on ? x.n : "???") + '"><span class="e">' + (on ? stickerFace(x, 40) : "❔") + '</span><span class="n">' + esc(on ? x.n : RAR[r].name) + "</span>" + (have[x.id] > 1 ? '<span class="x">×' + have[x.id] + "</span>" : "") + "</div>";
+          var on = !!have[x.id], g = Number(gold[x.id]) || 0, sp = spares(x.id);
+          var nm = on ? (g ? (x.id === "nini" ? "Super Golden Nini" : "Golden " + x.n) : x.n) : RAR[r].name;
+          return '<div data-id="' + x.id + '" class="st ' + (on ? "on" : "") + (g ? " gold" : "") + '" style="border-color:' + RAR[r].c + '" title="' + esc(on ? nm : "???") + '"><span class="e">' + (on ? stickerFace(x, 40) : "❔") + '</span><span class="n">' + esc(nm) + "</span>" +
+            (g ? '<span class="gtag">✨ Golden' + (g > 1 ? " ×" + g : "") + "</span>" : "") +
+            (sp > 1 ? '<span class="x">×' + sp + "</span>" : "") +
+            (sp >= 2 ? '<button type="button" class="mk" data-gold="' + x.id + '">✨ Make Golden</button>' : "") + "</div>";
         }).join("");
       }).join("") + '</div><button type="button" class="btn" data-close>Close</button>');
     m.querySelector(".card").classList.add("wide");
+    m.querySelectorAll("[data-gold]").forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute("data-gold"), st = STICKERS.filter(function (x) { return x.id === id; })[0];
+        if (!st || !makeGolden(id)) return;
+        m.remove(); openAlbum(); sound("win");
+        var sum = document.querySelector(".lwn-modal .lwn-gold-sum"), el = document.querySelector('.lwn-modal .st[data-id="' + id + '"]');
+        if (sum) sum.innerHTML = "🎉 You made " + esc(id === "nini" ? "Super Golden Nini" : "Golden " + st.n) + "! " + sum.innerHTML;
+        if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("pop"); }
+      };
+    });
   }
   function openChest() {
     if (!chestReady()) return;
@@ -303,7 +334,7 @@
         var g = grant(rw), st = rw.prizes[0].st, dup = rw.prizes[0].dup, left = 7 - (n % 7);
         card.innerHTML = '<div class="lwn-rar" style="background:' + R.c + '">' + R.name.toUpperCase() + (golden ? " · GOLDEN CHEST" : "") + "</div>" +
           '<div class="big">' + stickerFace(st, 90) + "</div><h2>" + esc(st.n) + "</h2>" +
-          "<p>" + (dup ? "You already had this sticker. Now you have " + myStickers()[st.id] + "!" : "New sticker for your sticker book!") + "</p>" +
+          "<p>" + (dup ? (spares(st.id) >= 2 ? "You have " + spares(st.id) + " of these now! Combine 2 in your sticker book to make it <b>Golden ✨</b>" : "Another one for your sticker book!") : "New sticker for your sticker book!") + "</p>" +
           '<div class="lwn-prizes">' + g.lines.map(function (l) { return "<div>" + l + "</div>"; }).join("") + "</div>" +
           '<p style="color:#8A8199;font-size:13px">' + (left === 7 ? "A new chest is waiting tomorrow" : "New chest tomorrow · Golden chest in " + left + " more " + (left === 1 ? "day" : "days") + " ✨") + "</p>" +
           '<button type="button" class="btn" data-close>Yay! ✓</button><button type="button" class="btn ghost" data-album>📒 See my sticker book</button>';
