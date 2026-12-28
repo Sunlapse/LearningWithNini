@@ -5,7 +5,8 @@
   if (window.LWNProfile) return;
   var KEY = "learningWithNiniProfileV1";
   var ICONS = ["⭐", "🐱", "🦭", "🐰", "🦄", "🐶", "🦊", "🐼", "🐨", "🐯",
-               "🐸", "🐢", "🐬", "🦋", "🌺", "🌈", "❤️", "🚀", "🏄‍♀️", "⛷️"];
+               "🐸", "🐢", "🐬", "🦋", "🌺", "🌈", "❤️", "🚀", "🏄‍♀️", "⛷️",
+               "🍓", "⚽", "🎨", "🐻", "🍦"];   // free icons for everyone; kids.js ("Add a kid") uses this same list
 
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function hasName(p) { return !!(p && String(p.name || "").trim() && String(p.name).trim().toLowerCase() !== "nini"); }
