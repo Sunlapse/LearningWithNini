@@ -6,7 +6,9 @@
   var S; try { S = window.localStorage; S.getItem("x"); } catch (e) { return; }
   var REG = "lwn-kids-v1", MAX = 4, PROF = "learningWithNiniProfileV1";
   var DEVICE = ["lwn-sound-muted", "niniBannerClosed", "lwn-vid", "lwn-sync-last", "lwn-sync-at", "lwn-sync-pulled"];
-  var ICONS = ["⭐", "🦄", "🐯", "🦭", "🐼", "🦊", "🐬", "🐢", "🦋", "🐱", "🐶", "🐸", "🦖", "🚀", "🌈", "🍓", "⚽", "🎨", "👑", "🌺"];
+  // Same free icons as the player's own icon picker (profile.js). Earned icons like 🦖 and 👑 stay rewards.
+  var FREE = ["⭐", "🐱", "🦭", "🐰", "🦄", "🐶", "🦊", "🐼", "🐨", "🐯", "🐸", "🐢", "🐬", "🦋", "🌺", "🌈", "❤️", "🚀", "🏄‍♀️", "⛷️", "🍓", "⚽", "🎨", "🐻", "🍦"];
+  function icons() { return (window.LWNProfile && window.LWNProfile.ICONS) || FREE; }
   var COLORS = ["#7B4FD8", "#E8711A", "#1F9D55", "#1E6FD9"];
 
   function J(k, d) { try { var v = JSON.parse(S.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -131,7 +133,7 @@
     w.querySelector("[data-close]").onclick = close;
   }
   function drawAdd(w) {
-    var pick = ICONS[Math.floor(Math.random() * ICONS.length)];
+    var ICONS = icons(), pick = ICONS[Math.floor(Math.random() * ICONS.length)];
     w.innerHTML = '<div class="in"><h2>Add a kid</h2><p class="sub">Use a nickname, not their full real name.</p><form novalidate>' +
       '<label for="lwnKidName">Nickname</label><input id="lwnKidName" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Like Kai or Super Ellie">' +
       '<label style="margin-top:14px">Pick an icon</label><div class="icons">' + ICONS.map(function (a) { return '<button type="button" data-av="' + a + '" class="' + (a === pick ? "on" : "") + '">' + a + "</button>"; }).join("") + "</div>" +
